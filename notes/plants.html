@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>植物结构与加工 · 生活系统笔记</title>
+<meta name="claude:search" content="生活系统笔记的一篇讲解页，暗底紫色技术笔记风格，把身体看成输入、加工、调控、输出，带可操作的小图和原笔记里的原图。">
+<style>
+:root{color-scheme:dark;
+--paper:#0c0b12;--ink:#e9e8f1;--mute:#9a97ad;--faint:#625f75;
+--rule:rgba(233,232,241,.18);--line:rgba(233,232,241,.08);--plane:rgba(255,255,255,.035);
+--g1:rgba(255,255,255,.035);--acc:#b1a6ff;--accfill:#6f5ce8;--accink:#fff;
+--hov:rgba(177,166,255,.10);--glow:rgba(177,166,255,.45);--link:#c3baff;--hin:#7fa8e6;--hbd:#e06d7b;--hfl:#86c9a0}
+:root[data-gn=light]{color-scheme:light;
+--paper:#f6f5f9;--ink:#17151f;--mute:#5f5c6f;--faint:#a19eb0;
+--rule:rgba(23,21,31,.22);--line:rgba(23,21,31,.09);--plane:rgba(23,21,31,.035);
+--g1:rgba(40,30,90,.06);--acc:#5a48d8;--accfill:#6a58e6;
+--hov:rgba(106,88,230,.09);--glow:transparent;--link:#4a3ac9;--hin:#2f6fc0;--hbd:#c0303f;--hfl:#2f8a55}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);scroll-padding-top:60px}
+html body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+code{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:.86em;background:var(--plane);padding:.1em .3em;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--plane);padding:14px 16px;line-height:1.55;border-left:1px solid var(--rule)}
+pre code{background:none;padding:0;font-size:13.5px;overflow-wrap:normal}
+mark{background:none;color:var(--acc);font-weight:600;text-shadow:0 0 14px var(--glow)}
+.mono{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace}
+.lbl{font:500 11px/1.4 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;align-items:center;gap:18px;padding:12px 0;font-size:14px}
+.bar a{color:var(--ink);text-decoration:none}
+.bar a:hover{color:var(--acc)}
+.bar .sp{flex:1}
+.bar .dim{color:var(--mute)}
+.thm{font:11px ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.12em;padding:4px 9px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer}
+.thm:hover{color:var(--acc);border-color:var(--acc)}
+/* 四角折线 */
+.box{position:relative;padding:20px 22px}
+.box::before,.box::after{content:"";position:absolute;inset:0;pointer-events:none;background-repeat:no-repeat;
+--c:var(--rule)}
+.box::before{background:linear-gradient(var(--c),var(--c)) top left/12px 1px,linear-gradient(var(--c),var(--c)) top left/1px 12px,
+linear-gradient(var(--c),var(--c)) top right/12px 1px,linear-gradient(var(--c),var(--c)) top right/1px 12px;background-repeat:no-repeat}
+.box::after{background:linear-gradient(var(--c),var(--c)) bottom left/12px 1px,linear-gradient(var(--c),var(--c)) bottom left/1px 12px,
+linear-gradient(var(--c),var(--c)) bottom right/12px 1px,linear-gradient(var(--c),var(--c)) bottom right/1px 12px;background-repeat:no-repeat}
+.tag{position:absolute;top:-9px;left:20px;background:var(--accfill);color:var(--accink);padding:0 6px;font:600 10.5px/18px ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.14em}
+
+.col{max-width:720px;margin:0 auto;padding:0 22px}
+.top{padding:64px 0 8px}
+.top .lbl b{color:var(--acc);font-weight:600;text-shadow:0 0 12px var(--glow)}
+h1{font-size:clamp(28px,4.6vw,40px);line-height:1.2;margin:14px 0 0;font-weight:700;letter-spacing:-.005em}
+article{padding:4px 0 32px}
+article>p:first-child{font-size:18.5px;line-height:1.75;margin:30px 0 12px;padding:2px 0 2px 18px;border-left:1px solid var(--acc)}
+h2{font-size:21px;line-height:1.35;margin:2.6em 0 .7em;padding-top:18px;border-top:1px solid var(--line);position:relative}
+h2::before{content:"";position:absolute;top:-1px;left:0;width:28px;height:1px;background:var(--acc);box-shadow:0 0 8px var(--glow)}
+h3{font-size:17.5px;margin:1.8em 0 .5em}
+table{border-collapse:collapse;font-size:14.5px;line-height:1.55;width:100%}
+.tw{overflow-x:auto;margin:1.4em 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;text-align:start;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px;border-bottom:1px solid var(--rule)}
+blockquote{margin:1.4em 0;padding:0 0 0 16px;border-left:1px solid var(--rule);color:var(--mute)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:28px 0 72px;border-top:1px solid var(--line);font-size:15px}
+.pn a{color:var(--ink);text-decoration:none;display:block}
+.pn a:hover{color:var(--acc)}
+.pn span{display:block;font:11px/1.8 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.14em;color:var(--mute)}
+.pn .n{text-align:end}
+figure{margin:2.2em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute);margin-top:10px}figcaption a{color:var(--acc)}.src{font-size:13.5px;color:var(--mute);border-left:1px solid var(--acc)}figure.orig img{display:block;width:100%;height:auto;background:#fff;border-radius:4px}figure.orig iframe{display:block;width:100%;border:1px solid var(--line);border-radius:4px;background:#fff}.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}.gal img{flex:0 0 88%;scroll-snap-align:start;border:1px solid var(--line)}
+</style>
+<script>try{const s=localStorage.getItem("gn-mode");if(s)document.documentElement.dataset.gn=s}catch(e){}</script>
+</head>
+<body>
+<nav class="bar"><div class="col in"><a href="../index.html">生活系统笔记</a><span class="sp"></span><a href="foods.html" aria-label="上一篇">←</a><span class="dim mono">03 / 14</span><a href="cooking.html" aria-label="下一篇">→</a><button class="thm" type="button" onclick="const r=document.documentElement,n=r.dataset.gn==='light'?'dark':'light';r.dataset.gn=n;try{localStorage.setItem('gn-mode',n)}catch(e){}">亮 / 暗</button></div></nav>
+<main class="col">
+<div class="top"><div class="lbl"><b>03</b>　输入·食物　·　融合 14 篇原笔记</div><h1>植物结构与加工</h1></div>
+<article>
+<p>吃植物，营养来自细胞里不同的结构，按细胞器记最好用：“绿叶菜主要吃的是叶绿体加液泡，水果主要是液泡里的细胞液，番茄胡萝卜主要是有色体，主食基本就是淀粉体，豆类坚果是油体和蛋白体。”切碎、加热、配油、焯水、发酵这些加工，做的都是同一件事：改变细胞器和细胞壁的边界，决定哪些东西被放出来、哪些流进水里、哪些被酶拆掉或新造出来。</p>
+<p>把下面几页的做法排成一列，就是这样一串步骤（这段伪代码是整理时按笔记内容排的，补写）：</p>
+<pre class="txt"><code>plant_cell = 细胞壁{纤维} + [叶绿体, 中央液泡, 有色体, 淀粉体, 油体/蛋白体, 细胞质基质]
+cut(细胞)        -&gt; 细胞破裂，酶碰到底物和氧气      # 多酚氧化酶褐变；黑芥子酶生成萝卜硫素
+heat(细胞, 水)   -&gt; 细胞壁软化 + 酶失活 + 水溶物进汤 # 类胡萝卜素更易放出；维C、B族流失
+add_oil(同一餐)  -&gt; 脂溶性成分有了载体              # 番茄红素、β-胡萝卜素、维K1、维E
+blanch(绿叶菜)   -&gt; 液泡里的可溶性草酸、钾、维C 部分进水
+soak(豆, 弃水)   -&gt; 低聚糖、部分矿物质和花青素进水，植酸部分减少
+ferment(大豆)    -&gt; 微生物的酶拆掉植酸和蛋白，新合成维生素K2、聚谷氨酸</code></pre>
+<h2 id="按细胞器记营养">按细胞器记营养</h2>
+<p>细胞壁：膳食纤维（纤维素、半纤维素、果胶、木质素），也带一些钙，所有植物性食物都有；它是植物细胞最外层的框架，辅助肠道蠕动。线粒体：负责呼吸供能，“维C合成的最后一步在这里”，本身营养意义不大（核对：植物合成维C最后一步的酶，半乳糖酸内酯脱氢酶，确实在线粒体内膜上，这句站得住）。叶绿体（绿叶菜）：维K1、维E、β-胡萝卜素、叶黄素，叶绿素中心含镁，还有维C和叶酸。中央液泡的细胞液（水果为主）：钾、糖、有机酸、花青素、硫苷；菠菜等的草酸也在这里，会影响钙吸收。细胞质基质：维C、B族维生素、游离氨基酸。有色体（番茄、胡萝卜、辣椒、南瓜）：番茄红素、β-胡萝卜素、辣椒红素。淀粉体（米、面、土豆）：淀粉，最主要的碳水来源。油体和蛋白体（种子、豆类、坚果）：植物油、储藏蛋白，也带来植酸。细胞核：核酸，营养意义很小。</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>细胞结构</th>
+<th>装着什么</th>
+<th>主要吃它的食物</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>细胞壁</td>
+<td>膳食纤维，少量钙</td>
+<td>所有植物性食物</td>
+</tr>
+<tr class="even">
+<td>叶绿体</td>
+<td>维K1、维E、β-胡萝卜素、叶黄素、叶绿素（含镁）、维C、叶酸</td>
+<td>绿叶菜</td>
+</tr>
+<tr class="odd">
+<td>中央液泡</td>
+<td>钾、糖、有机酸、花青素、硫苷、草酸</td>
+<td>水果、菠菜</td>
+</tr>
+<tr class="even">
+<td>细胞质基质</td>
+<td>维C、B族、游离氨基酸</td>
+<td>各类</td>
+</tr>
+<tr class="odd">
+<td>有色体</td>
+<td>番茄红素、β-胡萝卜素、辣椒红素</td>
+<td>番茄、胡萝卜、辣椒、南瓜</td>
+</tr>
+<tr class="even">
+<td>淀粉体</td>
+<td>淀粉</td>
+<td>米、面、土豆</td>
+</tr>
+<tr class="odd">
+<td>油体和蛋白体</td>
+<td>植物油、储藏蛋白、植酸</td>
+<td>豆类、坚果、种子</td>
+</tr>
+</tbody>
+</table></div>
+<p>原来”植物细胞营养结构”那条笔记补了几处分布：维C主要在细胞质、液泡和叶绿体内部，在叶绿体里它作为抗氧化剂保护光合机构不受活性氧损伤；B族主要在线粒体、细胞质和叶绿体基质中，作为辅酶参与呼吸和能量代谢。“维生素被包裹在细胞内部。通过烹饪加热（热变性）或机械咀嚼破坏细胞壁结构，才能释放出内部的营养物质供肠道吸收。”原页还有一张”植物细胞结构与营养来源”的 SVG 图，在原 Notion 页里。</p>
+<p>细胞结构还能解释几个实际现象。细胞壁是一道屏障：类胡萝卜素关在有色体里，外面还有细胞壁，所以加热、切碎、配油吃，吸收率可能提高；番茄酱的番茄红素通常比生番茄更容易被利用。维C和B族溶于水，细胞破裂或煮制时可能流失到汤里。植酸和草酸可能影响铁、锌、钙的吸收；豆类浸泡、发芽、发酵以及菠菜焯水，可改变这些成分的含量（草酸的剂量和吸收见<a href="curve.html">效益曲线</a>）。</p>
+<p>原页”植物结构与食物成分”附的那张细胞结构图放在这里，和上面的表是同一份清单。</p>
+<figure class="orig"><img src="../orig/plants-cell.svg" alt="植物细胞结构与营养来源" loading="lazy"><figcaption>原图：植物细胞结构与营养来源　·　来自「植物结构与食物成分」</figcaption></figure>
+<h2 id="植物为什么长成这样分化与演化">植物为什么长成这样：分化与演化</h2>
+<p>原稿用一张流程图写分化：</p>
+<pre class="txt"><code>[基础代谢] 阳光 + 水 + CO₂
+    │
+    ├──&gt; (通过叶绿体) ──&gt; 生成基础葡萄糖
+    │
+    └──&gt; [次生代谢/吸收分化] (由各自基因与环境驱动)
+          ├── 茄子 ──&gt; 激活酚类通路 ──&gt; 产生绿原酸 (防虫抗病)
+          ├── 甘蓝 ──&gt; 激活类黄酮通路 ──&gt; 产生花青素 (防晒抗寒)
+          └── 菠菜 ──&gt; 强化根系吸收机制 ──&gt; 泵入更多铁元素 (维持高效光合作用)</code></pre>
+<p>叶绿体做光合作用，把太阳能、水和二氧化碳转化为糖分和氧气，提供最基础的糖类和能量。在这之上，植物为了应对不同的生存危机（防晒、防虫、吸收营养），通过基因突变演化出了不同的代谢途径，次生代谢产物是植物的”特种武器”。茄子（茄科、菊科都是）激活了苯丙氨酸解氨酶相关的通路，大量合成绿原酸，属于酚类；面对真菌感染、强紫外线和害虫啃食，它需要一种抗氧化又抗菌的物质，“绿原酸对人类来说是健康抗氧化的成分，但对害虫和真菌来说却是抑菌的防御武器”。绿原酸主要在细胞质基质或内质网表面合成，再运到液泡里储存，液泡是植物细胞的大仓库，占了细胞体积的绝大部分。羽衣甘蓝原产地中海到欧洲沿海，耐低温和强日光，环境变冷或阳光太猛时细胞大量合成花青素（类黄酮），既吸收多余紫外线，又清除细胞内自由基。</p>
+<p>菠菜的铁：“铁是无机矿物质，没有任何生物能自己合成铁元素。”菠菜的根系在缺铁或特定土壤环境中会向土壤分泌酸性物质和螯合剂，把原本不溶于水的铁”强行溶解”拉进根系，再经维管束运到叶片，参与叶绿素合成所需的关键酶。“所以铁不是合成的，而是高效采集的。”（核对：菠菜的铁是非血红素铁，同时含大量草酸，实际吸收率低，见<a href="curve.html">效益曲线</a>。）维生素K1是叶绿体类囊体膜上的核心组分，在光反应里负责把光系统 I 吸收的能量向下游传递，所以光合作用强度直接决定 K1 含量，深绿色叶菜里发育完全的叶绿体多，K1 含量极高。</p>
+<p>原文：“水果的演化目的是为了好吃，而蔬菜的存在是为了抗逆和生存。”高糖意味着高热量、能活命，所以人类演化出热爱甜味的本能，吃到甜美多汁的水果大脑分泌多巴胺；蔬菜普遍含带苦味的生物碱、单宁或粗糙纤维，大脑天然排斥，“觉得它像草一样没有营养”。绿叶直接暴露在阳光下做高强度光合作用，产生大量自由基，为了不被晒死必须密集合成维生素C、维生素K、叶酸和类胡萝卜素；果实有果皮包裹，果肉不直接做高强度光合作用，对这些维生素的需求没有叶片高。长在土里或地表的蔬菜离土壤矿物质最近，水分和矿物质经根系向上，首先服务于茎叶；树上的果实在植物最远端，钙、铁、镁要长途运输，分配优先级又低于维持生存的叶片，所以水果的矿物质普遍偏低。根和茎是输送营养和支撑身体的骨架，必须由大量坚硬的纤维素和半纤维素构成，“植物把最好的资源都留给了这些维持自己生命的器官”。果肉只是包裹种子的”诱饵”，最需要的是适口性，也就是大量的水分、果糖和蔗糖，塞满纤维和高浓度维生素不利于吸引动物。水果水分通常在 85% 到 90% 以上，同等重量下微量营养素和纤维”在大量的糖水中被稀释了”；西兰花、菠菜、芥蓝细胞排列紧密，为对抗重力和风吹细胞壁发育得极为厚实。所以”蔬菜尤其是深色蔬菜所提供的丰富微量元素和低糖高纤维的特性，是水果无法完全替代的”。</p>
+<p>审核：这套演化故事解释了一个大致的趋势（深色叶菜按每单位能量算，K1、叶酸、镁、纤维通常比水果密），也站得住”水果替代不了蔬菜”这个结论；但它不是规律，猕猴桃、柑橘、草莓的维C就不比多数蔬菜低，番茄、南瓜这些”果实”恰恰是有色体营养的主力。看某种食物的营养，还是以具体食物、份量和成分数据为准，演化故事只能当记忆的挂钩。植物防御物质对人体的效果也取决于剂量、食物基质、加工和吸收，不能把”植物用来防御”直接等同于”对人有益”。</p>
+<figure class="f-plants box"><span class="tag">图 · 细胞器与加工</span>
+<style>
+.f-plants{margin:2.2em 0;padding:34px 20px 18px;--wat:#8fe3f5}
+.f-plants svg{width:100%;height:auto;display:block;background-image:linear-gradient(var(--g1) 1px,transparent 1px),linear-gradient(90deg,var(--g1) 1px,transparent 1px);background-size:20px 20px;user-select:none;-webkit-user-select:none}
+.f-plants .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.f-plants button{font:12px ui-monospace,Menlo,Consolas,monospace;padding:7px 11px;min-height:36px;border:1px solid var(--rule);background:none;color:var(--ink);cursor:pointer}
+.f-plants button:hover{border-color:var(--acc);color:var(--acc)}
+.f-plants button.main,.f-plants button.on{background:var(--accfill);border-color:var(--accfill);color:var(--accink)}
+.f-plants .ro{margin:12px 0 0;font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+.f-plants .ro span{display:block;color:var(--mute)}
+.f-plants .zh{font-size:12px;fill:var(--mute)}
+.f-plants .zi{font-size:12px;fill:var(--ink)}
+.f-plants .mono{font:11px ui-monospace,Menlo,Consolas,monospace;fill:var(--mute)}
+.f-plants .sym{font:italic 13px Georgia,serif;fill:var(--mute)}
+.f-plants .tg rect{fill:var(--accfill)}
+.f-plants .tg text{font:600 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;fill:var(--accink)}
+.f-plants [data-k]{cursor:pointer}
+</style>
+<svg viewBox="0 0 540 350" role="img" aria-label="植物细胞剖面示意：细胞壁、叶绿体、中央液泡、有色体、淀粉体、油体与蛋白体，点细胞器看它装着什么营养，下方开关演示切碎、加热、加油、焯水、发酵">
+<defs>
+<pattern id="f-plants-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--mute);stroke-width:1"/></pattern>
+</defs>
+<g id="f-plants-g"></g>
+</svg>
+<div class="ctl">
+<button id="f-plants-cut">切碎</button>
+<button id="f-plants-heat">加热</button>
+<button id="f-plants-oil">加油</button>
+<button id="f-plants-blanch">焯水</button>
+<button id="f-plants-ferment">发酵</button>
+</div>
+<div class="ctl">
+<button id="f-plants-step" class="main">单步演示 → 下一步（当前：生吃）</button>
+<button id="f-plants-reset">全部关掉</button>
+</div>
+<p class="ro" id="f-plants-ro"></p>
+<figcaption>一个植物细胞的剖面示意：真实的细胞不会同时装着这么多种细胞器（叶片细胞多叶绿体，番茄果肉细胞多有色体，豆子多油体和蛋白体），画在一起只为看全。点任一细胞器，右边显示它装着哪些营养、主要从哪类食物吃到。下面五个开关可以叠加：切碎让酶碰到底物，加热软化细胞壁并让酶失活，加油给类胡萝卜素一个载体，焯水让液泡里的水溶物流进水里，发酵拆掉植酸并造出新东西。右下四根条是示意，数值不对应具体食物。</figcaption>
+<script>
+{
+  const F = document.querySelector('.f-plants');
+  const $ = id => F.querySelector('#f-plants-' + id);
+  const G = $('g'), svg = F.querySelector('svg');
+
+  /* ---------- 内容：按细胞器记营养（原笔记的清单） ---------- */
+  const ORG = {
+    wall: ['细胞壁', '膳食纤维（纤维素、半纤维素、果胶、木质素），也带一些钙', '所有植物性食物'],
+    chl: ['叶绿体', '维K1、维E、β-胡萝卜素、叶黄素，叶绿素中心含镁，还有维C和叶酸', '绿叶菜'],
+    vac: ['中央液泡', '钾、糖、有机酸、花青素、硫苷；菠菜等的草酸也在这里', '水果为主（液泡里的细胞液）'],
+    cyt: ['细胞质基质', '维C、B族维生素、游离氨基酸', '各类植物性食物'],
+    chr: ['有色体', '番茄红素、β-胡萝卜素、辣椒红素', '番茄、胡萝卜、辣椒、南瓜'],
+    amy: ['淀粉体', '淀粉，最主要的碳水来源', '米、面、土豆（主食）'],
+    oil: ['油体和蛋白体', '植物油、储藏蛋白，也带来植酸', '种子、豆类、坚果'],
+    mit: ['线粒体', '负责呼吸供能，维C合成的最后一步在这里，本身营养意义不大', '—'],
+    nuc: ['细胞核', '核酸，营养意义很小', '—']
+  };
+
+  /* ---------- 玩具模型（示意） ---------- */
+  function model(s) {
+    const wallOpen = Math.min(1, (s.cut ? 0.45 : 0) + (s.heat ? 0.45 : 0) + (s.blanch ? 0.3 : 0) + (s.ferment ? 0.3 : 0));
+    const enzyme = !(s.heat || s.blanch);                       // 加热或焯水：酶失活（杀青）
+    const release = 0.15 + 0.85 * wallOpen;                     // 类胡萝卜素从有色体 / 叶绿体放出的比例
+    const absorb = release * (s.oil ? 0.9 : 0.35);              // 有油作载体才容易吸收
+    const vitC = (s.cut ? 0.95 : 1) * (s.heat ? 0.8 : 1) * (s.blanch ? 0.75 : 1);
+    const oxal = s.blanch ? 0.6 : 1;                            // 焯水溶出可溶性草酸三到五成
+    const phyt = s.ferment ? 0.35 : 1;                          // 纳豆菌分泌植酸酶
+    let sulfo;
+    if (s.cut && enzyme) sulfo = '黑芥子酶碰到硫苷，萝卜硫素生成中（25°C 约 40 分钟饱和）';
+    else if (s.cut && !enzyme) sulfo = '先切碎静置约 40 分钟再加热，已生成的萝卜硫素保留；切完马上加热，酶失活，造不出来';
+    else if (!enzyme) sulfo = '没切碎就加热：黑芥子酶在 60–70°C 失活，萝卜硫素不生成（冷冻西兰花出锅撒芥末籽粉补酶）';
+    else sulfo = '细胞完整：黑芥子酶和液泡里的硫苷分开放着，不反应';
+    return { wallOpen, enzyme, brown: s.cut && enzyme, release, absorb, vitC, oxal, phyt, sulfo, k2: !!s.ferment };
+  }
+
+  const st = { cut: false, heat: false, oil: false, blanch: false, ferment: false };
+  let sel = 'chl';
+  const PRESETS = [
+    ['生吃', {}],
+    ['切碎', { cut: 1 }],
+    ['切碎 + 加热', { cut: 1, heat: 1 }],
+    ['切碎 + 加热 + 加油', { cut: 1, heat: 1, oil: 1 }],
+    ['焯水', { blanch: 1 }],
+    ['发酵（豆）', { ferment: 1 }]
+  ];
+  let pi = 0;
+
+  /* ---------- 画面 ---------- */
+  const tw = s => { let w = 0; for (const ch of s) w += /[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 11 : 6.6; return w; };
+  const tag = (x, y, s) => '<g class="tg"><rect x="' + x + '" y="' + (y - 12) + '" width="' + (tw(s) + 12).toFixed(1) + '" height="17"/><text x="' + (x + 6) + '" y="' + (y + 1) + '">' + s + '</text></g>';
+  function wrap(s, n) { const out = []; let line = '', w = 0; for (const ch of s) { const c = /[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 1 : 0.55; if (w + c > n) { out.push(line); line = ''; w = 0; } line += ch; w += c; } if (line) out.push(line); return out; }
+  const hl = k => sel === k ? 'stroke:var(--acc);stroke-width:2.2' : '';
+
+  function strip() {                                           // 身体流水线条，这页在"加工"
+    let s = '<text class="mono" x="18" y="21">身体流水线</text>';
+    ['输入', '加工', '调控', '输出'].forEach((t, i) => {
+      const x = 92 + i * 58, on = i === 1;
+      s += '<rect x="' + x + '" y="8" width="52" height="18" style="fill:' + (on ? 'var(--accfill)' : 'none') + ';stroke:' + (on ? 'var(--accfill)' : 'var(--rule)') + '"/>';
+      s += '<text x="' + (x + 26) + '" y="21" text-anchor="middle" style="font-size:11px;fill:' + (on ? 'var(--accink)' : 'var(--mute)') + '">' + t + '</text>';
+    });
+    return s;
+  }
+
+  function render() {
+    const m = model(st);
+    let s = strip();
+    const x0 = 18, y0 = 44, W = 300, H = 286;
+    // 焯水：细胞泡在水里
+    if (st.blanch) s += '<rect x="' + (x0 - 10) + '" y="' + (y0 - 8) + '" width="' + (W + 20) + '" height="' + (H + 16) + '" rx="34" style="fill:var(--wat);fill-opacity:.10;stroke:var(--wat);stroke-opacity:.5;stroke-dasharray:2 4"/>' +
+      '<text class="zh" x="' + (x0 + W - 4) + '" y="' + (y0 + H + 4) + '" text-anchor="end" style="fill:var(--wat)">热水</text>';
+    // 细胞质基质（底面，可点）
+    s += '<rect data-k="cyt" x="' + (x0 + 8) + '" y="' + (y0 + 8) + '" width="' + (W - 16) + '" height="' + (H - 16) + '" rx="20" style="fill:var(--plane);fill-opacity:.5;stroke:var(--rule);stroke-width:.8;' + hl('cyt') + '"/>';
+    // 细胞壁：两条线，加热 / 切碎后画成断开的虚线
+    const dash = m.wallOpen > 0.6 ? '6 7' : m.wallOpen > 0.2 ? '14 5' : 'none';
+    s += '<rect data-k="wall" x="' + x0 + '" y="' + y0 + '" width="' + W + '" height="' + H + '" rx="26" style="fill:none;stroke:var(--ink);stroke-width:' + (sel === 'wall' ? 0 : 3.2 - 1.6 * m.wallOpen) + ';stroke-dasharray:' + dash + '"/>';
+    if (sel === 'wall') s += '<rect data-k="wall" x="' + x0 + '" y="' + y0 + '" width="' + W + '" height="' + H + '" rx="26" style="fill:none;stroke:var(--acc);stroke-width:3;stroke-dasharray:' + dash + '"/>';
+    s += '<text class="zh" x="' + (x0 + 30) + '" y="' + (y0 - 5) + '">细胞壁</text>';
+    // 中央液泡
+    const vf = m.brown ? 'fill:var(--hbd);fill-opacity:.16' : 'fill:var(--hin);fill-opacity:.07';
+    s += '<ellipse data-k="vac" cx="176" cy="190" rx="86" ry="66" style="' + vf + ';stroke:var(--hin);stroke-width:1.3;stroke-dasharray:' + (st.cut ? '5 4' : 'none') + ';' + hl('vac') + '"/>';
+    s += '<text class="zi" x="176" y="186" text-anchor="middle">中央液泡</text>';
+    s += '<text class="zh" x="176" y="203" text-anchor="middle">' + (m.brown ? '多酚 + 氧 → 褐变' : '细胞液') + '</text>';
+    // 液泡里的水溶物（草酸、维C、钾）：焯水时漂到细胞外
+    const sol = [[140, 220], [196, 226], [222, 160], [130, 160], [160, 238], [214, 212]];
+    sol.forEach((p, i) => {
+      const out = st.blanch && i < 3;                            // 一部分流进水里
+      const x = out ? [323, 12, 323][i] : p[0], y = out ? [150, 120, 250][i] : p[1];
+      s += '<circle cx="' + x + '" cy="' + y + '" r="3" style="fill:var(--wat);fill-opacity:' + (out ? .9 : .7) + '"/>';
+    });
+    // 叶绿体
+    [[64, 94, -20], [272, 100, 18], [70, 288, 15]].forEach(c => {
+      s += '<g data-k="chl" transform="translate(' + c[0] + ',' + c[1] + ') rotate(' + c[2] + ')"><ellipse rx="30" ry="15" style="fill:var(--hfl);fill-opacity:.22;stroke:var(--hfl);stroke-width:1.2;' + hl('chl') + '"/>' +
+        '<line x1="-18" y1="-4" x2="18" y2="-4" style="stroke:var(--hfl);stroke-width:.8"/><line x1="-20" y1="2" x2="20" y2="2" style="stroke:var(--hfl);stroke-width:.8"/><line x1="-14" y1="8" x2="14" y2="8" style="stroke:var(--hfl);stroke-width:.8"/></g>';
+    });
+    s += '<text class="zh" x="64" y="124" text-anchor="middle">叶绿体</text>';
+    // 有色体（番茄红素等），加热后放出红色小点
+    [[128, 296], [196, 304]].forEach(c => {
+      s += '<path data-k="chr" d="M' + (c[0] - 20) + ',' + c[1] + ' q8,-16 22,-11 q16,-4 18,10 q-4,14 -20,12 q-16,4 -20,-11z" style="fill:var(--hbd);fill-opacity:.22;stroke:var(--hbd);stroke-width:1.2;' + hl('chr') + '"/>';
+      const n = Math.round(m.release * 4);
+      for (let k = 0; k < 4; k++) { const free = k < n; s += '<circle cx="' + (c[0] - 8 + k * 6 + (free ? (k % 2 ? 10 : -12) : 0)) + '" cy="' + (c[1] - 2 + (free ? -14 + k * 3 : 0)) + '" r="2" style="fill:var(--hbd)"/>'; }
+    });
+    s += '<text class="zh" x="162" y="326" text-anchor="middle">有色体</text>';
+    // 淀粉体
+    s += '<g data-k="amy">' + [16, 11, 6].map(r => '<circle cx="290" cy="196" r="' + r + '" style="fill:' + (r === 16 ? 'var(--paper)' : 'none') + ';stroke:var(--mute);stroke-width:1;' + (r === 16 ? hl('amy') : '') + '"/>').join('') + '</g>';
+    s += '<text class="zh" x="290" y="228" text-anchor="middle">淀粉体</text>';
+    // 油体和蛋白体
+    s += '<g data-k="oil">';
+    [[50, 178, 6], [64, 170, 5], [58, 190, 5], [46, 198, 4]].forEach(c => { s += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + c[2] + '" style="fill:var(--acc);fill-opacity:.28;stroke:var(--acc);stroke-width:.8"/>'; });
+    s += '<circle cx="80" cy="214" r="12" style="fill:url(#f-plants-hatch);stroke:var(--mute);stroke-width:1;' + hl('oil') + '"/>';
+    if (sel === 'oil') s += '<rect x="36" y="160" width="60" height="70" rx="8" style="fill:none;stroke:var(--acc);stroke-width:1.4;stroke-dasharray:3 3"/>';
+    // 植酸（小圆点），发酵后变淡
+    for (let k = 0; k < 4; k++) s += '<circle cx="' + (74 + (k % 2) * 12) + '" cy="' + (208 + Math.floor(k / 2) * 12) + '" r="1.8" style="fill:var(--ink);fill-opacity:' + (0.15 + 0.75 * m.phyt) + '"/>';
+    s += '</g><text class="zh" x="66" y="246" text-anchor="middle">油体·蛋白体</text>';
+    if (st.ferment) {                                            // 聚谷氨酸拉丝 + K2
+      for (let k = 0; k < 3; k++) s += '<path d="M' + (96 + k * 4) + ',' + (204 + k * 8) + ' c10,-10 18,10 28,0 s18,10 26,-2" style="fill:none;stroke:var(--acc);stroke-width:1"/>';
+      s += '<text class="sym" x="110" y="270">K₂</text><text class="zh" x="130" y="270">γ-聚谷氨酸</text>';
+    }
+    // 线粒体、细胞核
+    s += '<g data-k="mit" transform="translate(250,276) rotate(-15)"><rect x="-16" y="-7" width="32" height="14" rx="7" style="fill:none;stroke:var(--mute);stroke-width:1;' + hl('mit') + '"/><path d="M-10,0 l4,-4 l4,8 l4,-8 l4,8 l4,-4" style="fill:none;stroke:var(--mute);stroke-width:.8"/></g>';
+    s += '<circle data-k="nuc" cx="236" cy="80" r="17" style="fill:none;stroke:var(--faint);stroke-width:1.2;' + hl('nuc') + '"/><text class="zh" x="236" y="84" text-anchor="middle" style="font-size:11px">核</text>';
+    // 切碎：一刀
+    if (st.cut) s += '<line x1="' + (x0 - 6) + '" y1="' + (y0 + 46) + '" x2="' + (x0 + W + 6) + '" y2="' + (y0 + 166) + '" style="stroke:var(--acc);stroke-width:1.4;stroke-dasharray:8 5"/>' + tag(30, 70, '切口');
+    // 加热：温度
+    if (st.heat || st.blanch) s += '<text class="sym" x="' + (x0 + 10) + '" y="' + (y0 + H - 10) + '">T ≈ 100°C</text>';
+    // 加油：细胞外的油滴，放出来的类胡萝卜素进到油里
+    if (st.oil) {
+      [[338, 300, 11], [343, 274, 7]].forEach(c => { s += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + c[2] + '" style="fill:var(--acc);fill-opacity:.16;stroke:var(--acc);stroke-width:1"/>'; });
+      const n = Math.round(m.absorb * 6);
+      for (let k = 0; k < n; k++) s += '<circle cx="' + (332 + (k % 3) * 6) + '" cy="' + (297 + Math.floor(k / 3) * 6) + '" r="1.8" style="fill:var(--hbd)"/>';
+      s += '<text class="zh" x="343" y="260" text-anchor="middle">油</text>';
+    }
+
+    /* ---------- 右侧：选中的细胞器 + 四根条 ---------- */
+    const px = 360, o = ORG[sel];
+    s += tag(px, 52, '选中 · ' + o[0]);
+    let y = 78;
+    s += '<text class="mono" x="' + px + '" y="' + y + '">装着</text>'; y += 17;
+    wrap(o[1], 14).forEach(l => { s += '<text class="zi" x="' + px + '" y="' + y + '">' + l + '</text>'; y += 16; });
+    y += 4; s += '<text class="mono" x="' + px + '" y="' + y + '">主要吃它的食物</text>'; y += 17;
+    wrap(o[2], 14).forEach(l => { s += '<text class="zi" x="' + px + '" y="' + y + '">' + l + '</text>'; y += 16; });
+    const by = 236, bars = [['类胡萝卜素可吸收', m.absorb, 'var(--hbd)'], ['维C 留在菜里', m.vitC, 'var(--wat)'], ['可溶性草酸留在菜里', m.oxal, 'var(--wat)'], ['植酸', m.phyt, 'var(--ink)']];
+    s += '<line x1="' + px + '" y1="' + (by - 22) + '" x2="530" y2="' + (by - 22) + '" style="stroke:var(--line)"/><text class="mono" x="' + px + '" y="' + (by - 8) + '">相对量（示意）</text>';
+    bars.forEach((b, i) => {
+      const yy = by + 8 + i * 24;
+      s += '<text class="zh" x="' + px + '" y="' + yy + '">' + b[0] + '</text>';
+      s += '<rect x="' + px + '" y="' + (yy + 4) + '" width="160" height="5" style="fill:var(--line)"/>';
+      s += '<rect x="' + px + '" y="' + (yy + 4) + '" width="' + (160 * b[1]).toFixed(1) + '" height="5" style="fill:' + b[2] + '"/>';
+      s += '<text class="mono" x="530" y="' + yy + '" text-anchor="end">' + Math.round(b[1] * 100) + '%</text>';
+    });
+    G.innerHTML = s;
+    readout(m);
+  }
+
+  const SAY = {
+    cut: '切碎：细胞破裂，多酚氧化酶在氧气参与下让多酚氧化，这就是褐变（褐变快慢不等于营养多少）。',
+    heat: '加热：细胞壁这道屏障被打开，关在有色体里的类胡萝卜素放出来，番茄红素还会从全反式变成更易吸收的顺式；维C、B族可能流失到汤里。',
+    oil: '加油：类胡萝卜素是脂溶性的，同一餐里有油才有载体；细胞壁不打开，配油的作用打折。',
+    blanch: '焯水：钝化多酚氧化酶（杀青），也让液泡里的可溶性草酸溶出三到五成（冷冻菠菜原稿的数，待查），代价是部分维C和 B族。',
+    ferment: '发酵：纳豆芽孢杆菌分泌植酸酶拆掉大豆的防线，用蛋白酶切碎植物蛋白，再合成维生素K2 和拉丝的 γ-聚谷氨酸。'
+  };
+  function readout(m) {
+    const on = Object.keys(st).filter(k => st[k]);
+    const name = { cut: '切碎', heat: '加热', oil: '加油', blanch: '焯水', ferment: '发酵' };
+    let h = '加工：' + (on.length ? on.map(k => name[k]).join(' + ') : '无（生吃，细胞完整）') +
+      ' · 细胞壁打开 ' + Math.round(m.wallOpen * 100) + '% · 酶' + (m.enzyme ? '活着' : '失活') + ' · 类胡萝卜素可吸收 ' + Math.round(m.absorb * 100) + '%（示意）';
+    on.forEach(k => { h += '<span>' + (k === 'cut' && !m.enzyme ? '切碎：细胞破裂，酶碰到底物和氧气；随后加热让酶失活，褐变停下来。' : SAY[k]) + '</span>'; });
+    if (!on.length) h += '<span>"绿叶菜主要吃的是叶绿体加液泡，水果主要是液泡里的细胞液，番茄胡萝卜主要是有色体，主食基本就是淀粉体，豆类坚果是油体和蛋白体。"</span>';
+    if (!st.ferment) h += '<span>西兰花：' + m.sulfo + '</span>';
+    $('ro').innerHTML = h;
+  }
+  function ui() {
+    Object.keys(st).forEach(k => $(k).classList.toggle('on', !!st[k]));
+    $('step').textContent = '单步演示 → 下一步（当前：' + PRESETS[pi][0] + '）';
+  }
+  function refresh() { ui(); render(); }
+
+  /* ---------- 操作 ---------- */
+  Object.keys(st).forEach(k => { $(k).addEventListener('click', () => { st[k] = !st[k]; refresh(); }); });
+  $('step').addEventListener('click', () => {
+    pi = (pi + 1) % PRESETS.length;
+    const p = PRESETS[pi][1];
+    Object.keys(st).forEach(k => { st[k] = !!p[k]; });
+    sel = p.ferment ? 'oil' : p.blanch ? 'vac' : p.oil ? 'chr' : p.cut ? 'vac' : 'chl';
+    refresh();
+  });
+  $('reset').addEventListener('click', () => { Object.keys(st).forEach(k => { st[k] = false; }); pi = 0; refresh(); });
+  svg.addEventListener('click', e => {
+    let t = e.target;
+    while (t && t !== svg && !(t.getAttribute && t.getAttribute('data-k'))) t = t.parentNode;
+    if (t && t !== svg && t.getAttribute) { sel = t.getAttribute('data-k'); render(); }
+  });
+  refresh();
+}
+</script>
+</figure>
+<h2 id="加工切碎加热焯水冷冻榨汁">加工：切碎、加热、焯水、冷冻、榨汁</h2>
+<p>“对于植物来说，多酚氧化酶是它们自带的防御系统。”植物被虫咬、被切开时细胞破裂，多酚类物质（比如花青素、绿原酸）和多酚氧化酶在氧气参与下发生氧化，这就是酶促褐变。切茄子时切面几分钟就变黑，就是茄子肉里的绿原酸在酶的作用下氧化。</p>
+<p>原文：“变黑越快的蔬菜，往往说明它里边的酚类和绿原酸含量越丰富。”审核：变黑快慢同时取决于酶的多少和活性、底物、氧气、酸碱度，多酚多的食材往往确实容易褐变，但速度不能直接当成总营养或多酚含量的读数。原稿还写了一种工业处理”在极短时间内进行无氧闭环冷压和瞬时灭菌”，几乎完整保留茄子肉和皮里的绿原酸，这像是某个产品的宣传（待查）。</p>
+<p>杀青：食品加工里如果保留活酶，蔬菜在储存或冷冻中会持续褐变（变黑、发臭），“真正珍贵的多酚类抗氧化物被消耗殆尽”；而酶本身吃下去也会被胃酸灭活，人体得不到任何活性益处。所以菠菜、生菜这类绿叶菜收割后第一时间做最低限度的烫漂，精准控温瞬间钝化脂肪氧合酶和多酚氧化酶，锁住色泽和鲜度，这就是杀青工艺。代价是损失 15%～30% 怕热的维生素C 和部分 B 族（待查），换来的是保住了多酚。多酚氧化酶化学本质是蛋白质，无论活酶还是杀青过的，进入胃和小肠后都被胃酸和蛋白酶拆成氨基酸或短肽，“与摄入鸡蛋、肉类的蛋白质消化产物完全相同”。这条逻辑后面纳豆激酶也用得上。</p>
+<p>冷冻菠菜：采摘后几小时内完成清洗、焯水并瞬间冻结，锁住大部分维C、叶酸和抗氧化成分；超市里的菠菜经过长途运输和上架堆放，营养每天都在流失。市售冷冻菠菜冻前经过标准化的工厂焯水，能溶出一部分可溶性草酸，“一般在三到五成，并非大部分”（待查）。所以新鲜蔬菜并不总比冷冻的营养高，实际营养看采后时间、储存、加工和烹饪。</p>
+<p>单体速冻（IQF）是把单个果蔬块在 −30°C 到 −40°C 快速冻结，冰晶极小，对细胞壁的破坏少，颗粒彼此不粘连，也跳过了罐头和果冻的高温杀菌。原文按芒果给了一组保留率：维C 约 70%–85%，β-胡萝卜素约 85%–95%，B 族约 75%–90%（水果冻前不用像绿叶菜那样烫漂），矿物质和纤维接近 100%，总体”70% 到 90% 以上”。审核：这组百分数没有对应产品和检测条件，不能当统一数字用；“在营养峰值采收”是工艺的理想说法，工艺本身保证不了；可靠的说法是冷冻产品和冷藏几天的新鲜产品相比，部分指标可能相近或更高（ScienceDirect 上有一篇对比冷冻与新鲜果蔬的研究，链接在原页）。实用的三条照留：配料表只有水果名的优先，避开加糖的果泥；解冻流出的汁里有维C和钾，半解冻吃或连汁打进奶昔、拌酸奶；−18°C 密封保存，避免反复解冻。</p>
+<p>蔬菜汁（原稿写的是可果美一类的野菜汁，烫漂原理同上）。原文分条写了榨汁对细胞器的影响：工业粉碎对细胞做”定点爆破”，有色体里的脂溶性抗氧化剂游离出来，番茄红素吸收率”暴增至生吃状态的 3.8 倍”，β-胡萝卜素提升 1.5 倍；钾（310～1400 mg）、镁（12～44 mg）这类无机物不受榨汁和热杀菌影响，随细胞液释放；烫漂保留了叶酸（3～110 μg）和维生素K（0～34 μg），维C经商业无菌高温瞬时杀菌后不可逆流失（这几种蔬菜本来维C就低，胡萝卜每百克约 4 mg）；为了顺口过滤掉大部分细胞壁残渣，“彻底失去了实体蔬菜原本具有的’控糖刹车’功能和物理饱腹感”；铁 0.1～1.2 mg，非血红素铁加上草酸、缺维C，实际很难吸收；每盒糖质 15.3 g（糖类 13.2 g），来自胡萝卜和番茄本身，GI 中等偏低，但液体加上没有不溶性纤维，胃排空快，血糖波动比生嚼同量蔬菜大。审核：方向都对（热和破壁让类胡萝卜素更易利用、矿物质不怕热、过滤掉果肉就少了纤维），但 3.8 倍、1.5 倍是特定研究条件下的数，不能概括所有产品（待查出处）；“矿物质 100% 转移”“效率远超生嚼蔬菜”是夸张，滤掉的渣里也带走一部分；维生素K 的作用准确说是骨钙素羧化的辅因子。果蔬汁”可作为普通饮品，不能替代完整饮食”，见<a href="intake.html">每日摄入</a>。</p>
+<p>番茄红素属于脂溶性物质。生番茄里多为全反式结构，分子呈线性刚性，容易在水脂界面聚集结晶，人体不易吸收；顺式异构体分子链弯曲，结晶度低，在细胞膜里溶解度和扩散速率更高。蔬菜汁灌装前的高温瞬时灭菌提供了热动力学条件，让部分全反式番茄红素热异构化为顺式。这就是”番茄酱比生番茄易利用”在分子层面的样子：加热先破细胞壁和有色体，再把分子掰弯，同一餐的油再把它带进来。</p>
+<p>另外几条加工现象：切割破坏细胞结构，酶接触底物；焯水降酶活也流失水溶性营养，结果看食材和工艺；榨汁过滤掉果肉通常减少纤维，保留果肉的不能说纤维全没了；十字花科切碎后的酶促反应改变含硫化合物，具体时间温度因品种和加工而异，西兰花见下一节。</p>
+<h2 id="西兰花切碎静置冷冻的补酶">西兰花：切碎静置，冷冻的补酶</h2>
+<p>原稿写得很具体：“黑芥子酶其热失活临界点在 60°C - 70°C，在热传导开始后的数十秒内，黑芥子酶的蛋白质空间结构会发生不可逆折叠，导致其催化活性 Vmax 降至接近 0。”在 25°C 下，切碎破坏细胞壁后，酶促反应约 40 分钟达到饱和。所以做法是”先切碎西兰花，静置 40 分钟后再进行油水煎”，此时已经生成的萝卜硫素在 100°C 下热稳定性较好，不会因为后续加热而失效。按戒除油烟的规则，这里的”油水煎”做成加水的蒸或焖，温度锁在约 100°C，见<a href="cooking.html">高温烹饪</a>。</p>
+<p>“冷冻西兰花在工厂里已经焯水，黑芥子酶已经失活，切碎静置不会再生成萝卜硫素。吃冷冻西兰花时，出锅后撒一点芥末籽粉或和辛子（芥末粉），里面的黑芥子酶可以补上这一步。”</p>
+<p>原文：“切开并静置，萝卜硫素的产生是一个二级反应。”审核：这是酶催化的反应（黑芥子酶把液泡里的硫苷，萝卜硫苷，水解成萝卜硫素），说它是”二级反应”没有依据（待查）；40 分钟、60–70°C 的数字方向和常见研究一致，具体时间因品种和切碎程度而异（待查）；萝卜硫素本身并不算很耐热，长时间高温煮会减少，蒸几分钟损失较小（待查）。整件事的机制是本页那条主线的典型例子：酶和底物原本分装在不同的隔间里，切碎才让它们碰上；加热先把酶关掉，就造不出来了。</p>
+<h2 id="植酸与浸泡红豆">植酸与浸泡：红豆</h2>
+<p>植酸存在于多种谷物、豆类和种子里（在油体和蛋白体那一格），是种子的防御：种子是植物基因延续的载体，也是昆虫、鸟类的食物，植酸在消化道里螯合锌、铁、钙并抑制消化酶。对人，它可能降低同一餐中铁、锌等矿物质的吸收，程度取决于食物组成、加工方式、整餐搭配和个人营养状况，不能概括成”吸收归零”，也不能给所有人套一个固定比例。浸泡、发芽、发酵和烹煮可能改变植酸含量，效果因食物和工艺而异；浸泡水也会带走部分水溶性成分。糙米、全麦的植酸算账写在<a href="intake.html">每日摄入</a>，植酸原页的完整内容在<a href="curve.html">效益曲线</a>。</p>
+<p>红豆原稿算了浸泡这笔账：红豆搭米饭，提高碳水主食。维生素B1、B2 是水溶性的，浸泡会损失一部分；钾、镁、锌、铁流失约 10%–15%，“但是，植酸的特性是它在肠道内会与这些矿物质形成极难溶解的分子螯合物。如果不倒水，你吃下了矿物质 + 植酸，最终身体能实际吸收（生物利用度）的可能只有 20%。”花青素流失约 20%–30%，泡豆水变红就是种皮里的多酚溶出来了，“这部分抗氧化剂确实白白流失了”。红豆含较多人体小肠分解不了的低聚糖，进大肠被菌群发酵产气导致腹胀，它们很容易溶于水，“倒掉浸泡水能极大地减轻肠胃负担”。审核：20% 这个数没有出处（待查），植酸对吸收的影响看整餐，不能用一个百分数下结论；是否弃水可以按口感和消化耐受决定，对肠胃容易受刺激的人，倒水减少低聚糖这条理由更实在。</p>
+<h2 id="发酵纳豆酸奶辣白菜">发酵：纳豆、酸奶、辣白菜</h2>
+<p>发酵食品是微生物生长和酶促转化食物成分制成的。酸奶、韩式辣白菜和纳豆原料和微生物都不同；发酵食品不自动等于益生菌食品，热处理过的成品可能已不含活菌。</p>
+<p>纳豆原稿的写法是”大豆的防线被拆掉”。大豆为了保护种子不被动物消化，进化出了高浓度的植酸、胰蛋白酶抑制剂（让动物无法消化大豆蛋白）以及致敏的大豆球蛋白。“纳豆的精妙之处：纳豆芽孢杆菌必须在几乎没有游离水的固体大豆表面扎根。它完全不靠数量优势，而是凭借自身强大的多酶系分泌能力，像一台全能的纳米机器，一边疯狂分泌植酸酶’拆除’大豆的防线，一边分泌蛋白酶强行切碎坚硬的植物蛋白。”</p>
+<pre class="txt"><code>【纳豆的粘弹机制】大豆蛋白 ──► 细菌定向酶解 ──► 合成聚谷氨酸 (γ-PGA) ──► 织出高分子丝状结构</code></pre>
+<p>纳豆杆菌分解大豆时，用谷氨酸合成一种极长链的丝状结构 γ-聚谷氨酸，是以 γ-位酰胺键相连的天然多聚氨基酸，在微观上形成高弹性的蓄水网络，赋予纳豆拉丝质感。原稿说它”充当了矿物质保护伞，将大豆中原本极难吸收的钙、镁离子牢牢锁住，使其在通过胃酸时不会被破坏，直达小肠高效率吸收”。审核：聚谷氨酸能提高钙在肠道里的溶解度，有动物实验支持，人体上的效果没这么确定（待查）。每 100 g 纳豆约含 18 g 蛋白质（待查，常见值约 16–17 g）；发酵后大豆异黄酮的吸收率更高；枯草芽孢杆菌有助于维持肠道微生物群稳定。</p>
+<p>原稿把酸奶和纳豆放在一起对照：“酸奶对牛奶的提升，主要在于把大分子变小以及把乳糖预消化，属于优秀的改良。”酸奶利用了牛奶原本就容易变性的胶体特质，“通过细菌轻轻推了一把”；纳豆则是面对一颗充满反营养物质、坚硬如石头的大豆，纳豆芽孢杆菌用酶把它彻底肢解、重构，卸下防御，织出拉丝网络，顺便塞满纳豆激酶和 K2 这样的活性成分。纳豆创造的两种生物活性物质：</p>
+<p>纳豆激酶是纳豆杆菌在水解大豆球蛋白的特定阶段合成的丝氨酸蛋白酶，能特异性降解纤维蛋白，体外和动物实验里溶栓效果明显；但它是蛋白质，口服后大部分被消化成氨基酸（同多酚氧化酶的逻辑），人体口服的临床证据有限且不一致，不能算有明确药理学证据，纳豆激酶食品或补充剂不能替代抗凝治疗，补充剂还可能增加出血风险。维生素K2：纯大豆里几乎没有维生素K，纳豆芽孢杆菌在发酵中合成了长链的 K2（主要是 MK-7）。它的作用是作为辅因子羧化骨钙素和基质 Gla 蛋白，前者帮助钙沉积到骨骼，后者抑制血管钙化；“它是骨钙代谢的重要一环，但不是唯一的开关，维生素D、钙、力学负荷同样关键。”纳豆激酶和 K2 是两种不同成分，证据不能互相替代。服用华法林等抗凝药的人要保持维生素K摄入稳定，不要自行大幅改变纳豆摄入，用药时向医护人员确认（纳豆、维生素K、华法林这段以这里为准）。</p>
+<p>原文最后一段：“凭借极其精密的微观改性，将一种低生物利用度的食物彻底升华成营养核弹的生化操控，那么纳豆绝对是食品工业和自然界中无法超越的巅峰。”审核：发酵确实降低了植酸和胰蛋白酶抑制剂、多了 K2 和聚谷氨酸，这是纳豆真实的长处；“营养核弹”“无法超越的巅峰”是夸张，不应从单一成分推断整种食物”有害”或”营养核弹”。</p>
+<p>纳豆的吃法（个人做法，原样）：若不习惯纳豆的发酵气味或黏滑口感，先用筷子搅拌纳豆与附带酱汁、黄芥末，再少量加入苹果醋或米醋调味；之后拌入蛋黄，或搭配切碎的泡菜、海苔碎、葱花，也可铺在米饭或乌冬上。用生蛋黄时优先选巴氏杀菌蛋，冷藏、尽快吃，分出来的蛋白要彻底加热；搅拌机不是不能用，但黏丝难清理，筷子更方便。（泡菜如果是含辣椒的韩式辣白菜，按肠胃容易受刺激的约束可以换成不辣的渍物，补写。）</p>
+<p>酸奶以奶为原料，提供蛋白质、钙和磷，常见菌是嗜热链球菌和保加利亚乳杆菌；发酵降低部分乳糖，含活菌的酸奶对一些乳糖消化不良者较好耐受，但不代表所有酸奶都能改善肠道问题，糖和活菌因产品而异。韩式辣白菜以白菜为主，加盐、辣椒、蒜、姜，乳酸菌发酵出酸味，盐分差别大要看标签；一项系统综述纳入的干预试验只有 5 项、共 205 人（待查出处），代谢指标有初步信号，不足以说成降糖或降压疗法。原页引的第二个文献 DOI 格式少见（待查）。</p>
+<h2 id="蘑菇与麦角硫因">蘑菇与麦角硫因</h2>
+<p>“人类为麦角硫因进化出了一个高度专一的转运蛋白 OCTN1，转运效率比其他底物高上百倍，在红细胞、骨髓、肾、免疫细胞里高表达。进化不会平白无故为一个无关分子造专用通道——但它至今没有’必需营养素’的正式身份，2023 年 EFSA 也只是批准了合成麦角硫因作为新食品原料。它到底算不算维生素，仍未定论。”（“高上百倍”待查。）麦角硫因主要来自蘑菇。单一转运通路本身证明不了它是必需营养素、缺了会致病或补了有临床获益，这需要人体证据；这个问题原稿自己就是开着的。</p>
+<blockquote class="src"><p>原笔记（14 篇）：植物结构与食物成分、蔬菜加工与营养变化、植物分化（原稿）、植物演化逻辑（原稿）、多酚氧化酶（原稿）、蔬菜工业加工（原稿）、番茄红素（原稿）、西兰花（原稿）、单体速冻技术（原稿）、植酸与食物加工、红豆（原稿）、纳豆（发酵黄豆）（原稿）、发酵食品、蘑菇（原稿） 这几篇改写前的原稿已找不回，按现在的版本写：植物结构与食物成分、蔬菜加工与营养变化、植酸与食物加工（这三页整合的原页大多找到了，以原页为准，现版本只取细胞器清单和更正）、发酵食品</p>
+</blockquote>
+</article>
+<nav class="pn"><a href="foods.html"><span>← 02</span>食材：鱼罐头、可可、咖啡、豆乳与肉</a><a class="n" href="cooking.html"><span>04 →</span>高温烹饪与油脂</a></nav>
+</main>
+</body>
+</html>

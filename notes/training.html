@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>训练与体测 · 生活系统笔记</title>
+<meta name="claude:search" content="生活系统笔记的一篇讲解页，暗底紫色技术笔记风格，把身体看成输入、加工、调控、输出，带可操作的小图和原笔记里的原图。">
+<style>
+:root{color-scheme:dark;
+--paper:#0c0b12;--ink:#e9e8f1;--mute:#9a97ad;--faint:#625f75;
+--rule:rgba(233,232,241,.18);--line:rgba(233,232,241,.08);--plane:rgba(255,255,255,.035);
+--g1:rgba(255,255,255,.035);--acc:#b1a6ff;--accfill:#6f5ce8;--accink:#fff;
+--hov:rgba(177,166,255,.10);--glow:rgba(177,166,255,.45);--link:#c3baff;--hin:#7fa8e6;--hbd:#e06d7b;--hfl:#86c9a0}
+:root[data-gn=light]{color-scheme:light;
+--paper:#f6f5f9;--ink:#17151f;--mute:#5f5c6f;--faint:#a19eb0;
+--rule:rgba(23,21,31,.22);--line:rgba(23,21,31,.09);--plane:rgba(23,21,31,.035);
+--g1:rgba(40,30,90,.06);--acc:#5a48d8;--accfill:#6a58e6;
+--hov:rgba(106,88,230,.09);--glow:transparent;--link:#4a3ac9;--hin:#2f6fc0;--hbd:#c0303f;--hfl:#2f8a55}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);scroll-padding-top:60px}
+html body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+code{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:.86em;background:var(--plane);padding:.1em .3em;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--plane);padding:14px 16px;line-height:1.55;border-left:1px solid var(--rule)}
+pre code{background:none;padding:0;font-size:13.5px;overflow-wrap:normal}
+mark{background:none;color:var(--acc);font-weight:600;text-shadow:0 0 14px var(--glow)}
+.mono{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace}
+.lbl{font:500 11px/1.4 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;align-items:center;gap:18px;padding:12px 0;font-size:14px}
+.bar a{color:var(--ink);text-decoration:none}
+.bar a:hover{color:var(--acc)}
+.bar .sp{flex:1}
+.bar .dim{color:var(--mute)}
+.thm{font:11px ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.12em;padding:4px 9px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer}
+.thm:hover{color:var(--acc);border-color:var(--acc)}
+/* 四角折线 */
+.box{position:relative;padding:20px 22px}
+.box::before,.box::after{content:"";position:absolute;inset:0;pointer-events:none;background-repeat:no-repeat;
+--c:var(--rule)}
+.box::before{background:linear-gradient(var(--c),var(--c)) top left/12px 1px,linear-gradient(var(--c),var(--c)) top left/1px 12px,
+linear-gradient(var(--c),var(--c)) top right/12px 1px,linear-gradient(var(--c),var(--c)) top right/1px 12px;background-repeat:no-repeat}
+.box::after{background:linear-gradient(var(--c),var(--c)) bottom left/12px 1px,linear-gradient(var(--c),var(--c)) bottom left/1px 12px,
+linear-gradient(var(--c),var(--c)) bottom right/12px 1px,linear-gradient(var(--c),var(--c)) bottom right/1px 12px;background-repeat:no-repeat}
+.tag{position:absolute;top:-9px;left:20px;background:var(--accfill);color:var(--accink);padding:0 6px;font:600 10.5px/18px ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.14em}
+
+.col{max-width:720px;margin:0 auto;padding:0 22px}
+.top{padding:64px 0 8px}
+.top .lbl b{color:var(--acc);font-weight:600;text-shadow:0 0 12px var(--glow)}
+h1{font-size:clamp(28px,4.6vw,40px);line-height:1.2;margin:14px 0 0;font-weight:700;letter-spacing:-.005em}
+article{padding:4px 0 32px}
+article>p:first-child{font-size:18.5px;line-height:1.75;margin:30px 0 12px;padding:2px 0 2px 18px;border-left:1px solid var(--acc)}
+h2{font-size:21px;line-height:1.35;margin:2.6em 0 .7em;padding-top:18px;border-top:1px solid var(--line);position:relative}
+h2::before{content:"";position:absolute;top:-1px;left:0;width:28px;height:1px;background:var(--acc);box-shadow:0 0 8px var(--glow)}
+h3{font-size:17.5px;margin:1.8em 0 .5em}
+table{border-collapse:collapse;font-size:14.5px;line-height:1.55;width:100%}
+.tw{overflow-x:auto;margin:1.4em 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;text-align:start;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px;border-bottom:1px solid var(--rule)}
+blockquote{margin:1.4em 0;padding:0 0 0 16px;border-left:1px solid var(--rule);color:var(--mute)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:28px 0 72px;border-top:1px solid var(--line);font-size:15px}
+.pn a{color:var(--ink);text-decoration:none;display:block}
+.pn a:hover{color:var(--acc)}
+.pn span{display:block;font:11px/1.8 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.14em;color:var(--mute)}
+.pn .n{text-align:end}
+figure{margin:2.2em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute);margin-top:10px}figcaption a{color:var(--acc)}.src{font-size:13.5px;color:var(--mute);border-left:1px solid var(--acc)}figure.orig img{display:block;width:100%;height:auto;background:#fff;border-radius:4px}figure.orig iframe{display:block;width:100%;border:1px solid var(--line);border-radius:4px;background:#fff}.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}.gal img{flex:0 0 88%;scroll-snap-align:start;border:1px solid var(--line)}
+</style>
+<script>try{const s=localStorage.getItem("gn-mode");if(s)document.documentElement.dataset.gn=s}catch(e){}</script>
+</head>
+<body>
+<nav class="bar"><div class="col in"><a href="../index.html">生活系统笔记</a><span class="sp"></span><a href="rhythm.html" aria-label="上一篇">←</a><span class="dim mono">10 / 14</span><a href="wear.html" aria-label="下一篇">→</a><button class="thm" type="button" onclick="const r=document.documentElement,n=r.dataset.gn==='light'?'dark':'light';r.dataset.gn=n;try{localStorage.setItem('gn-mode',n)}catch(e){}">亮 / 暗</button></div></nav>
+<main class="col">
+<div class="top"><div class="lbl"><b>10</b>　输出　·　融合 5 篇原笔记</div><h1>训练与体测</h1></div>
+<article>
+<p>输出端两件事：怎么练，和怎么读体测给的数。体态报告和体脂秤给的都是估算，0.4°、0.9°、1 cm 这种小差在测量误差之内，不当真；值得留下的只有几项较大的原始数值，穿贴身衣服复测、两次一致才算真实特征。训练策略按个人目标、健康状况和耐受度调，原来写在这里的个人方案在 2026-11-16 那次改写时被删掉了，找不回。</p>
+<h2 id="一步一步读一份体测报告">一步一步：读一份体测报告</h2>
+<p>下面把这页的判断排成一串函数（排法是补写的，每一步的内容都来自原笔记）：</p>
+<pre class="txt"><code>read_report(报告):
+    方法     = 正面照 + 侧面照 → 2D 关节点识别 → 算角度
+    误差     = 几度；穿宽松衣裤时关节点落在衣服上，侧面&quot;骨盆前倾&quot;最不可靠
+    for 每一项 in 报告:
+        if 差值 ≤ 误差:   在误差内，不视为真实偏差     # 全身左右倾 0.4°、上半身前倾 0.9°、腰左右偏 1 cm
+        else:             留下原始数值，复测对比       # 体侧屈 左 43.4° / 右 36.8°
+    复测     = 穿贴身衣服，同样条件再测
+    真实特征 = 两次结果一致的那几项
+    丢掉     = 模板图、分数、排名（&quot;未来姿勢&quot;图、70 分、同世代ランク C）
+
+BIA(身体):
+    读数     = 算法(微弱电流的阻抗)          # 估算，不是直接测脂肪或肌肉
+    干扰     = 水分、进食、运动、体位、设备算法
+    趋势     = 相近时间、相似饮食和活动条件下的重复读数</code></pre>
+<p>读法和<a href="evidence.html">证据与方法</a>那页一样：先问这个数是怎么来的，再问它比误差大不大，最后只拿重复得出来的结论。</p>
+<figure class="f-training box"><span class="tag">图 · 测量误差带</span>
+<style>
+.f-training{margin:2.2em 0;padding:34px 20px 18px}
+.f-training svg{width:100%;height:auto;display:block;background-image:linear-gradient(var(--g1) 1px,transparent 1px),linear-gradient(90deg,var(--g1) 1px,transparent 1px);background-size:20px 20px;user-select:none;-webkit-user-select:none}
+.f-training .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.f-training button{font:12px ui-monospace,Menlo,Consolas,monospace;padding:7px 11px;min-height:36px;border:1px solid var(--rule);background:none;color:var(--ink);cursor:pointer}
+.f-training button:hover{border-color:var(--acc);color:var(--acc)}
+.f-training button.main,.f-training button.on{background:var(--accfill);border-color:var(--accfill);color:var(--accink)}
+.f-training input[type=range]{accent-color:var(--acc);width:110px}
+.f-training label{display:inline-flex;align-items:center;gap:6px;font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--mute);min-height:36px}
+.f-training label b{font-weight:400;color:var(--ink);min-width:3.6em}
+.f-training .ro{margin:12px 0 0;font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+.f-training .ro span{display:block;color:var(--mute)}
+.f-training .mono{font:11px ui-monospace,Menlo,Consolas,monospace;fill:var(--mute)}
+.f-training .num{font:11px ui-monospace,Menlo,Consolas,monospace;fill:var(--ink);stroke:var(--paper);stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+.f-training .zh{font-size:12px;fill:var(--mute)}
+.f-training .zhi{font-size:12.5px;fill:var(--ink)}
+.f-training .sym{font:italic 13px Georgia,serif;fill:var(--ink)}
+.f-training .tg rect{fill:var(--accfill)}
+.f-training .tg text{font:600 10px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;fill:var(--accink)}
+.f-training .row{cursor:pointer}
+.f-training .hit{fill:transparent}
+.f-training .row:hover .hit,.f-training .hit.sel{fill:var(--hov)}
+</style>
+<svg viewBox="0 0 540 336" role="img" aria-label="测量误差带：体态报告里的左右数值和小偏差，各带一条误差条，按误差大小判断在误差内还是值得复测">
+<g id="f-training-g"></g>
+</svg>
+<div class="ctl">
+<label>角度误差 ±<input type="range" id="f-training-e" min="0" max="8" step="0.1" value="3"><b id="f-training-e-v"></b></label>
+<label>位置误差 ±<input type="range" id="f-training-c" min="0" max="4" step="0.1" value="1.5"><b id="f-training-c-v"></b></label>
+</div>
+<div class="ctl">
+<button id="f-training-play" class="main">播放：误差从 0 扫到 8°</button>
+<button id="f-training-p0">误差 0（全当真）</button>
+<button id="f-training-p3" class="on">±3°</button>
+<button id="f-training-p6">±6°</button>
+</div>
+<p class="ro" id="f-training-ro"></p>
+<figcaption>五行是 2026-05-31 体态报告里的数：上两行是左右成对的原始数值（体侧屈、举臂），每个圆点带一条误差条，两条误差条重叠就说明这点左右差可能只是测量本身的抖动；下三行是相对 0 的小偏差（全身左右倾、上半身前倾、腰左右偏），误差条盖住 0 线就算在误差内。拖滑块改误差，右侧标签随之在"在误差内"和"值得复测"之间切换；点一行看原笔记怎么说。±3°、±1.5 cm 是示意取值，原笔记只说这类方法"有几度误差"。</figcaption>
+<script>
+{
+  const F = document.querySelector('.f-training');
+  const $ = id => F.querySelector('#f-training-' + id);
+  const G = $('g');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tw = s => { let w = 0; for (const ch of s) w += /[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 10.5 : 6.4; return w; };
+  const tag = (x, y, s) => '<g class="tg"><rect x="' + x + '" y="' + (y - 11) + '" width="' + (tw(s) + 12).toFixed(1) + '" height="16"/><text x="' + (x + 6) + '" y="' + (y + 1) + '">' + s + '</text></g>';
+
+  /* ---------- 数据（原笔记的数） ---------- */
+  const ROWS = [
+    { k: 'pair', name: '体侧屈', u: '°', L: 43.4, R: 36.8, note: '原笔记：值得保留、复测对比；报告把左右差 6.6° 评为「理想」，举臂差 4° 反被指出有差异，阈值不一致' },
+    { k: 'pair', name: '举臂', u: '°', L: 172.1, R: 176.1, note: '原笔记：值得复测；举臂时双手合掌、肘弯曲，会影响数值' },
+    { k: 'dev', name: '全身左右倾', u: '°', d: 0.4, note: '原笔记："0.4°、0.9°、1 cm 都在这类方法的误差范围内，不应视为真实偏差"' },
+    { k: 'dev', name: '上半身前倾', u: '°', d: 0.9, note: '原笔记："0.4°、0.9°、1 cm 都在这类方法的误差范围内，不应视为真实偏差"' },
+    { k: 'dev', name: '腰左右偏', u: 'cm', d: 1.0, note: '原笔记："0.4°、0.9°、1 cm 都在这类方法的误差范围内，不应视为真实偏差"' }
+  ];
+  const st = { e: 3, c: 1.5, sel: 0 };
+  const errOf = r => (r.u === 'cm' ? st.c : st.e);
+  const diffOf = r => (r.k === 'pair' ? Math.abs(r.L - r.R) : Math.abs(r.d));
+  // 成对：两条误差条 [L−e, L+e] 与 [R−e, R+e] 重叠 ⇔ |L−R| ≤ 2e；单值：误差条盖住 0 ⇔ |d| ≤ e
+  const within = r => (r.k === 'pair' ? diffOf(r) <= 2 * errOf(r) + 1e-9 : diffOf(r) <= errOf(r) + 1e-9);
+
+  /* ---------- 画面 ---------- */
+  const AX0 = 164, AX1 = 418, MID = (AX0 + AX1) / 2, SPAN = 12, PX = (AX1 - AX0) / 2 / SPAN; // 每行局部坐标 ±12 单位
+  const Y0 = 78, DY = 50;
+  const f1 = v => v.toFixed(1);
+  const sp = r => (r.u === 'cm' ? ' cm' : r.u);
+  function strip() {
+    const names = ['输入', '加工', '调控', '输出'], w = 62, x0 = 540 - 14 - 4 * w - 3 * 4;
+    let s = '';
+    names.forEach((n, i) => {
+      const x = x0 + i * (w + 4), on = i === 3;
+      s += '<rect x="' + x + '" y="10" width="' + w + '" height="18" style="fill:' + (on ? 'var(--accfill)' : 'none') + ';stroke:' + (on ? 'var(--accfill)' : 'var(--rule)') + ';stroke-width:1"/>';
+      s += '<text x="' + (x + w / 2) + '" y="23" text-anchor="middle" style="font-size:11px;fill:' + (on ? 'var(--accink)' : 'var(--mute)') + '">' + n + '</text>';
+    });
+    s += '<text class="mono" x="' + (x0 - 8) + '" y="23" text-anchor="end">身体流水线</text>';
+    return s;
+  }
+  function bar(x, y, e, col) {
+    const a = x - e * PX, b = x + e * PX;
+    return '<line x1="' + a.toFixed(1) + '" y1="' + y + '" x2="' + b.toFixed(1) + '" y2="' + y + '" style="stroke:' + col + ';stroke-width:1.4"/>' +
+      '<line x1="' + a.toFixed(1) + '" y1="' + (y - 4) + '" x2="' + a.toFixed(1) + '" y2="' + (y + 4) + '" style="stroke:' + col + ';stroke-width:1.2"/>' +
+      '<line x1="' + b.toFixed(1) + '" y1="' + (y - 4) + '" x2="' + b.toFixed(1) + '" y2="' + (y + 4) + '" style="stroke:' + col + ';stroke-width:1.2"/>';
+  }
+  function render() {
+    let s = strip();
+    s += '<text class="mono" x="14" y="52">原始数值</text><text class="mono" x="' + MID + '" y="52" text-anchor="middle">每行局部刻度 ±12（° 或 cm）· ● 左 ○ 右</text><text class="mono" x="430" y="52">判断</text>';
+    ROWS.forEach((r, i) => {
+      const y = Y0 + i * DY, e = errOf(r), ok = within(r), sel = i === st.sel;
+      s += '<g class="row" data-i="' + i + '"><rect class="hit' + (sel ? ' sel' : '') + '" x="8" y="' + (y - 22) + '" width="524" height="' + (DY - 4) + '"/>';
+      if (sel) s += '<line x1="8" y1="' + (y - 22) + '" x2="8" y2="' + (y + DY - 26) + '" style="stroke:var(--acc);stroke-width:2"/>';
+      // 名称和数值
+      s += '<text class="zhi" x="16" y="' + (y - 3) + '">' + r.name + '</text>';
+      s += '<text class="mono" x="16" y="' + (y + 13) + '">' + (r.k === 'pair' ? '左 ' + f1(r.L) + ' / 右 ' + f1(r.R) + r.u : '偏差 ' + f1(r.d) + sp(r)) + '</text>';
+      // 轴和刻度
+      s += '<line x1="' + AX0 + '" y1="' + (y + 12) + '" x2="' + AX1 + '" y2="' + (y + 12) + '" style="stroke:var(--line);stroke-width:1"/>';
+      for (let k = -SPAN; k <= SPAN; k += 2) {
+        const x = MID + k * PX;
+        s += '<line x1="' + x.toFixed(1) + '" y1="' + (y + 12) + '" x2="' + x.toFixed(1) + '" y2="' + (y + (k ? 15 : 18)) + '" style="stroke:var(--rule);stroke-width:1"/>';
+      }
+      if (r.k === 'pair') {
+        const c = (r.L + r.R) / 2, xL = MID + (r.L - c) * PX, xR = MID + (r.R - c) * PX;
+        const col = ok ? 'var(--mute)' : 'var(--acc)';
+        // 重叠区
+        const lo = Math.max(r.L, r.R) - e, hi = Math.min(r.L, r.R) + e;
+        if (hi > lo) s += '<rect x="' + (MID + (lo - c) * PX).toFixed(1) + '" y="' + (y - 9) + '" width="' + ((hi - lo) * PX).toFixed(1) + '" height="18" style="fill:var(--plane);stroke:none"/>';
+        s += bar(xL, y - 3, e, col) + bar(xR, y + 3, e, col);
+        s += '<circle cx="' + xL.toFixed(1) + '" cy="' + (y - 3) + '" r="4.2" style="fill:var(--acc)"/>';
+        s += '<circle cx="' + xR.toFixed(1) + '" cy="' + (y + 3) + '" r="4.2" style="fill:var(--paper);stroke:var(--acc);stroke-width:1.6"/>';
+        s += '<text class="num" x="' + MID + '" y="' + (y - 12) + '" text-anchor="middle">差 ' + f1(diffOf(r)) + r.u + ' · 2e = ' + f1(2 * e) + r.u + '</text>';
+      } else {
+        const x0 = MID, xd = MID + r.d * PX, col = ok ? 'var(--mute)' : 'var(--acc)';
+        s += '<line x1="' + x0 + '" y1="' + (y - 14) + '" x2="' + x0 + '" y2="' + (y + 12) + '" style="stroke:var(--faint);stroke-width:1;stroke-dasharray:3 3"/>';
+        s += '<text class="sym" x="' + (x0 - 4) + '" y="' + (y - 14) + '" text-anchor="end">0</text>';
+        s += bar(xd, y, e, col);
+        s += '<circle cx="' + xd.toFixed(1) + '" cy="' + y + '" r="4.2" style="fill:var(--acc)"/>';
+        s += '<text class="num" x="' + (xd + 8).toFixed(1) + '" y="' + (y - 7) + '">' + f1(r.d) + sp(r) + ' · e = ' + f1(e) + '</text>';
+      }
+      // 判断
+      if (ok) s += '<text class="zh" x="430" y="' + (y + 4) + '">在误差内</text>';
+      else s += tag(430, y + 3, '值得复测');
+      s += '</g>';
+    });
+    // 读法提示
+    const yb = Y0 + ROWS.length * DY - 8;
+    s += '<text class="zh" x="16" y="' + yb + '">重叠 = 这点差可能只是测量本身的抖动；复测要穿贴身衣服，两次一致才算</text>';
+    G.innerHTML = s;
+    G.querySelectorAll('.row').forEach(g => g.addEventListener('click', () => { st.sel = +g.getAttribute('data-i'); refresh(); }));
+    readout();
+  }
+  function readout() {
+    const inn = ROWS.filter(within), out = ROWS.filter(r => !within(r));
+    const nm = r => r.name + ' ' + f1(diffOf(r)) + sp(r);
+    const r = ROWS[st.sel];
+    let html = '角度误差 ±' + f1(st.e) + '°、位置误差 ±' + f1(st.c) + ' cm：在误差内 ' + inn.length + ' 项' + (inn.length ? '（' + inn.map(nm).join('，') + '）' : '') +
+      '，值得复测 ' + out.length + ' 项' + (out.length ? '（' + out.map(nm).join('，') + '）' : '');
+    html += '<span>选中 ' + r.name + '：' + (within(r) ? '在误差内' : '超出误差，值得复测') + ' · ' + r.note + '</span>';
+    if (st.sel === 1 && within(r)) html += '<span>举臂差 4.0° 在 ±' + f1(st.e) + '° 下算在误差内；原笔记仍把它列为值得复测的原始数值，误差取到 2° 以下时它就跳出来</span>';
+    html += '<span>复测时穿贴身衣服，两次结果一致的才算真实特征</span>';
+    $('ro').innerHTML = html;
+  }
+  function ui() {
+    $('e').value = st.e; $('c').value = st.c;
+    $('e-v').textContent = f1(st.e) + '°'; $('c-v').textContent = f1(st.c) + ' cm';
+    $('p0').classList.toggle('on', st.e === 0); $('p3').classList.toggle('on', st.e === 3); $('p6').classList.toggle('on', st.e === 6);
+    $('play').textContent = playing ? '暂停' : '播放：误差从 0 扫到 8°';
+  }
+  function refresh() { ui(); render(); }
+
+  /* ---------- 操作 ---------- */
+  $('e').addEventListener('input', e => { st.e = +e.target.value; stop(); refresh(); });
+  $('c').addEventListener('input', e => { st.c = +e.target.value; refresh(); });
+  $('p0').addEventListener('click', () => { stop(); st.e = 0; refresh(); });
+  $('p3').addEventListener('click', () => { stop(); st.e = 3; refresh(); });
+  $('p6').addEventListener('click', () => { stop(); st.e = 6; refresh(); });
+  let playing = false, last = 0, dir = 1;
+  function stop() { playing = false; }
+  function frame(t) {
+    if (!playing) { ui(); return; }
+    const dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
+    st.e += dir * dt * 2.4;
+    if (st.e >= 8) { st.e = 8; dir = -1; } else if (st.e <= 0) { st.e = 0; dir = 1; }
+    st.e = Math.round(st.e * 100) / 100;
+    refresh(); requestAnimationFrame(frame);
+  }
+  $('play').addEventListener('click', () => {
+    playing = !playing; last = 0;
+    if (playing) { if (st.e >= 8) dir = -1; else if (st.e <= 0) dir = 1; requestAnimationFrame(frame); }
+    ui();
+  });
+
+  refresh();
+  if (reduce) playing = false;
+}
+</script>
+</figure>
+<h2 id="体态报告复核测量日-2026-05-31">体态报告复核（测量日 2026-05-31）</h2>
+<p>原页页首附着的报告（体态矫正.pdf，4 页）放在下面。公开版把报告重画了一遍：真人照片换成几何人形，店铺标志、二维码、器械照片都去掉了，数值和说明照原报告翻译成中文。报告里记录了骨盆与腰部姿势、身体左右偏移等观察，并列出拉伸、器械训练和日常负重建议。下面是 2026-11-17 的核对补充，全部保留。</p>
+<figure class="orig"><div class="gal" tabindex="0"><img src="../orig/training-karte-1.svg" alt="体态报告（4 页，几何人形重画版） 第 1 页" loading="lazy"><img src="../orig/training-karte-2.svg" alt="体态报告（4 页，几何人形重画版） 第 2 页" loading="lazy"><img src="../orig/training-karte-3.svg" alt="体态报告（4 页，几何人形重画版） 第 3 页" loading="lazy"><img src="../orig/training-karte-4.svg" alt="体态报告（4 页，几何人形重画版） 第 4 页" loading="lazy"></div><figcaption>重画图：体态报告（4 页）　·　来自「体态与体能报告复核（测量日2026-05-31）」　·　左右滑动看 4 页</figcaption></figure>
+<p>报告来源。健身房用的「カルティ シセイカルテ」，由株式会社Sapeet 开发（东大系创业公司，PKSHA 集团，出处待查），是卖给整骨院、健身房的商业 SaaS。官方宣传的用途包括让顾客持续到店、提高入会率，“本质是营销工具，不是研究机构的评估”。没有找到该产品公开的精度验证研究。</p>
+<p>测量方法。一张正面照加一张侧面照，2D 关节点识别后算角度。当天穿宽松 T 恤和长裤，骨盆和髋关节点落在衣服上，侧面「骨盆前倾」是全报告最不可靠的一项。全身左右倾 0.4°、上半身前倾 0.9°、腰左右偏 1 cm 都在这类方法的误差范围内，不应视为真实偏差。</p>
+<p>值得保留、复测对比的原始数值：</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>数值</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>体侧屈</td>
+<td>左 43.4°、右 36.8°</td>
+<td>左右差 6.6°</td>
+</tr>
+<tr class="even">
+<td>举臂</td>
+<td>左 172.1°、右 176.1°</td>
+<td>举臂时双手合掌、肘弯曲，会影响数值</td>
+</tr>
+<tr class="odd">
+<td>体前屈</td>
+<td>88.1°</td>
+<td>照片中直膝、指尖接近脚面，属于正常到轻度偏紧</td>
+</tr>
+</tbody>
+</table></div>
+<p>复测时穿贴身衣服，两次结果一致的才算真实特征。</p>
+<p>报告的自相矛盾：</p>
+<ul>
+<li>文字说颈部向左倾，但「頭の左右傾き」为 0，只有「首の左右位置ずれ」2 cm（位置偏移不等于倾斜）。</li>
+<li>预测「右片あがり」（右肩高），但「肩の高さずれ」为 0。</li>
+<li>侧面测出头部向后倾 4.4°、后偏 1.7 cm，却解释为背和腰变圆，而「猫背」为 0；照片中头大致在肩上方，没有头前伸。</li>
+<li>「反り腰」只靠不可靠的骨盆角度支撑，「腰の前後位置ずれ」为 0。</li>
+<li>侧屈左右差 6.6° 被评为「理想」，举臂差 4° 反被指出有差异，阈值不一致。</li>
+</ul>
+<p>推荐内容的问题：</p>
+<ul>
+<li>「三角筋ストレッチ」与反り腰无关。骨盆前倾的常规思路是拉伸髂腰肌、股直肌，加强臀肌和腹肌。</li>
+<li>「ペックフライ」用于圆肩，方向相反。圆肩通常拉伸胸肌，加强三角肌后束和中下斜方肌（反向飞鸟）。</li>
+<li>「ローバック」与报告自己说的腰部肌肉紧张相矛盾。</li>
+<li>器械推荐页实质是推销店内器械。</li>
+</ul>
+<p>「未来姿勢」肌肉紧张图：粉色区域（大腿前侧、后腰、右肩上方、左背阔肌一带、左腿后侧）是按「右片あがり×反り腰」类型套的模板，并非实测，照片无法测肌肉硬度。理论来源是下交叉综合征，研究支持不强。黄色「容易长脂肪」部位与体态无关，可忽略。唯一有实测支撑的是大腿后侧轻度偏紧。</p>
+<p>三个自测，都左右对比：</p>
+<ul>
+<li>俯卧屈膝：脚跟碰不到臀部，或臀部翘起，说明大腿前侧偏紧。</li>
+<li>仰卧屈髋试验（托马斯试验）：躺在床沿，抱单膝到胸前，另一侧大腿抬离床面，说明髋屈肌偏紧。</li>
+<li>仰卧直腿抬高：不到约 70° 就明显牵拉，说明腘绳肌偏紧。</li>
+</ul>
+<p>可信的部分只有这些：站姿整体对称，重心正常，腘绳肌可能轻度偏紧，侧屈可能略不对称。“70 分”和「同世代ランク C」没有公开依据，不必在意。</p>
+<p>报告本身只是一次评估记录，不是诊断或固定处方：静态姿势或左右差异不能单独诊断疾病，也不能据此确定将来一定会疼或出现某种姿势问题。</p>
+<p>关于物理治疗师：无症状时没必要为体态去看，静态体态的小偏差和疼痛关联很弱。治疗师在肌肉长度、力量、动作代偿和综合解读上明显优于照片 AI，但测体态角度本身也有几度误差。出现疼痛、麻木或功能受限时再去：走医保需先看整形外科，由医生开康复处方；整骨院、接骨院（柔道整復師）和「整体」都不是理学療法士。</p>
+<h2 id="体脂秤读数生物电阻抗分析">体脂秤读数：生物电阻抗分析</h2>
+<p>生物电阻抗分析（BIA）测的是身体对微弱电流的阻抗，再用设备算法估算体成分，不是直接测脂肪或肌肉。读数会随水分状态、进食、运动、体位和设备算法变。所以它和体态报告是同一个判断：设备给的是估算，不能尽信。要看趋势，就在相近时间、相似饮食和活动条件下重复测，把读数当估算看。家用设备显示的”肌肉年龄”“身体年龄”是设备自己定义的综合指标，不能证明肌肉流失、代谢快慢或身体机能老化。以后的复测数据也记在这一页。</p>
+<h2 id="训练策略">训练策略</h2>
+<p>健康目标不需要达到某个固定的卧推、深蹲或引体向上数字。力量标准受体重、训练经历、技术、年龄和测试方式影响。WHO 给成年人的是每周的有氧活动量，加上每周至少两天肌力活动，这是公共健康建议，不是个人必须达到的举重门槛（<a href="https://iris.who.int/server/api/core/bitstreams/f3885485-e7eb-4504-8026-edd9bb53a6ee/content">WHO 身体活动指南</a>）。</p>
+<pre class="txt"><code>week():
+    基础   = 规律有氧活动
+    抗阻   = 每周至少两天肌力活动 → 维持肌力，给骨骼适当负荷
+    高强度 = 身体状况、训练基础、恢复允许时，偶尔短时间歇或短冲刺 → 补快速发力
+    负荷   = 循序渐进，结合技术、恢复、睡眠和既往伤病
+    比例   = 不固定，按个人目标、健康状况和耐受度调</code></pre>
+<p>肌肉、肌腱和关节的适应速度不同，所以加负荷要慢，负荷、动作范围和恢复安排按自己的耐受调。抗阻运动帮助维持肌力，也是骨骼健康活动的一部分；没有对所有人都”完美”的深蹲或硬拉重量。核心训练改善躯干力量和控制。哑铃、杠铃和器械各有适用场景，风险取决于动作、负荷、个体和训练计划。肾功能正常时，一般的肌肉增长和常见的高蛋白摄入不等于肾损伤；已有肾病的按医疗建议。蛋白质吃多少、怎么配，见<a href="protein.html">蛋白质合成</a>；吃多少热量配合训练，见<a href="intake.html">每日摄入</a>。</p>
+<p>快缩和慢缩肌纤维的比例是天生的底子（原稿）：“多数骨骼肌在数量上接近 I 型（红）与 II 型（白）各占一半，但个体差异极大——同一个部位，有人天生 30% 红肌，有人天生 70%。这是基因定的底子，也是为什么有人天生适合长跑、有人天生适合短跑。”三条供能通道和收缩机制见<a href="energy.html">能量与代谢</a>的肌肉端。</p>
+<p>原来的个人方案。这一页是全库被改写得最空的：现在的版本里残留着两句否定，“不宜仅以’符合演化’作为依据”和”不能据此断定达到某个体重倍数后必然受伤或应停止加重”，说明原文里有一个按演化论据安排训练比例的说法，和一个”到某个体重倍数就该停止加重”的说法。具体怎么写的、数字是多少，都找不回。</p>
+<p>原文（已删，从残迹推断）：训练比例按”符合演化”来定；力量练到某个体重倍数之后容易受伤，应停止加重。</p>
+<p>审核：演化上说得通不等于对个人合适，比例要按目标、健康状况和耐受度调；肌肉、肌腱、关节适应速度不同是真的，所以加重要慢，但没有一个对所有人都成立的”体重倍数上限”。哪天找回原稿，把原话补进”原文”这一格。</p>
+<h2 id="平衡板">平衡板</h2>
+<p>滚筒型平衡板是不稳定表面，用来练平衡和本体感觉。原页状态标着”定稿”，但只剩这一句，状态不对。</p>
+<p>原文（已删，从残迹推断）：平衡板能强化腹横肌、多裂肌，强化韧带，预防运动损伤。</p>
+<p>审核：练的时候肌肉怎么参与、能带来什么适应，取决于具体动作、难度和练的人；单凭”用了平衡板”推不出它会选择性强化腹横肌、多裂肌，或强化韧带、预防损伤。可以留下的结论就是开头那句：它是练平衡和本体感觉的工具。</p>
+<blockquote class="src"><p>原笔记（5 篇）：健身策略调整、滚筒型平衡板、体态与体能报告复核（测量日2026-05-31）、生物电阻抗分析、快缩型肌纤维（原稿）</p>
+</blockquote>
+<blockquote>
+<p>这几篇改写前的原稿已找不回，按现在的版本写：健身策略调整（原来的个人方案、演化论据和体重倍数已删）、滚筒型平衡板（腹横肌、多裂肌、韧带、预防损伤的原说法已删）、生物电阻抗分析、体态与体能报告复核（上半段”本次报告记录”是改写后的措辞；“核对补充 2026-11-17”是改写后新加的，全部保留）</p>
+</blockquote>
+</article>
+<nav class="pn"><a href="rhythm.html"><span>← 09</span>光照、氨基酸、压力与节律</a><a class="n" href="wear.html"><span>11 →</span>穿着、床品、水与镜片</a></nav>
+</main>
+</body>
+</html>

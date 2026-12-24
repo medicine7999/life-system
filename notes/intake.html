@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每日摄入、过载与碳水 · 生活系统笔记</title>
+<meta name="claude:search" content="生活系统笔记的一篇讲解页，暗底紫色技术笔记风格，把身体看成输入、加工、调控、输出，带可操作的小图和原笔记里的原图。">
+<style>
+:root{color-scheme:dark;
+--paper:#0c0b12;--ink:#e9e8f1;--mute:#9a97ad;--faint:#625f75;
+--rule:rgba(233,232,241,.18);--line:rgba(233,232,241,.08);--plane:rgba(255,255,255,.035);
+--g1:rgba(255,255,255,.035);--acc:#b1a6ff;--accfill:#6f5ce8;--accink:#fff;
+--hov:rgba(177,166,255,.10);--glow:rgba(177,166,255,.45);--link:#c3baff;--hin:#7fa8e6;--hbd:#e06d7b;--hfl:#86c9a0}
+:root[data-gn=light]{color-scheme:light;
+--paper:#f6f5f9;--ink:#17151f;--mute:#5f5c6f;--faint:#a19eb0;
+--rule:rgba(23,21,31,.22);--line:rgba(23,21,31,.09);--plane:rgba(23,21,31,.035);
+--g1:rgba(40,30,90,.06);--acc:#5a48d8;--accfill:#6a58e6;
+--hov:rgba(106,88,230,.09);--glow:transparent;--link:#4a3ac9;--hin:#2f6fc0;--hbd:#c0303f;--hfl:#2f8a55}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);scroll-padding-top:60px}
+html body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+code{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:.86em;background:var(--plane);padding:.1em .3em;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--plane);padding:14px 16px;line-height:1.55;border-left:1px solid var(--rule)}
+pre code{background:none;padding:0;font-size:13.5px;overflow-wrap:normal}
+mark{background:none;color:var(--acc);font-weight:600;text-shadow:0 0 14px var(--glow)}
+.mono{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace}
+.lbl{font:500 11px/1.4 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;align-items:center;gap:18px;padding:12px 0;font-size:14px}
+.bar a{color:var(--ink);text-decoration:none}
+.bar a:hover{color:var(--acc)}
+.bar .sp{flex:1}
+.bar .dim{color:var(--mute)}
+.thm{font:11px ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.12em;padding:4px 9px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer}
+.thm:hover{color:var(--acc);border-color:var(--acc)}
+/* 四角折线 */
+.box{position:relative;padding:20px 22px}
+.box::before,.box::after{content:"";position:absolute;inset:0;pointer-events:none;background-repeat:no-repeat;
+--c:var(--rule)}
+.box::before{background:linear-gradient(var(--c),var(--c)) top left/12px 1px,linear-gradient(var(--c),var(--c)) top left/1px 12px,
+linear-gradient(var(--c),var(--c)) top right/12px 1px,linear-gradient(var(--c),var(--c)) top right/1px 12px;background-repeat:no-repeat}
+.box::after{background:linear-gradient(var(--c),var(--c)) bottom left/12px 1px,linear-gradient(var(--c),var(--c)) bottom left/1px 12px,
+linear-gradient(var(--c),var(--c)) bottom right/12px 1px,linear-gradient(var(--c),var(--c)) bottom right/1px 12px;background-repeat:no-repeat}
+.tag{position:absolute;top:-9px;left:20px;background:var(--accfill);color:var(--accink);padding:0 6px;font:600 10.5px/18px ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.14em}
+
+.col{max-width:720px;margin:0 auto;padding:0 22px}
+.top{padding:64px 0 8px}
+.top .lbl b{color:var(--acc);font-weight:600;text-shadow:0 0 12px var(--glow)}
+h1{font-size:clamp(28px,4.6vw,40px);line-height:1.2;margin:14px 0 0;font-weight:700;letter-spacing:-.005em}
+article{padding:4px 0 32px}
+article>p:first-child{font-size:18.5px;line-height:1.75;margin:30px 0 12px;padding:2px 0 2px 18px;border-left:1px solid var(--acc)}
+h2{font-size:21px;line-height:1.35;margin:2.6em 0 .7em;padding-top:18px;border-top:1px solid var(--line);position:relative}
+h2::before{content:"";position:absolute;top:-1px;left:0;width:28px;height:1px;background:var(--acc);box-shadow:0 0 8px var(--glow)}
+h3{font-size:17.5px;margin:1.8em 0 .5em}
+table{border-collapse:collapse;font-size:14.5px;line-height:1.55;width:100%}
+.tw{overflow-x:auto;margin:1.4em 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;text-align:start;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px;border-bottom:1px solid var(--rule)}
+blockquote{margin:1.4em 0;padding:0 0 0 16px;border-left:1px solid var(--rule);color:var(--mute)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:28px 0 72px;border-top:1px solid var(--line);font-size:15px}
+.pn a{color:var(--ink);text-decoration:none;display:block}
+.pn a:hover{color:var(--acc)}
+.pn span{display:block;font:11px/1.8 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.14em;color:var(--mute)}
+.pn .n{text-align:end}
+figure{margin:2.2em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute);margin-top:10px}figcaption a{color:var(--acc)}.src{font-size:13.5px;color:var(--mute);border-left:1px solid var(--acc)}figure.orig img{display:block;width:100%;height:auto;background:#fff;border-radius:4px}figure.orig iframe{display:block;width:100%;border:1px solid var(--line);border-radius:4px;background:#fff}.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}.gal img{flex:0 0 88%;scroll-snap-align:start;border:1px solid var(--line)}
+</style>
+<script>try{const s=localStorage.getItem("gn-mode");if(s)document.documentElement.dataset.gn=s}catch(e){}</script>
+</head>
+<body>
+<nav class="bar"><div class="col in"><a href="../index.html">生活系统笔记</a><span class="sp"></span><a href="cooking.html" aria-label="上一篇">←</a><span class="dim mono">05 / 14</span><a href="protein.html" aria-label="下一篇">→</a><button class="thm" type="button" onclick="const r=document.documentElement,n=r.dataset.gn==='light'?'dark':'light';r.dataset.gn=n;try{localStorage.setItem('gn-mode',n)}catch(e){}">亮 / 暗</button></div></nav>
+<main class="col">
+<div class="top"><div class="lbl"><b>05</b>　加工　·　融合 10 篇原笔记</div><h1>每日摄入、过载与碳水</h1></div>
+<article>
+<p>每天吃多少不是参考一个死板的数字，而是围着每日能量消耗（TDEE）动态调整：想维持就等于 TDEE，想增肌高出 10% 到 15%，想减脂少 10% 到 20% 但不能低于基础代谢（BMR），长期高出 30% 会给多个器官带来负担。这是”毒与虚的平衡”落在能量上的版本，和<a href="curve.html">效益曲线</a>是同一个道理：太少和太多都会让系统失衡。</p>
+<p>先放一条硬约束，下面所有推荐都按它来。原话：“我的胃肠对刺激性食物比较敏感，吃了某些辛辣、刺激性调味料容易不舒服。为了减少不适，我选择避开它们，不勉强自己吃。”“我不吃黑胡椒、白胡椒、辣椒、辣椒粉、花椒，以及其他会让我不舒服的刺激性调味料。”它们主要用于调味，不是人体必需的营养来源，不吃不会造成营养缺乏、免疫力下降或身体变差，也不必为了所谓的营养或免疫好处勉强食用。“简单说：我的肠胃容易受刺激，这些刺激性调味料不吃也没有损失。”</p>
+<h2 id="摄入与过载">摄入与过载</h2>
+<p>TDEE 是每日总能量消耗。碳水化合物补充糖原损耗，防止肌肉分解；蛋白质负责肌肉合成与组织修复（蛋白质要多少见<a href="protein.html">蛋白质合成</a>，53 kg、每天抗阻训练时约 65–85 g/天）。</p>
+<p>原稿的标题是”启发思考：有关毒与虚的平衡之道”。每日食品的摄入量不是参考一个死板的数字，而是根据身体动态调整，写成一步一步就是：</p>
+<pre class="txt"><code>target(TDEE, BMR, 目标):
+    维持          → 摄入 = TDEE
+    健康增重/增肌 → 摄入 = TDEE × 1.10 ~ 1.15      # 同时必须保证充足的抗阻力训练，而不是直接冲到 30%
+    减脂          → 摄入 = TDEE × 0.80 ~ 0.90      # 通常少 300 到 500 大卡，但 摄入 ≥ BMR
+    长期 × 1.30   → 多器官负担：线粒体过载、消化与解毒负担、胰岛功能过载
+    摄入 &lt; BMR    → 代谢适应：甲状腺激素↓ → 心跳变缓、体温降低、免疫力下降</code></pre>
+<p>原话：“长期高出 30% 会造成多器官负担；而吃够基础代谢不仅不会让器官偷懒，反而是维持器官正常运转的底层底线。”</p>
+<p>算一个例子：如果每日总消耗是 2000 大卡，高出 30% 意味着每天多摄入 600 大卡。如果是短期（几天到几周）的”干净增重”并配合高强度力量训练，这部分热量会用于合成肌肉；但如果是长期、无运动配套的超量摄入，就会给器官带来沉重负担，原稿列了三种：</p>
+<p>代谢负担（<a href="energy.html">线粒体</a>过载）：细胞内的线粒体在处理过剩的营养（糖和脂肪）时，会产生大量的自由基（氧化应激），这会加速细胞老化和炎症。</p>
+<p>消化与解毒负担：胃肠道需要持续分泌胃酸和消化酶；肝脏要加班加点将多余的糖转化为脂肪存储；肾脏则需要过滤更多代谢产物（尤其是高蛋白摄入时）。</p>
+<p>胰岛功能过载：长期高热量摄入会导致胰岛素持续高分泌，久而久之细胞产生胰岛素抵抗，这是糖尿病的前兆。</p>
+<p>另一头是”器官偷懒”。原话：“’器官偷懒’在医学和生理学上其实并不成立。”基础代谢率（BMR）是躺在床上动也不动，光是呼吸、心跳、大脑运转、肝肾排毒、体温调节所需要的开销。器官不会因为”给多少吃多少”而退化。恰恰相反，器官的运作由植物神经和激素严格调控，心脏跳动、胃肠蠕动都是不由自主的肌肉运动，“只要有能量供应，它们就会像精密时钟一样 100% 出力”。吃得太少反而适得其反，这就是代谢适应：如果摄入的热量低于基础代谢，身体会误以为遭遇饥荒，为了活命，甲状腺激素分泌会减少，身体会主动让器官”节能减排”（心跳变缓、体温降低、免疫力下降），“身体为了省能而主动降低了代谢底线”。</p>
+<p>（核对：TDEE 和 BMR 都是估算值，不是精确测量；体重还受水分、活动、饮食记录误差影响，所以看一段时间的体重趋势比看单日数字有用。10%–15%、10%–20%、30% 这几个百分比是常用的起点，不是对所有人都精确的界线；“不低于 BMR”也是一条保守的下限，不是生理上一刀切的线。）</p>
+<figure class="f-intake box"><span class="tag">图 · 能量轴</span>
+<style>
+.f-intake{margin:2.2em 0;padding:34px 20px 18px}
+.f-intake svg{width:100%;height:auto;display:block;background-image:linear-gradient(var(--g1) 1px,transparent 1px),linear-gradient(90deg,var(--g1) 1px,transparent 1px);background-size:20px 20px;user-select:none;-webkit-user-select:none;touch-action:none}
+.f-intake .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.f-intake button{font:12px ui-monospace,Menlo,Consolas,monospace;padding:7px 11px;min-height:36px;border:1px solid var(--rule);background:none;color:var(--ink);cursor:pointer}
+.f-intake button:hover{border-color:var(--acc);color:var(--acc)}
+.f-intake button.main,.f-intake button.on{background:var(--accfill);border-color:var(--accfill);color:var(--accink)}
+.f-intake input[type=range]{accent-color:var(--acc);width:120px}
+.f-intake label{display:inline-flex;align-items:center;gap:6px;font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--mute);min-height:36px}
+.f-intake label b{font-weight:400;color:var(--ink);min-width:3.6em}
+.f-intake .ro{margin:12px 0 0;font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+.f-intake .ro span{display:block;color:var(--mute)}
+.f-intake .mono{font:11px ui-monospace,Menlo,Consolas,monospace;fill:var(--mute)}
+.f-intake .zh{font-size:12px;fill:var(--mute)}
+.f-intake .tg rect{fill:var(--accfill)}
+.f-intake .tg text{font:600 10px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;fill:var(--accink)}
+</style>
+<svg viewBox="0 0 540 304" role="img" aria-label="能量轴交互图：以 TDEE 为中心画出减脂、维持、增肌、长期高出 30% 几个区间和 BMR 下限，拖动摄入量看落在哪个区间">
+<defs>
+<pattern id="f-intake-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--hbd);stroke-width:1.2;stroke-opacity:.7"/></pattern>
+<pattern id="f-intake-hatch2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--mute);stroke-width:1;stroke-opacity:.5"/></pattern>
+</defs>
+<g id="f-intake-g"></g>
+</svg>
+<div class="ctl">
+<label>TDEE <input type="range" id="f-intake-tdee" min="1400" max="2700" step="50" value="2000"><b id="f-intake-tdee-v"></b></label>
+<label>BMR <input type="range" id="f-intake-bmr" min="1000" max="2000" step="10" value="1400"><b id="f-intake-bmr-v"></b></label>
+<label>摄入 <input type="range" id="f-intake-in" min="1000" max="3000" step="10" value="2600"><b id="f-intake-in-v"></b></label>
+</div>
+<div class="ctl">
+<button id="f-intake-p-keep">维持</button>
+<button id="f-intake-p-cut">减脂 −15%</button>
+<button id="f-intake-p-bulk">增肌 +12%</button>
+<button id="f-intake-p-30">+30%</button>
+<button id="f-intake-dur" class="on">持续：长期</button>
+</div>
+<p class="ro" id="f-intake-ro"></p>
+<figcaption>横轴是每日摄入，刻度按 TDEE 的百分比排开、下面同时写出大卡数：维持就是 TDEE 那条竖线，增肌高出 10% 到 15%，减脂少 10% 到 20% 但不能低于 BMR（斜线是低于 BMR 的代谢适应区），长期高出 30% 是原稿说的多器官负担。拖动紫色圆点或"摄入"滑块看落在哪一段；改 TDEE 时摄入的大卡数不动，同一份饭可以从盈余变成缺口。底下三组小块是原稿列的两头后果，落到哪头哪组亮。"持续"切到短期时，+30% 那段按原稿改读成"几天到几周的干净增重、配合高强度力量训练"。BMR 默认 1400 是示意，数值不对应个人情况。</figcaption>
+<script>
+{
+  const F = document.querySelector('.f-intake');
+  const $ = id => F.querySelector('#f-intake-' + id);
+  const svg = F.querySelector('svg'), G = $('g');
+  const tw = s => { let w = 0; for (const ch of s) w += /[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 10.5 : 6.4; return w; };
+  const tag = (x, y, s) => '<g class="tg"><rect x="' + x + '" y="' + (y - 11) + '" width="' + (tw(s) + 12).toFixed(1) + '" height="16"/><text x="' + (x + 6) + '" y="' + (y + 1) + '">' + s + '</text></g>';
+
+  /* ---------- 数值部分：原稿"每日摄入与过载"的区间 ---------- */
+  const st = { tdee: 2000, bmr: 1400, intake: 2600, longTerm: true };
+  function zone(intake, tdee, bmr, longTerm) {
+    const r = intake / tdee, b = bmr / tdee;
+    if (intake < bmr) return { k: 'low', zh: '低于 BMR：代谢适应' };
+    if (r < 0.8) return { k: 'deep', zh: '缺口超过 20%' };
+    if (r <= 0.9) return { k: 'cut', zh: '减脂（−10% 到 −20%）' };
+    if (r < 1.1) return { k: 'keep', zh: Math.abs(r - 1) < 0.005 ? '维持 = TDEE' : '维持附近' };
+    if (r <= 1.15) return { k: 'bulk', zh: '增肌（+10% 到 +15%）' };
+    if (r < 1.3) return { k: 'over', zh: '超出增肌区间' };
+    return longTerm ? { k: 'burden', zh: '长期 +30%：多器官负担' } : { k: 'short', zh: '短期 +30%：配合力量训练' };
+  }
+  const NOTE = {
+    low: '如果摄入的热量低于基础代谢，身体会误以为遭遇饥荒：甲状腺激素分泌减少，心跳变缓、体温降低、免疫力下降。"身体为了省能而主动降低了代谢底线。"',
+    deep: '还在 BMR 之上，但比常用减脂区间少得更多。原稿：减脂比 TDEE 少 10% 到 20%（通常 300 到 500 大卡），但不能低于 BMR。',
+    cut: '原稿：想减脂，比 TDEE 减少 10% 到 20%（通常是 300 到 500 大卡），但不能低于基础代谢（BMR）。',
+    keep: '原稿：想维持现状，目标摄入量等于 TDEE。"吃够基础代谢不仅不会让器官偷懒，反而是维持器官正常运转的底层底线。"',
+    bulk: '原稿：想健康增重/增肌，比 TDEE 高出 10% 到 15% 即可，同时必须保证充足的抗阻力训练。',
+    over: '原稿：增肌高出 10% 到 15% 即可，"而不是直接冲到 30%"。',
+    burden: '原稿：长期、无运动配套的超量摄入会给器官带来沉重负担：线粒体过载（自由基、氧化应激），消化与解毒负担（胃肠、肝、肾），胰岛功能过载（胰岛素抵抗）。',
+    short: '原稿：短期（几天到几周）的"干净增重"并配合高强度力量训练，这部分热量会用于合成肌肉。'
+  };
+
+  /* ---------- 画面 ---------- */
+  const X0 = 30, X1 = 514, R0 = 0.5, R1 = 1.5, BY = 112, BH = 26;
+  const X = r => X0 + (X1 - X0) * (r - R0) / (R1 - R0);
+  const Rof = x => R0 + (R1 - R0) * (x - X0) / (X1 - X0);
+  const clamp = (a, lo, hi) => Math.max(lo, Math.min(hi, a));
+  function strip(x, y, hi) {
+    const L = ['输入', '加工', '调控', '输出'];
+    let r = '';
+    L.forEach((n, i) => {
+      const cx = x + i * 62, on = hi.indexOf(i) >= 0;
+      r += '<rect x="' + cx + '" y="' + y + '" width="54" height="17" style="' + (on ? 'fill:var(--accfill);stroke:var(--accfill)' : 'fill:none;stroke:var(--rule)') + '"/>';
+      r += '<text x="' + (cx + 27) + '" y="' + (y + 12.5) + '" text-anchor="middle" style="font-size:11px;fill:var(' + (on ? '--accink' : '--mute') + ')">' + n + '</text>';
+      if (i < 3) r += '<text class="mono" x="' + (cx + 58) + '" y="' + (y + 12.5) + '" text-anchor="middle">·</text>';
+    });
+    return r + '<text class="mono" x="' + (x + 252) + '" y="' + (y + 12.5) + '">身体流水线 · 这页在输入</text>';
+  }
+  function seg(r0, r1, style) {
+    const a = Math.max(R0, r0), b = Math.min(R1, r1);
+    if (b <= a) return '';
+    return '<rect x="' + X(a).toFixed(1) + '" y="' + BY + '" width="' + (X(b) - X(a)).toFixed(1) + '" height="' + BH + '" style="' + style + '"/>';
+  }
+  function chip(x, y, w, txt, lit, colr) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="20" style="fill:' + (lit ? 'var(' + colr + ')' : 'none') + ';fill-opacity:' + (lit ? 0.22 : 0) + ';stroke:var(' + (lit ? colr : '--line') + ');stroke-width:' + (lit ? 1.3 : 1) + '"/>' +
+      '<text class="zh" x="' + (x + w / 2) + '" y="' + (y + 14) + '" text-anchor="middle" style="font-size:11px;fill:var(' + (lit ? '--ink' : '--faint') + ')">' + txt + '</text>';
+  }
+  function callout(r, row, txt, colr) {             // 区间标签：两排错开，细引线落到色带上
+    const x = X(r), y = row ? 68 : 88;
+    const w = tw(txt), tx = clamp(x - w / 2, X0, X1 - w);
+    return '<line x1="' + x.toFixed(1) + '" y1="' + (y + 4) + '" x2="' + x.toFixed(1) + '" y2="' + BY + '" style="stroke:var(--rule);stroke-width:1"/>' +
+      '<circle cx="' + x.toFixed(1) + '" cy="' + BY + '" r="1.8" style="fill:var(--mute)"/>' +
+      '<text class="zh" x="' + tx.toFixed(1) + '" y="' + y + '" style="font-size:11px;fill:var(' + colr + ')">' + txt + '</text>';
+  }
+  function render() {
+    const T = st.tdee, b = st.bmr / T, r = st.intake / T, Z = zone(st.intake, T, st.bmr, st.longTerm);
+    let s = strip(24, 8, [0]);
+    s += tag(24, 50, '每日摄入 · 以 TDEE 为中心');
+    // 色带
+    s += seg(R0, R1, 'fill:var(--plane);stroke:none');
+    s += seg(Math.max(b, 0.8), 0.9, 'fill:var(--hin);fill-opacity:.38');
+    s += seg(b, 0.8, 'fill:url(#f-intake-hatch2)');
+    s += seg(1.1, 1.15, 'fill:var(--hfl);fill-opacity:.45');
+    s += seg(1.15, 1.3, 'fill:url(#f-intake-hatch2)');
+    s += seg(1.3, R1, 'fill:var(--hbd);fill-opacity:' + (st.longTerm ? 0.38 : 0.12));
+    s += seg(R0, b, 'fill:url(#f-intake-hatch)');
+    s += '<rect x="' + X0 + '" y="' + BY + '" width="' + (X1 - X0) + '" height="' + BH + '" style="fill:none;stroke:var(--rule);stroke-width:1"/>';
+    // 区间标签
+    if (b > R0 + 0.02) s += callout((R0 + b) / 2, 1, '代谢适应', '--hbd');
+    if (b < 0.9) s += callout((Math.max(b, 0.8) + 0.9) / 2, 0, '减脂 −10~20%', '--hin');
+    s += callout(1.125, 1, '增肌 +10~15%', '--hfl');
+    s += callout(1.4, 0, st.longTerm ? '长期 +30%' : '短期 +30% · 练', '--hbd');
+    // TDEE 竖线
+    s += '<line x1="' + X(1) + '" y1="' + (BY - 12) + '" x2="' + X(1) + '" y2="' + (BY + BH + 6) + '" style="stroke:var(--ink);stroke-width:1.6"/>';
+    s += '<text class="mono" x="' + X(1) + '" y="' + (BY - 16) + '" text-anchor="middle" style="fill:var(--ink)">维持 = TDEE</text>';
+    // 刻度：百分比 + 大卡
+    for (let k = 0; k <= 10; k++) {
+      const rr = R0 + k * 0.1, x = X(rr);
+      s += '<line x1="' + x.toFixed(1) + '" y1="' + (BY + BH) + '" x2="' + x.toFixed(1) + '" y2="' + (BY + BH + (k % 5 ? 4 : 7)) + '" style="stroke:var(--mute);stroke-width:1"/>';
+      if (k % 2 === 0) {
+        s += '<text class="mono" x="' + x.toFixed(1) + '" y="' + (BY + BH + 18) + '" text-anchor="middle" style="fill:var(--ink)">' + Math.round(T * rr) + '</text>';
+        s += '<text class="mono" x="' + x.toFixed(1) + '" y="' + (BY + BH + 31) + '" text-anchor="middle">' + (rr === 1 ? '100%' : (rr > 1 ? '+' : '−') + Math.round(Math.abs(rr - 1) * 100) + '%') + '</text>';
+      }
+    }
+    s += '<text class="mono" x="' + X1 + '" y="' + (BY + BH + 44) + '" text-anchor="end">kcal / 天</text>';
+    // BMR 三角
+    if (b >= R0) {
+      const bx = X(b), by = BY + BH + 1;
+      s += '<line x1="' + bx.toFixed(1) + '" y1="' + BY + '" x2="' + bx.toFixed(1) + '" y2="' + (BY + BH) + '" style="stroke:var(--hbd);stroke-width:1.4;stroke-dasharray:3 2"/>';
+      s += '<polygon points="' + bx.toFixed(1) + ',' + (by + 34) + ' ' + (bx - 5).toFixed(1) + ',' + (by + 43) + ' ' + (bx + 5).toFixed(1) + ',' + (by + 43) + '" style="fill:var(--hbd)"/>';
+      s += '<text class="mono" x="' + (bx + 8).toFixed(1) + '" y="' + (by + 43) + '" style="fill:var(--hbd)">BMR ' + st.bmr + '</text>';
+    }
+    // 摄入与 TDEE 的差
+    const ix = X(clamp(r, R0, R1)), dy = BY + BH + 62;
+    const dcol = st.intake >= T ? '--hfl' : '--hin';
+    s += '<line x1="' + X(1) + '" y1="' + dy + '" x2="' + ix.toFixed(1) + '" y2="' + dy + '" style="stroke:var(' + dcol + ');stroke-width:5;stroke-opacity:.7"/>';
+    const diff = st.intake - T, dtxt = (diff >= 0 ? '+' : '−') + Math.abs(diff) + ' kcal（' + (diff >= 0 ? '+' : '−') + Math.abs(Math.round(diff / T * 100)) + '%）';
+    const dtx = diff >= 0 ? Math.min(ix + 8, X1 - tw(dtxt)) : Math.max(ix - 8 - tw(dtxt), X0);
+    s += '<text class="mono" x="' + dtx.toFixed(1) + '" y="' + (dy + 4) + '" style="fill:var(--ink)">' + dtxt + '</text>';
+    // 摄入点（可拖）
+    s += '<line x1="' + ix.toFixed(1) + '" y1="' + (BY - 4) + '" x2="' + ix.toFixed(1) + '" y2="' + dy + '" style="stroke:var(--acc);stroke-width:1.2"/>';
+    s += '<circle cx="' + ix.toFixed(1) + '" cy="' + (BY + BH / 2) + '" r="8" style="fill:var(--acc);stroke:var(--paper);stroke-width:2;cursor:ew-resize"/>';
+    // 后果三组
+    const CY = 236, low = Z.k === 'low', bur = Z.k === 'burden', ok = !low && !bur;
+    s += '<text class="zh" x="24" y="' + (CY - 8) + '" style="font-size:11px;fill:var(' + (low ? '--hbd' : '--mute') + ')">低于 BMR · 代谢适应</text>';
+    s += chip(24, CY, 86, '甲状腺激素↓', low, '--hbd') + chip(116, CY, 76, '心跳变缓', low, '--hbd') + chip(24, CY + 26, 86, '体温降低', low, '--hbd') + chip(116, CY + 26, 76, '免疫力下降', low, '--hbd');
+    s += '<text class="zh" x="210" y="' + (CY - 8) + '" style="font-size:11px;fill:var(' + (ok ? '--acc' : '--mute') + ')">吃够 BMR · 器官不偷懒</text>';
+    s += chip(210, CY, 124, '器官照常运转', ok, '--acc') + chip(210, CY + 26, 124, '像精密时钟 100% 出力', ok, '--acc');
+    s += '<text class="zh" x="352" y="' + (CY - 8) + '" style="font-size:11px;fill:var(' + (bur ? '--hbd' : '--mute') + ')">长期 +30% · 多器官负担</text>';
+    s += chip(352, CY, 78, '线粒体过载', bur, '--hbd') + chip(436, CY, 80, '胰岛功能过载', bur, '--hbd') + chip(352, CY + 26, 164, '消化与解毒负担（胃肠 肝 肾）', bur, '--hbd');
+    G.innerHTML = s;
+    readout(Z, diff);
+  }
+  function readout(Z, diff) {
+    const T = st.tdee;
+    $('ro').innerHTML = '摄入 ' + st.intake + ' kcal · TDEE ' + T + ' · BMR ' + st.bmr + ' · 比 TDEE ' + (diff >= 0 ? '多 ' : '少 ') + Math.abs(diff) + ' kcal（' + (diff >= 0 ? '+' : '−') + Math.abs(Math.round(diff / T * 100)) + '%）→ ' + Z.zh +
+      '<span>' + NOTE[Z.k] + '</span>' +
+      '<span>原稿的例子：TDEE ' + T + ' 时高出 30% 是每天多 ' + Math.round(T * 0.3) + ' kcal；减脂区间是 ' + Math.max(st.bmr, Math.round(T * 0.8)) + '–' + Math.round(T * 0.9) + ' kcal' + (st.bmr > T * 0.9 ? '（BMR 已高过整个减脂区间）' : st.bmr > T * 0.8 ? '（下端被 BMR 截住）' : '') + '</span>';
+  }
+  function ui() {
+    $('tdee').value = st.tdee; $('tdee-v').textContent = st.tdee;
+    $('bmr').max = st.tdee - 100; $('bmr').value = st.bmr; $('bmr-v').textContent = st.bmr;
+    $('in').min = Math.round(st.tdee * R0 / 10) * 10; $('in').max = Math.round(st.tdee * R1 / 10) * 10; $('in').value = st.intake; $('in-v').textContent = st.intake;
+    $('dur').textContent = st.longTerm ? '持续：长期' : '持续：短期 + 力量训练';
+    $('dur').classList.toggle('on', st.longTerm);
+  }
+  function fix() {
+    st.bmr = Math.min(st.bmr, st.tdee - 100);
+    st.intake = clamp(st.intake, Math.round(st.tdee * R0 / 10) * 10, Math.round(st.tdee * R1 / 10) * 10);
+  }
+  function refresh() { fix(); ui(); render(); }
+
+  /* ---------- 操作 ---------- */
+  $('tdee').oninput = e => { st.tdee = +e.target.value; refresh(); };
+  $('bmr').oninput = e => { st.bmr = +e.target.value; refresh(); };
+  $('in').oninput = e => { st.intake = +e.target.value; refresh(); };
+  const preset = f => () => { st.intake = Math.round(st.tdee * f / 10) * 10; refresh(); };
+  $('p-keep').onclick = preset(1); $('p-cut').onclick = preset(0.85); $('p-bulk').onclick = preset(1.12); $('p-30').onclick = preset(1.3);
+  $('dur').onclick = () => { st.longTerm = !st.longTerm; refresh(); };
+  function pt(e) { const m = svg.getScreenCTM().inverse(), q = svg.createSVGPoint(); q.x = e.clientX; q.y = e.clientY; return q.matrixTransform(m); }
+  let drag = false;
+  const setX = x => { st.intake = Math.round(clamp(Rof(x), R0, R1) * st.tdee / 10) * 10; refresh(); };
+  svg.addEventListener('pointerdown', e => {
+    const q = pt(e);
+    if (q.y < BY - 30 || q.y > BY + BH + 70 || q.x < X0 - 8 || q.x > X1 + 8) return;
+    drag = true; svg.setPointerCapture(e.pointerId); setX(q.x);
+  });
+  svg.addEventListener('pointermove', e => { if (drag) setX(pt(e).x); });
+  const end = () => { drag = false; };
+  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+
+  refresh();
+}
+</script>
+</figure>
+<h2 id="控糖先问是哪一种控糖">控糖：先问是哪一种控糖</h2>
+<p>原稿这段是一整段话，原样保留它的意思和说法：要看怎么定义控糖。普通人群稳定胰岛素水平和促进减重，胰岛素抵抗人群缓解胰岛素抵抗，糖前期人群减缓糖尿病发展，糖尿病人群与药物配合稳定血糖，这四种情况的控糖方式、标准、优先级是不同的。</p>
+<p>“很少有绝对健康的食物，对一方面健康，往往是另一方面在为你负重前行。对胰岛好，往往就是把压力转移给胃肠、大脑和心理健康。”所以不同情况的人，不同方面的优先级和取舍是不同的，要基于自己的基因、身体情况、工作学习需求、心理健康和情绪状态来设置和调整。学习相关知识，科学搭配、品类轮换，根据客观需求对应性调整碳水来源和比例，远比无脑对着某一个控糖食谱吃更健康、更可行。“你让一个只有轻度胰岛素抵抗的高脑力需求或高情绪稳定需求的打工人，每餐吃 1 拳糙米饭，那得到的不是健康，是工作出错、脑子丢包、情绪爆炸和心理疾病。”</p>
+<p>原文：“升糖越慢，对胃肠的刺激和消化负担越大，越不适合支持高脑力需求和高情绪稳定需求，也越容易让人情绪差、缺乏满足感、吃得郁郁寡欢。”</p>
+<p>审核：站一半。慢升糖的主食（糙米、全谷物）往往纤维多、更难消化，对”肠胃容易受刺激”的人负担确实更大，这一层对你成立。但升糖速度本身不直接决定胃肠负担和情绪：血糖反应受份量、加工、纤维、脂肪、蛋白质和个人情况共同影响，同样的低升糖可以来自加了蛋白和脂肪的一餐，胃肠未必更累。结论保留”按自己的需求取舍”，不把”慢升糖 = 伤胃伤情绪”当成规律。</p>
+<h2 id="碳水成瘾">碳水成瘾</h2>
+<p>原稿：进化心理学认为，人类在演化过程中学会了优先获取高能量的食物以维持生存。多巴胺系统在此过程中充当了强化学习与动机驱动的生物学基础，“其实就是在告诉我们吃什么更容易生存下去”。精制碳水能够最快转化为血糖，为大脑和身体供能，因此我们对碳水和糖的成瘾性强，这就是碳水成瘾现象。但在物质过剩的现代，这种机制导致了过量摄入。超加工食品计算出糖、脂肪与盐的比例，这个比例能最大化刺激大脑分泌多巴胺，同时避开饱腹感。</p>
+<p>（核对：“碳水成瘾”是对现象的描述，不是一个可以套用的诊断。促成过量的主要是高度加工、易得、适口性强的食物，尤其是糖和脂肪一起出现的组合，单独的碳水或单独的多巴胺解释不了全部。原稿最后一句讲的正是这个组合，方向是对的。）</p>
+<h2 id="碳水选择意面糙米蜂蜜">碳水选择：意面、糙米、蜂蜜</h2>
+<p>主食现在是杜兰小麦意面，按每天 200 g 干面算。全麦意面值不值得换，原稿按”小肠最终吸收了多少”来算，差距比标签上小得多，有几项几乎归零（吸收率取文献中的常见范围，个体差异和产品差异都很大，只看量级）：</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>营养素</th>
+<th>普通意面 摄入→吸收</th>
+<th>全麦意面 摄入→吸收</th>
+<th>吸收差</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>镁</td>
+<td>110 mg × ~35% ≈ 38 mg</td>
+<td>280 mg × ~25% ≈ 70 mg</td>
+<td>+约 30 mg</td>
+</tr>
+<tr class="even">
+<td>锌</td>
+<td>3 mg × ~30% ≈ 0.9 mg</td>
+<td>6 mg × ~15% ≈ 0.9 mg</td>
+<td>≈ 0</td>
+</tr>
+<tr class="odd">
+<td>铁</td>
+<td>2.8 mg × ~7% ≈ 0.2 mg</td>
+<td>7 mg × ~3% ≈ 0.2 mg</td>
+<td>≈ 0</td>
+</tr>
+<tr class="even">
+<td>维生素B1</td>
+<td>0.4 mg，吸收良好</td>
+<td>0.9 mg，吸收良好</td>
+<td>+约 0.4 mg</td>
+</tr>
+<tr class="odd">
+<td>B6、烟酸、叶酸</td>
+<td>—</td>
+<td>全麦高约 1.5–3 倍</td>
+<td>有实际差距</td>
+</tr>
+<tr class="even">
+<td>淀粉、蛋白质</td>
+<td>基本相同</td>
+<td>略少，蛋白消化率略低</td>
+<td>可忽略</td>
+</tr>
+</tbody>
+</table></div>
+<p>锌和铁基本被植酸抵消：植酸和锌的摩尔比超过 15 时，锌吸收率会落到约 15% 这一档，全麦正好在这个区间；精制面植酸少，吸收率能到 30% 左右。含量翻倍、吸收率减半，结果差不多（之前估的”全麦能多吸收 0.5–1 mg 锌”说多了，实际接近零）。更麻烦的是，植酸还会拖累同一餐里其它食物的锌和铁，比如沙丁鱼。镁有真实收益，但没那么大，吸收后大约多 30 mg（之前估的是 50 mg）。B 族维生素是最可靠的差距：B1、B6、烟酸不受植酸影响，全麦多出来的基本都能吸收，B1 多出来约 0.4 mg，相当于成年男性推荐量的三成左右；不过日本的猪肉、纳豆、糙米都是 B1 的好来源，也不难补。纤维本来就不在小肠吸收，按”小肠吸收”的口径这一项是零，它的作用在于延缓糖的吸收，以及到大肠后被菌群发酵成短链脂肪酸，要另外算。</p>
+<p>结论原话：“以小肠吸收衡量，200 g 全麦意面每天真正多给你的是约 30 mg 镁 + 一些 B 族维生素，锌和铁几乎没有。花三倍价钱买这些不划算，用一盒纳豆（镁、B 族、蛋白质都有）或者偶尔吃点猪肉就能覆盖。”植酸为什么这么拖累矿物质，见<a href="plants.html">植物结构与加工</a>。</p>
+<p>糙米要看发芽没有。催芽时胚芽长出 0.5 到 1 毫米，糙米中的游离氨基酸会大幅增加，其中 GABA（γ-氨基丁酸）是一种抑制性神经递质，有助于调节副交感神经，辅助放松神经、改善睡眠质量与稳定血压（吃进去的 GABA 能起多大作用，待查）。普通糙米中的植酸会与矿物质结合、阻碍吸收；发芽激活了内源性植酸酶，植酸被降解，原本结合的钙、镁、铁、锌转化为易吸收的游离态。糙米内部的酶在发芽时会部分分解粗纤维和顽固淀粉，使米糠层破裂软化，降低对胃肠道的刺激，减少胀气并提升消化吸收率。发芽糙米保留了完整膳食纤维，部分淀粉转化为抗性淀粉，生糖速度更平稳，饱腹感更长。和上面”控糖”那段连起来看：同样是糙米，发芽这一步正好把胃肠负担那一头减轻了。</p>
+<p>蜂蜜原稿只有一句：“蜂蜜里的维生素和矿物质含量非常低，果糖 38%、葡萄糖 31%。”（核对：果糖和葡萄糖的比例随花源变化，38% 和 31% 是一个常见值；按甜味用途、份量和总糖来看待蜂蜜，不因为”天然”就推断它有独特的代谢收益。）</p>
+<h2 id="现在吃的东西食材与营养总览">现在吃的东西：食材与营养总览</h2>
+<p>食材清单那一页记的是：番茄、鱼类罐头、冷冻蔬菜和蓝莓、意大利面、坚果、鸡蛋、奶类、香蕉和纳豆。按食欲、体重趋势、活动量调整分量，尽量轮换来源。</p>
+<p>后来写的营养总览按对话里确认的食材整理了三张表。它和食材清单对不上：清单里有番茄、香蕉、纳豆，总览的 16 种食物里没有，总览还说”缺少番茄红素的典型来源”。这里以你现在实际买的为准，下面的表照总览原样放，番茄、香蕉、纳豆如果还在买就补进第一张表，番茄那行一补，“缺番茄红素来源”那句就不成立了（建议，待你定）。早餐奶昔的基底是无调整豆乳约 400 ml。</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>食物</th>
+<th>主要营养贡献</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>蓝莓</td>
+<td>花青素、纤维、维生素C</td>
+</tr>
+<tr class="even">
+<td>纯可可粉</td>
+<td>黄烷醇、镁、铜</td>
+</tr>
+<tr class="odd">
+<td>菠菜</td>
+<td>β-胡萝卜素、叶黄素、叶酸、维生素K</td>
+</tr>
+<tr class="even">
+<td>羽衣甘蓝粉</td>
+<td>类胡萝卜素、钙、维生素K（“100% 研磨、充氮包装”是商品宣传语）</td>
+</tr>
+<tr class="odd">
+<td>冷冻西兰花</td>
+<td>维生素C、叶酸、硫代葡萄糖苷</td>
+</tr>
+<tr class="even">
+<td>冷冻秋葵</td>
+<td>纤维、叶酸</td>
+</tr>
+<tr class="odd">
+<td>杏仁</td>
+<td>维生素E、镁、单不饱和脂肪酸</td>
+</tr>
+<tr class="even">
+<td>核桃</td>
+<td>ALA、亚油酸、多酚</td>
+</tr>
+<tr class="odd">
+<td>腰果</td>
+<td>铜、镁、锌</td>
+</tr>
+<tr class="even">
+<td>杜兰小麦意面</td>
+<td>碳水化合物、植物蛋白、B族维生素</td>
+</tr>
+<tr class="odd">
+<td>整颗鸡蛋</td>
+<td>优质蛋白、胆碱、维生素A、D、B12</td>
+</tr>
+<tr class="even">
+<td>牛奶</td>
+<td>钙、蛋白质、维生素B2、B12</td>
+</tr>
+<tr class="odd">
+<td>鱿鱼</td>
+<td>蛋白质、牛磺酸、EPA、DHA</td>
+</tr>
+<tr class="even">
+<td>贝类</td>
+<td>B12、铁、锌、EPA、DHA，因品种而异</td>
+</tr>
+<tr class="odd">
+<td>虾</td>
+<td>蛋白质、硒、EPA、DHA</td>
+</tr>
+<tr class="even">
+<td>黄鳍金枪鱼罐头</td>
+<td>蛋白质、硒、B12、DHA；注意汞暴露</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>营养素</th>
+<th>食物来源</th>
+<th>评价</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>碳水化合物</td>
+<td>意面、牛奶、水果</td>
+<td>主食来源较集中</td>
+</tr>
+<tr class="even">
+<td>蛋白质</td>
+<td>海鲜、蛋奶、坚果、意面</td>
+<td>来源多样</td>
+</tr>
+<tr class="odd">
+<td>必需脂肪酸</td>
+<td>核桃、杏仁、腰果</td>
+<td>有来源</td>
+</tr>
+<tr class="even">
+<td>EPA、DHA</td>
+<td>虾、鱿鱼、贝类、金枪鱼</td>
+<td>有直接来源，实际量未知</td>
+</tr>
+<tr class="odd">
+<td>膳食纤维</td>
+<td>蔬菜、坚果、蓝莓</td>
+<td>有多种来源</td>
+</tr>
+<tr class="even">
+<td>维生素A</td>
+<td>蛋奶、菠菜、羽衣甘蓝</td>
+<td>有直接及前体来源</td>
+</tr>
+<tr class="odd">
+<td>B1</td>
+<td>小麦、坚果、贝类</td>
+<td>值得确认</td>
+</tr>
+<tr class="even">
+<td>B2</td>
+<td>牛奶、鸡蛋</td>
+<td>有来源</td>
+</tr>
+<tr class="odd">
+<td>B3、B6</td>
+<td>金枪鱼、坚果</td>
+<td>有来源</td>
+</tr>
+<tr class="even">
+<td>B5、B7</td>
+<td>鸡蛋、坚果、牛奶</td>
+<td>有来源</td>
+</tr>
+<tr class="odd">
+<td>B9</td>
+<td>菠菜、西兰花、秋葵</td>
+<td>有来源</td>
+</tr>
+<tr class="even">
+<td>B12</td>
+<td>海鲜、蛋奶</td>
+<td>有来源</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>西兰花、菠菜、蓝莓</td>
+<td>受加工影响</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>鱼、鸡蛋</td>
+<td>值得确认</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>杏仁、坚果</td>
+<td>有来源</td>
+</tr>
+<tr class="even">
+<td>K</td>
+<td>绿叶蔬菜</td>
+<td>有来源</td>
+</tr>
+<tr class="odd">
+<td>胆碱</td>
+<td>整颗鸡蛋、海鲜</td>
+<td>有来源</td>
+</tr>
+<tr class="even">
+<td>钙</td>
+<td>牛奶、羽衣甘蓝</td>
+<td>有来源；菠菜草酸影响吸收</td>
+</tr>
+<tr class="odd">
+<td>镁</td>
+<td>可可、坚果、菠菜</td>
+<td>有来源</td>
+</tr>
+<tr class="even">
+<td>钾</td>
+<td>蔬菜、牛奶</td>
+<td>有来源</td>
+</tr>
+<tr class="odd">
+<td>铁</td>
+<td>贝类、菠菜、可可、鸡蛋</td>
+<td>关注摄入及生物利用率</td>
+</tr>
+<tr class="even">
+<td>锌</td>
+<td>贝类、腰果、鸡蛋</td>
+<td>贝类品种影响含量</td>
+</tr>
+<tr class="odd">
+<td>铜、锰</td>
+<td>可可、坚果</td>
+<td>有来源</td>
+</tr>
+<tr class="even">
+<td>硒</td>
+<td>海鲜、鸡蛋</td>
+<td>有来源</td>
+</tr>
+<tr class="odd">
+<td>碘</td>
+<td>海鲜、牛奶、鸡蛋</td>
+<td>含量变化较大</td>
+</tr>
+<tr class="even">
+<td>磷、钼</td>
+<td>蛋奶、谷物、坚果</td>
+<td>有来源</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>成分</th>
+<th>来源</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>花青素</td>
+<td>蓝莓</td>
+<td>多酚类</td>
+</tr>
+<tr class="even">
+<td>黄烷醇、表儿茶素</td>
+<td>可可</td>
+<td>碱化可降低含量</td>
+</tr>
+<tr class="odd">
+<td>原花青素</td>
+<td>可可、蓝莓、坚果</td>
+<td>多酚类</td>
+</tr>
+<tr class="even">
+<td>β-胡萝卜素</td>
+<td>菠菜、羽衣甘蓝</td>
+<td>维生素A前体</td>
+</tr>
+<tr class="odd">
+<td>叶黄素、玉米黄质</td>
+<td>绿叶蔬菜、蛋黄</td>
+<td>黄斑色素组成</td>
+</tr>
+<tr class="even">
+<td>硫代葡萄糖苷</td>
+<td>西兰花、羽衣甘蓝</td>
+<td>萝卜硫素等的前体</td>
+</tr>
+<tr class="odd">
+<td>植物甾醇</td>
+<td>坚果、谷物</td>
+<td>影响胆固醇吸收</td>
+</tr>
+<tr class="even">
+<td>鞣花单宁</td>
+<td>核桃</td>
+<td>可经肠道微生物代谢</td>
+</tr>
+<tr class="odd">
+<td>牛磺酸</td>
+<td>鱿鱼、虾、贝类</td>
+<td>非植物来源</td>
+</tr>
+<tr class="even">
+<td>番茄红素</td>
+<td>番茄类食品</td>
+<td>总览写”当前清单缺少典型来源”，见上面对不上的那段；不是必需营养素</td>
+</tr>
+</tbody>
+</table></div>
+<p>加工会改变这些数：冷冻西兰花冷冻前可能经过漂烫，影响黑芥子酶活性；充氮包装有助于减少氧化，但不等于所有营养素完整保留；可可碱化会降低黄烷醇；加热能提高部分脂溶性类胡萝卜素的利用率，也可能造成氧化损耗；红薯绿原酸加工后的保留比例没有成品检测和工艺数据，估不出来。果蔬汁（7-Eleven 野菜果物ミックス、伊藤园 1日分の野菜）都能提供胡萝卜、番茄来源的类胡萝卜素，伊藤园标示较详细，7-Eleven 绿色包装的具体版本和含量没核实；“可作为普通饮品，不能替代完整饮食”，番茄红素从番茄料理来就行，不用设每日任务。</p>
+<p>总览的综合评价：饮食接近鱼素结构，蛋白质、脂肪酸、维生素和矿物质来源互补；值得关注维生素D、B1、铁、锌、钙、碘和总能量够不够；黄鳍金枪鱼不当唯一固定鱼类，和鲑鱼、沙丁鱼、鲣鱼轮换（鱼罐头怎么选见<a href="foods.html">食材</a>）；豆类、全谷物和不同水果可以增加多样性；保持充足的正餐与加餐；“不以抗氧化成分的数量作为健康评分”。实际食用量、意面干熟重量、产品标签都还没完整确认，所以总览明确不计算每日达标率，也不判定缺乏或充足；它是对话综合整理，没有逐项重新核验食品成分数据库。</p>
+<p>原先食材清单页上列过每日热量、蛋白质目标和”只调整意面”的方案，2026-11-16 那次改写时删掉了，原稿找不回；要重新估的话，用上面”摄入与过载”那套框架，拿当前体重、训练量和食物标签重算。</p>
+<blockquote class="src"><p>原笔记（10 篇）：每日摄入与过载（原稿）、控糖（原稿）、碳水成瘾现象（原稿）、蜂蜜（原稿）、全麦意面非必要性（原稿）、糙米（原稿）、能量摄入与碳水选择、日常饮食综合营养分析｜营养总览 动态更新、日常食材清单与饮食调整原则、肠胃容易受刺激：不吃刺激性调味料 这几篇改写前的原稿已找不回，按现在的版本写：日常食材清单与饮食调整原则（原先的每日热量、蛋白质目标和”只调整意面”方案已删）</p>
+</blockquote>
+</article>
+<nav class="pn"><a href="cooking.html"><span>← 04</span>高温烹饪与油脂</a><a class="n" href="protein.html"><span>06 →</span>蛋白质合成：按配方装配</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 720" width="100%" height="100%" style="background-color: #ffffff; font-family: &#39;Hiragino Kaku Gothic ProN&#39;, &#39;Noto Sans JP&#39;, &#39;PingFang SC&#39;, &#39;Microsoft YaHei&#39;, sans-serif;" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <!-- 热力图刻度渐变 -->
+    <linearGradient id="thermalScale" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e60012" />
+      <stop offset="25%" stop-color="#f39800" />
+      <stop offset="50%" stop-color="#8fc31f" />
+      <stop offset="75%" stop-color="#00a0e9" />
+      <stop offset="100%" stop-color="#001c58" />
+    </linearGradient>
+
+    <!-- 高压区域径向渐变 -->
+    <radialGradient id="highPressure" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d7000f" stop-opacity="1" />
+      <stop offset="35%" stop-color="#e60012" stop-opacity="0.95" />
+      <stop offset="60%" stop-color="#f39800" stop-opacity="0.85" />
+      <stop offset="80%" stop-color="#8fc31f" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#00a0e9" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- 中压区域径向渐变 -->
+    <radialGradient id="midPressure" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8fc31f" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#00a0e9" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#002e73" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- 网格图案 -->
+    <pattern id="gridPattern" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M 4 0 L 0 0 0 4" fill="none" stroke="#dcdcdc" stroke-width="0.6" />
+    </pattern>
+
+    <!-- 均匀分散像素纹理图案 -->
+    <pattern id="pixelSpread" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="3.5" height="3.5" fill="#002e73" opacity="0.85" />
+      <rect x="4" y="4" width="3.5" height="3.5" fill="#00a0e9" opacity="0.75" />
+      <rect x="8" y="0" width="3.5" height="3.5" fill="#0068b7" opacity="0.5" />
+      <rect x="0" y="8" width="3.5" height="3.5" fill="#00a0e9" opacity="0.65" />
+      <rect x="8" y="8" width="3.5" height="3.5" fill="#002e73" opacity="0.9" />
+      <rect x="4" y="0" width="3.5" height="3.5" fill="#8fc31f" opacity="0.35" />
+    </pattern>
+
+    <!-- 人体剪影裁剪路径 -->
+    <clipPath id="humanBodyClip">
+      <path d="M 55,14 
+               C 63,14 68,20 68,28 
+               C 68,35 63,41 60,44 
+               L 60,49 
+               C 72,51 85,55 91,64 
+               C 96,72 103,95 104,103 
+               C 105,107 101,109 98,107 
+               C 95,104 89,85 85,77 
+               L 82,77 
+               C 81,92 77,108 77,120 
+               C 77,132 85,146 86,162 
+               C 87,178 81,202 79,218 
+               C 77,232 82,248 80,255 
+               C 78,259 73,259 71,254 
+               C 69,246 65,228 65,215 
+               C 65,198 60,178 57,175 
+               L 53,175 
+               C 50,178 45,198 45,215 
+               C 45,228 41,246 39,254 
+               C 37,259 32,259 30,255 
+               C 28,248 33,232 31,218 
+               C 29,202 23,178 24,162 
+               C 25,146 33,132 33,120 
+               C 33,108 29,92 28,77 
+               L 25,77 
+               C 21,85 15,104 12,107 
+               C 9,109 5,107 6,103 
+               C 7,95 14,72 19,64 
+               C 25,55 38,51 50,49 
+               L 50,44 
+               C 47,41 42,35 42,28 
+               C 42,20 47,14 55,14 Z" />
+    </clipPath>
+  </defs>
+
+  <!-- ==================== 第一部分：体压分布对比（客观数据） ==================== -->
+  <g transform="translate(20, 20)">
+    <rect x="0" y="0" width="440" height="330" rx="8" fill="#fcfcfc" stroke="#e5e5e5" stroke-width="1.5" />
+
+    <!-- 左侧：体圧集中 (压力集中) -->
+    <g transform="translate(45, 25)">
+      <text x="65" y="15" text-anchor="middle" font-size="14" fill="#333333" font-weight="600">体圧集中（負担：大）</text>
+      
+      <g transform="translate(10, 28)">
+        <rect x="0" y="0" width="110" height="270" fill="url(#gridPattern)" stroke="#888888" stroke-width="1.2" />
+        
+        <g clip-path="url(#humanBodyClip)">
+          <rect x="0" y="0" width="110" height="270" fill="#002e73" />
+          <path d="M 15,15 L 95,15 L 95,255 L 15,255 Z" fill="#00a0e9" opacity="0.6" />
+          
+          <circle cx="55" cy="28" r="14" fill="url(#midPressure)" />
+          <ellipse cx="55" cy="78" rx="32" ry="26" fill="url(#highPressure)" />
+          <ellipse cx="55" cy="118" rx="22" ry="20" fill="url(#midPressure)" />
+          <ellipse cx="55" cy="158" rx="34" ry="28" fill="url(#highPressure)" />
+          <ellipse cx="36" cy="225" rx="10" ry="22" fill="url(#midPressure)" />
+          <ellipse cx="74" cy="225" rx="10" ry="22" fill="url(#midPressure)" />
+          
+          <rect x="0" y="0" width="110" height="270" fill="url(#gridPattern)" opacity="0.35" />
+        </g>
+      </g>
+    </g>
+
+    <!-- 右侧：体圧分散 (压力分散) -->
+    <g transform="translate(210, 25)">
+      <text x="65" y="15" text-anchor="middle" font-size="14" fill="#333333" font-weight="600">体圧分散（負担：小）</text>
+      
+      <g transform="translate(10, 28)">
+        <rect x="0" y="0" width="110" height="270" fill="url(#gridPattern)" stroke="#888888" stroke-width="1.2" />
+        
+        <g clip-path="url(#humanBodyClip)">
+          <rect x="0" y="0" width="110" height="270" fill="url(#pixelSpread)" />
+          <circle cx="48" cy="75" r="14" fill="#8fc31f" opacity="0.45" />
+          <circle cx="62" cy="78" r="12" fill="#8fc31f" opacity="0.45" />
+          <circle cx="55" cy="155" r="18" fill="#8fc31f" opacity="0.5" />
+          <circle cx="45" cy="162" r="12" fill="#f39800" opacity="0.3" />
+          <circle cx="64" cy="160" r="12" fill="#f39800" opacity="0.3" />
+          <rect x="0" y="0" width="110" height="270" fill="url(#gridPattern)" opacity="0.5" />
+        </g>
+
+        <g fill="#002e73" opacity="0.75">
+          <rect x="20" y="40" width="3.5" height="3.5" />
+          <rect x="88" y="44" width="3.5" height="3.5" />
+          <rect x="16" y="120" width="3.5" height="3.5" fill="#00a0e9" />
+          <rect x="92" y="132" width="3.5" height="3.5" />
+          <rect x="12" y="180" width="3.5" height="3.5" />
+          <rect x="96" y="196" width="3.5" height="3.5" fill="#00a0e9" />
+          <rect x="52" y="208" width="3.5" height="3.5" />
+          <rect x="18" y="236" width="3.5" height="3.5" />
+        </g>
+      </g>
+    </g>
+
+    <!-- 右侧色标刻度条 -->
+    <g transform="translate(375, 45)">
+      <rect x="0" y="0" width="18" height="24" fill="#ffffff" stroke="#888888" stroke-width="1" />
+      <text x="9" y="17" text-anchor="middle" font-size="12" fill="#333333">高</text>
+      
+      <rect x="0" y="24" width="18" height="230" fill="url(#thermalScale)" stroke="#888888" stroke-width="1" />
+      <text x="9" y="136" text-anchor="middle" font-size="11" fill="#111111" font-weight="bold">圧</text>
+      <text x="9" y="150" text-anchor="middle" font-size="11" fill="#111111" font-weight="bold">力</text>
+
+      <rect x="0" y="254" width="18" height="24" fill="#ffffff" stroke="#888888" stroke-width="1" />
+      <text x="9" y="271" text-anchor="middle" font-size="12" fill="#333333">低</text>
+    </g>
+  </g>
+
+  <!-- ==================== 第二部分：软硬度与睡姿支撑对比 ==================== -->
+  <g transform="translate(20, 370)">
+    <rect x="0" y="0" width="720" height="330" rx="8" fill="#f9f9f9" stroke="#dcdcdc" stroke-width="1.5" />
+
+    <!-- 左侧：柔らかい / 硬い 指示轴 -->
+    <g transform="translate(65, 45)">
+      <text x="0" y="0" text-anchor="middle" font-size="15" fill="#555555" font-weight="500">柔らかい</text>
+      
+      <line x1="0" y1="22" x2="0" y2="195" stroke="#555555" stroke-width="1.5" />
+      <polygon points="-4,192 4,192 0,202" fill="#555555" />
+
+      <circle cx="0" cy="35" r="4" fill="#888888" />
+      <circle cx="0" cy="95" r="4" fill="#132c47" />
+      <circle cx="0" cy="155" r="4" fill="#888888" />
+
+      <text x="0" y="232" text-anchor="middle" font-size="15" fill="#555555" font-weight="500">硬い</text>
+    </g>
+
+    <!-- 垂直分隔线 -->
+    <line x1="125" y1="30" x2="125" y2="300" stroke="#dcdcdc" stroke-width="1.5" />
+
+    <!-- 第一行：过软状态 (沈み込みすぎ) -->
+    <g transform="translate(155, 25)">
+      <g transform="translate(0, 5)">
+        <!-- 床垫 (中部下陷) -->
+        <path d="M 0,46 L 45,46 C 65,46 80,63 115,63 C 145,63 160,50 185,48 L 220,48 L 220,76 L 0,76 Z" fill="#cccccc" stroke="#aaaaaa" stroke-width="1" />
+        
+        <!-- 躺姿人体 (腰臀下沉) -->
+        <path d="M 32,22 
+                 C 26,12 10,14 10,28 
+                 C 10,38 18,45 28,45 
+                 C 35,45 40,42 46,44 
+                 C 62,52 82,62 112,62 
+                 C 138,62 155,50 192,50 
+                 L 198,32 
+                 C 200,28 205,29 204,35 
+                 L 201,55 
+                 C 200,58 196,59 190,59 
+                 C 155,59 140,45 112,45 
+                 C 85,45 68,26 48,24 
+                 C 40,23 36,25 32,22 Z" fill="#f3d6b6" stroke="#d4b28c" stroke-width="1.2" />
+        
+        <!-- 脊椎红线 (弯曲下陷) -->
+        <path d="M 46,38 Q 88,58 122,52" fill="none" stroke="#c8161d" stroke-width="2.5" stroke-linecap="round" />
+      </g>
+
+      <g transform="translate(250, 38)">
+        <text x="0" y="0" font-size="15" font-weight="bold" fill="#333333">柔らかすぎる（低反発・過度な沈み込み）</text>
+        <text x="0" y="24" font-size="13.5" fill="#555555">腰部が沈み込みすぎて、背骨が湾曲し負担が集中。</text>
+      </g>
+    </g>
+
+    <!-- 第二行：适中支撑状态 (理想的な体圧分散) -->
+    <g transform="translate(155, 125)">
+      <g transform="translate(0, 5)">
+        <!-- 底层灰色床垫 -->
+        <rect x="0" y="56" width="220" height="22" rx="2" fill="#cccccc" stroke="#aaaaaa" stroke-width="1" />
+        <!-- 上层支撑层 (贴合身体曲线) -->
+        <path d="M 0,45 L 42,45 C 58,45 72,51 95,51 C 115,51 128,48 150,48 L 220,48 L 220,56 L 0,56 Z" fill="#444444" />
+        
+        <!-- 躺姿人体 (自然平直) -->
+        <path d="M 32,20 
+                 C 26,10 10,12 10,26 
+                 C 10,36 18,44 28,44 
+                 C 35,44 40,42 46,43 
+                 C 62,48 78,50 105,50 
+                 C 132,50 155,47 192,47 
+                 L 198,29 
+                 C 200,25 205,26 204,32 
+                 L 201,51 
+                 C 200,54 196,55 190,55 
+                 C 155,55 135,38 108,38 
+                 C 82,38 68,24 48,22 
+                 C 40,21 36,23 32,20 Z" fill="#f3d6b6" stroke="#d4b28c" stroke-width="1.2" />
+        
+        <!-- 脊椎红线 (自然S型平稳支撑) -->
+        <path d="M 46,36 C 68,42 95,38 122,40" fill="none" stroke="#c8161d" stroke-width="2.5" stroke-linecap="round" />
+      </g>
+
+      <g transform="translate(250, 38)">
+        <text x="0" y="0" font-size="15" font-weight="bold" fill="#333333">適度な反発と柔軟性（均等な体圧分散）</text>
+        <text x="0" y="24" font-size="13.5" fill="#555555">体圧を均等に分散し、背骨の自然なS字カーブを保持。</text>
+      </g>
+    </g>
+
+    <!-- 第三行：过硬状态 (硬すぎる) -->
+    <g transform="translate(155, 225)">
+      <g transform="translate(0, 5)">
+        <!-- 硬质床垫 (完全平坦无形变) -->
+        <rect x="0" y="46" width="220" height="30" rx="2" fill="#e0dfd9" stroke="#bab9b2" stroke-width="1" />
+        
+        <!-- 躺姿人体 (腰部悬空，仅肩臀接触) -->
+        <path d="M 32,18 
+                 C 26,8 10,10 10,24 
+                 C 10,34 18,44 28,44 
+                 C 35,44 40,42 46,44 
+                 C 55,46 65,46 75,43 
+                 C 85,40 95,40 105,44 
+                 C 115,46 125,46 138,45 
+                 C 155,44 172,45 192,45 
+                 L 198,27 
+                 C 200,23 205,24 204,30 
+                 L 201,49 
+                 C 200,52 196,53 190,53 
+                 C 155,53 135,34 108,34 
+                 C 82,34 68,22 48,20 
+                 C 40,19 36,21 32,18 Z" fill="#f3d6b6" stroke="#d4b28c" stroke-width="1.2" />
+        
+        <!-- 脊椎红线 (僵直紧绷) -->
+        <line x1="46" y1="35" x2="122" y2="35" stroke="#c8161d" stroke-width="2.5" stroke-linecap="round" />
+      </g>
+
+      <g transform="translate(250, 38)">
+        <text x="0" y="0" font-size="15" font-weight="bold" fill="#333333">硬すぎる（反発が強すぎる・密着不足）</text>
+        <text x="0" y="24" font-size="13.5" fill="#555555">体が十分に沈み込まず、腰が浮いて肩や腰に圧力が集中。</text>
+      </g>
+    </g>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo2NmJlYTM0ZS03NzA3LTQ3MzItYjUwYi03MGU4MDYzYzI3NjMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaPb8flsVBvM8ra99GgZrk2AAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3MGY3ODdmNy0wYmU2LTQwNmYtOWRlNi1lMGQ4MmExZjI5M2RscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoFCNmFa2sokNj1IKhlq0fNgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggLwsQAgGmXPEF7LZfxv99ccaYdANDS0LgW0KyuCbrplOkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaMH9yra8HDrIalkKqWPjnA8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIEpo9h3cRRxb7TrgbQ3B3ymLiuIyd8sVW6JuxQr7Y93UZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTJ9Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjY2YmVhMzRlLTc3MDctNDczMi1iNTBiLTcwZTgwNjNjMjc2My9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjdlMmM4MTE0LTlhNWYtNDIxOC1iZDU5LWQxN2U0MjdmYTZlOXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAvCxACAaZc8QXstl/G/31xxph0A0NLQuBbQrK4JuumU6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggBr65sguTS4dTNKYghCTbkWMsW0DGCxEB9RZPfgAyLqiiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggoegVQ6dC6yfxsj6YYHsrVO6L6fhhBVFFheVg5+YIh9Z0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQOD9IKkN2XjBeQOHnZvWmwRlMce85a55UqoYUlxvLb5HXMBp5zy+exX8RZor5csQfPYSU0hVDbxhm7jHCvsPPyA=</c2pa:manifest></metadata></svg>

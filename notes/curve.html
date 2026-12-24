@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>效益曲线：维生素C、草酸、尿酸与嘌呤 · 生活系统笔记</title>
+<meta name="claude:search" content="生活系统笔记的一篇讲解页，暗底紫色技术笔记风格，把身体看成输入、加工、调控、输出，带可操作的小图和原笔记里的原图。">
+<style>
+:root{color-scheme:dark;
+--paper:#0c0b12;--ink:#e9e8f1;--mute:#9a97ad;--faint:#625f75;
+--rule:rgba(233,232,241,.18);--line:rgba(233,232,241,.08);--plane:rgba(255,255,255,.035);
+--g1:rgba(255,255,255,.035);--acc:#b1a6ff;--accfill:#6f5ce8;--accink:#fff;
+--hov:rgba(177,166,255,.10);--glow:rgba(177,166,255,.45);--link:#c3baff;--hin:#7fa8e6;--hbd:#e06d7b;--hfl:#86c9a0}
+:root[data-gn=light]{color-scheme:light;
+--paper:#f6f5f9;--ink:#17151f;--mute:#5f5c6f;--faint:#a19eb0;
+--rule:rgba(23,21,31,.22);--line:rgba(23,21,31,.09);--plane:rgba(23,21,31,.035);
+--g1:rgba(40,30,90,.06);--acc:#5a48d8;--accfill:#6a58e6;
+--hov:rgba(106,88,230,.09);--glow:transparent;--link:#4a3ac9;--hin:#2f6fc0;--hbd:#c0303f;--hfl:#2f8a55}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);scroll-padding-top:60px}
+html body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+code{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:.86em;background:var(--plane);padding:.1em .3em;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--plane);padding:14px 16px;line-height:1.55;border-left:1px solid var(--rule)}
+pre code{background:none;padding:0;font-size:13.5px;overflow-wrap:normal}
+mark{background:none;color:var(--acc);font-weight:600;text-shadow:0 0 14px var(--glow)}
+.mono{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace}
+.lbl{font:500 11px/1.4 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;align-items:center;gap:18px;padding:12px 0;font-size:14px}
+.bar a{color:var(--ink);text-decoration:none}
+.bar a:hover{color:var(--acc)}
+.bar .sp{flex:1}
+.bar .dim{color:var(--mute)}
+.thm{font:11px ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.12em;padding:4px 9px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer}
+.thm:hover{color:var(--acc);border-color:var(--acc)}
+/* 四角折线 */
+.box{position:relative;padding:20px 22px}
+.box::before,.box::after{content:"";position:absolute;inset:0;pointer-events:none;background-repeat:no-repeat;
+--c:var(--rule)}
+.box::before{background:linear-gradient(var(--c),var(--c)) top left/12px 1px,linear-gradient(var(--c),var(--c)) top left/1px 12px,
+linear-gradient(var(--c),var(--c)) top right/12px 1px,linear-gradient(var(--c),var(--c)) top right/1px 12px;background-repeat:no-repeat}
+.box::after{background:linear-gradient(var(--c),var(--c)) bottom left/12px 1px,linear-gradient(var(--c),var(--c)) bottom left/1px 12px,
+linear-gradient(var(--c),var(--c)) bottom right/12px 1px,linear-gradient(var(--c),var(--c)) bottom right/1px 12px;background-repeat:no-repeat}
+.tag{position:absolute;top:-9px;left:20px;background:var(--accfill);color:var(--accink);padding:0 6px;font:600 10.5px/18px ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.14em}
+
+.col{max-width:720px;margin:0 auto;padding:0 22px}
+.top{padding:64px 0 8px}
+.top .lbl b{color:var(--acc);font-weight:600;text-shadow:0 0 12px var(--glow)}
+h1{font-size:clamp(28px,4.6vw,40px);line-height:1.2;margin:14px 0 0;font-weight:700;letter-spacing:-.005em}
+article{padding:4px 0 32px}
+article>p:first-child{font-size:18.5px;line-height:1.75;margin:30px 0 12px;padding:2px 0 2px 18px;border-left:1px solid var(--acc)}
+h2{font-size:21px;line-height:1.35;margin:2.6em 0 .7em;padding-top:18px;border-top:1px solid var(--line);position:relative}
+h2::before{content:"";position:absolute;top:-1px;left:0;width:28px;height:1px;background:var(--acc);box-shadow:0 0 8px var(--glow)}
+h3{font-size:17.5px;margin:1.8em 0 .5em}
+table{border-collapse:collapse;font-size:14.5px;line-height:1.55;width:100%}
+.tw{overflow-x:auto;margin:1.4em 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;text-align:start;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px;border-bottom:1px solid var(--rule)}
+blockquote{margin:1.4em 0;padding:0 0 0 16px;border-left:1px solid var(--rule);color:var(--mute)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:28px 0 72px;border-top:1px solid var(--line);font-size:15px}
+.pn a{color:var(--ink);text-decoration:none;display:block}
+.pn a:hover{color:var(--acc)}
+.pn span{display:block;font:11px/1.8 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.14em;color:var(--mute)}
+.pn .n{text-align:end}
+figure{margin:2.2em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute);margin-top:10px}figcaption a{color:var(--acc)}.src{font-size:13.5px;color:var(--mute);border-left:1px solid var(--acc)}figure.orig img{display:block;width:100%;height:auto;background:#fff;border-radius:4px}figure.orig iframe{display:block;width:100%;border:1px solid var(--line);border-radius:4px;background:#fff}.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}.gal img{flex:0 0 88%;scroll-snap-align:start;border:1px solid var(--line)}
+</style>
+<script>try{const s=localStorage.getItem("gn-mode");if(s)document.documentElement.dataset.gn=s}catch(e){}</script>
+</head>
+<body>
+<nav class="bar"><div class="col in"><a href="../index.html">生活系统笔记</a><span class="sp"></span><a href="energy.html" aria-label="上一篇">←</a><span class="dim mono">08 / 14</span><a href="rhythm.html" aria-label="下一篇">→</a><button class="thm" type="button" onclick="const r=document.documentElement,n=r.dataset.gn==='light'?'dark':'light';r.dataset.gn=n;try{localStorage.setItem('gn-mode',n)}catch(e){}">亮 / 暗</button></div></nav>
+<main class="col">
+<div class="top"><div class="lbl"><b>08</b>　加工　·　融合 8 篇原笔记</div><h1>效益曲线：维生素C、草酸、尿酸与嘌呤</h1></div>
+<article>
+<p>任何物质的摄入都存在一个效益曲线：有效区间满足酶促反应的辅因子需求，毒性区间超过系统处理能力，代谢产物浓度越过物理化学平衡的阈值，导致不可逆的相变。维生素C是算例：剂量越大吸收率越低，多吃的部分越来越不划算，吸收进去又超量的那部分有一部分会变成草酸，草酸和钙在尿里过饱和就析出结石。</p>
+<p>这其实在生物化学的视角解释了<a href="map.html">失衡</a>。这页沿着”吃进去 → 吸收 → 代谢 → 析出”走一遍：先是维生素C的剂量和吸收，再是它的代谢产物草酸，草酸旁边是同样会螯合矿物质的植酸，以及受它们影响的铁；然后是另一条会析出结晶的线：嘌呤变成尿酸。</p>
+<pre class="txt"><code>absorbed  = dose × 吸收率(dose)          # 小肠的钠依赖性维生素C转运体（SVCT1）主动吸收，会饱和
+            dose &lt; 200 mg    -&gt; 吸收率 90% 以上
+            dose &gt; 1000 mg   -&gt; 转运体饱和，降到 50% 以下
+            dose 数克以上     -&gt; 可降到 20% 以下
+gut_left  = dose − absorbed              # 留在肠道 -&gt; 改变渗透压 -&gt; 进入大肠
+renal     = absorbed 中超过肾阈值的部分   # 必须经肾排泄
+oxalate   = 维生素C -&gt; 脱氢抗坏血酸 -&gt; … -&gt; 草酸     # 内源性代谢
+stone     = 尿草酸 + 钙 -&gt; 过饱和 -&gt; 草酸钙晶体析出   # 不可逆的相变
+
+purine    = 食物嘌呤(约 20%) + 自己合成(约 80%)
+urate     = 黄嘌呤氧化酶(purine) -&gt; 尿酸 -&gt; 肾(约 70%) + 肠(约 30%)
+crystal   = 血尿酸 &gt; 溶解度上限 -&gt; 单钠尿酸盐结晶</code></pre>
+<h2 id="维生素c的效益曲线">维生素C的效益曲线</h2>
+<p>维生素C在体内并非完全排出，其中一部分会通过内源性代谢转化为草酸。从转运蛋白的角度看，人体小肠通过钠依赖性维生素C转运体主动吸收维生素C：剂量 &lt;200 mg 吸收率 90% 以上；剂量 &gt;1000 mg 时 SVCT1 转运蛋白达到饱和，吸收率降至 50% 以下。短时间内摄入巨大剂量时，吸收率会从 90% 一路下降，数克以上的超大剂量时可降到 20% 以下。这三个数原页没有写出处（待查）。（核对：现版本引的美国国立卫生研究院膳食补充剂办公室资料写的是，中等摄入每天 30–180 mg 时吸收约 70%–90%，每天超过 1 g 时降到 50% 以下。形状一样，低剂量那一头的数比原稿保守。）</p>
+<p>未被吸收的维生素C在肠道内会改变渗透压，而吸收进入血液但超过肾阈值的部分，则必须通过肾脏排泄。摄入过量的维生素C会直接提高血液及尿液中草酸根离子的浓度。肾结石的形成本质上是尿液中溶质的过饱和沉淀过程。</p>
+<p>所以任何物质的摄入都存在一个效益曲线：</p>
+<ul>
+<li>有效区间：满足酶促反应的辅因子需求。</li>
+<li>毒性区间：超过系统处理能力（代谢负载），代谢产物（草酸）浓度超过物理化学平衡的阈值，导致不可逆的相变。</li>
+</ul>
+<p>这也是为什么我要估测<a href="intake.html">每日摄入与过载</a>。</p>
+<p>把吸收率乘回剂量看得更清楚（补写）：100 mg 吸收约 90 mg；1000 mg 吸收约 500 mg，多吃的 900 mg 只多换来约 400 mg；再往上吃到几克，吸收量几乎不再涨，多出来的基本都留在肠道里。曲线的意思不是”多吃有害”这一句话，而是每多吃一份，换回来的越来越少，代价（肠道里的渗透压、肾的排泄、草酸）却在往上走。</p>
+<h2 id="维生素c过量与肾结石">维生素C过量与肾结石</h2>
+<p>虽然维生素C是水溶性的，通常认为多余的部分会随尿液排出，但人体代谢维生素C的产物之一正是草酸。在人体内，维生素C会通过一系列生化反应降解，代谢途径中包含脱氢抗坏血酸，并最终产生草酸。如果长期超大剂量摄入，通常指每日超过 2000 mg，尿液中的草酸浓度会显著升高（出处待查）。（核对：2000 mg 也是美国给成人定的维生素C可耐受最高摄入量，那个上限主要依据的是渗透性腹泻这类肠道反应；现版本还补了一句，观察性研究里补充剂和结石的关系并非对所有性别和人群相同，个人结石史这些因素也要算进去。）</p>
+<p>肾结石中最常见的类型是草酸钙结石。当尿液中的草酸与钙结合，若浓度达到过饱和状态，就会析出晶体并逐渐累积成石。除了维生素C转化，饮食中直接摄入的高草酸食物（如菠菜、甜菜、欧芹、浓茶等）也是主要来源。</p>
+<p>水果中含有大量的膳食纤维和果胶。吃猕猴桃或刺梨时，维生素C是包裹在纤维里的，进入肠道的吸收过程是缓慢的。大剂量的高浓度补充剂如泡腾片会瞬间让血液中的维生素C浓度达到峰值，迫使肾脏在短时间内高压排泄。</p>
+<p>原文 / 审核。原文：“天然食物中含有生物类黄酮、钾和其他植物营养素。研究表明，类黄酮可以提高 VC 的利用率。因为吸收利用率高了，留在尿液中等待转化为草酸的’废物’自然就少了。”审核：人体研究大多发现食物来源和合成的维生素C生物利用度相近，类黄酮提高利用率的证据不足（待查）；而且这条推理和上面的流水线方向相反：变成草酸的是吸收进体内的那部分，没吸收的留在肠道，吸收得多不会让尿里等着变草酸的变少。站得住的是前一段”缓慢吸收 vs 瞬间峰值”那一层：同样的量分散吃，比一次冲到峰值，肾的压力小（补写）。</p>
+<figure class="f-curve box"><span class="tag">图 · 剂量与吸收</span>
+<style>
+.f-curve{margin:2.2em 0;padding:34px 20px 18px;--vel:#8fe3f5}
+:root[data-gn=light] .f-curve{--vel:#1f8fb0}
+.f-curve svg{width:100%;height:auto;display:block;background-image:linear-gradient(var(--g1) 1px,transparent 1px),linear-gradient(90deg,var(--g1) 1px,transparent 1px);background-size:20px 20px;user-select:none;-webkit-user-select:none;touch-action:none}
+.f-curve .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.f-curve button{font:12px ui-monospace,Menlo,Consolas,monospace;padding:7px 11px;min-height:36px;border:1px solid var(--rule);background:none;color:var(--ink);cursor:pointer}
+.f-curve button:hover{border-color:var(--acc);color:var(--acc)}
+.f-curve button.main,.f-curve button.on{background:var(--accfill);border-color:var(--accfill);color:var(--accink)}
+.f-curve input[type=range]{accent-color:var(--acc);width:160px}
+.f-curve label{display:inline-flex;align-items:center;gap:6px;font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--mute);min-height:36px}
+.f-curve label b{font-weight:400;color:var(--ink);min-width:4.6em}
+.f-curve .ro{margin:12px 0 0;font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+.f-curve .ro span{display:block;color:var(--mute)}
+.f-curve .mono{font:11px ui-monospace,Menlo,Consolas,monospace;fill:var(--mute)}
+.f-curve .num{font:11px ui-monospace,Menlo,Consolas,monospace;fill:var(--ink);stroke:var(--paper);stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+.f-curve .zh{font-size:12px;fill:var(--mute)}
+.f-curve .sym{font:italic 13px Georgia,serif;fill:var(--ink)}
+.f-curve .tg rect{fill:var(--accfill)}
+.f-curve .tg text{font:600 10px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;fill:var(--accink)}
+</style>
+<svg viewBox="0 0 540 350" role="img" aria-label="维生素C剂量与吸收的曲线图：横轴是对数剂量，紫色曲线是吸收率，青色曲线是吸收量，可拖动剂量游标，右侧条形显示这一剂吸收和留在肠道的比例">
+<defs>
+<pattern id="f-curve-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--faint);stroke-width:1.2"/></pattern>
+</defs>
+<g id="f-curve-g"></g>
+</svg>
+<div class="ctl">
+<label>剂量 <input type="range" id="f-curve-d" min="0" max="1000" step="1" value="741"><b id="f-curve-d-v"></b></label>
+<button id="f-curve-play" class="main">播放：剂量从 10 扫到 5000</button>
+</div>
+<div class="ctl">
+<button id="f-curve-p100">100 mg</button>
+<button id="f-curve-p200">200 mg</button>
+<button id="f-curve-p1000">1000 mg</button>
+<button id="f-curve-p2000">2000 mg</button>
+<button id="f-curve-p5000">5000 mg</button>
+</div>
+<p class="ro" id="f-curve-ro"></p>
+<figcaption>横轴是维生素C一次的剂量（对数刻度，10 到 5000 mg）。紫色曲线是吸收率，左轴，按原稿的三个锚点平滑连起来：200 mg 以下 90% 以上，1000 mg 以上转运体饱和、50% 以下，数克以上 20% 以下（这几个数出处待查）。青色曲线是吸收量 = 剂量 × 吸收率，右轴：越往右，多吃的部分换回来的越少。右边的条是这一剂的去向，实心是吸收的，斜线是留在肠道、进入大肠的。红色虚线是原稿的"长期每天超过 2000 mg，尿草酸显著升高"，背景按它分成有效区间和毒性区间两段。拖动剂量（滑块，或在图上左右拖）看读数；曲线是示意，数值不对应个人情况。</figcaption>
+<script>
+{
+  const F = document.querySelector('.f-curve');
+  const $ = id => F.querySelector('#f-curve-' + id);
+  const svg = F.querySelector('svg'), G = $('g');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tw = s => { let w = 0; for (const ch of s) w += /[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 10.5 : 6.4; return w; };
+  const tag = (x, y, s, anchorEnd) => { const w = tw(s) + 12, x0 = anchorEnd ? x - w : x; return '<g class="tg"><rect x="' + x0.toFixed(1) + '" y="' + (y - 11) + '" width="' + w.toFixed(1) + '" height="16"/><text x="' + (x0 + 6).toFixed(1) + '" y="' + (y + 1) + '">' + s + '</text></g>'; };
+
+  /* ---------- 数值部分：吸收率曲线（原稿锚点，对数剂量上做单调三次插值） ---------- */
+  const AX = [1, Math.log10(200), 3, Math.log10(3000), Math.log10(5000)];
+  const AY = [0.92, 0.90, 0.50, 0.20, 0.13];
+  const M = (() => {
+    const n = AX.length, h = [], d = [], m = new Array(n);
+    for (let i = 0; i < n - 1; i++) { h[i] = AX[i + 1] - AX[i]; d[i] = (AY[i + 1] - AY[i]) / h[i]; }
+    m[0] = d[0]; m[n - 1] = d[n - 2];
+    for (let i = 1; i < n - 1; i++) {
+      if (d[i - 1] * d[i] <= 0) m[i] = 0;
+      else { const w1 = 2 * h[i] + h[i - 1], w2 = h[i] + 2 * h[i - 1]; m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]); }
+    }
+    return m;
+  })();
+  function rate(dose) {
+    const t = Math.log10(dose);
+    if (t <= AX[0]) return AY[0];
+    if (t >= AX[AX.length - 1]) return AY[AY.length - 1];
+    let i = 0; while (t > AX[i + 1]) i++;
+    const h = AX[i + 1] - AX[i], s = (t - AX[i]) / h, s2 = s * s, s3 = s2 * s;
+    return (2 * s3 - 3 * s2 + 1) * AY[i] + (s3 - 2 * s2 + s) * h * M[i] + (-2 * s3 + 3 * s2) * AY[i + 1] + (s3 - s2) * h * M[i + 1];
+  }
+  const absorbed = d => d * rate(d);
+  const sl2d = v => Math.pow(10, 1 + Math.log10(500) * v / 1000);        // 滑块 0..1000 -> 10..5000 mg
+  const d2sl = d => Math.round((Math.log10(d) - 1) / Math.log10(500) * 1000);
+
+  /* ---------- 画面 ---------- */
+  const XL = 56, XR = 420, PT = 62, PB = 262, AMAX = 800;
+  const X = d => XL + (Math.log10(d) - 1) / Math.log10(500) * (XR - XL);
+  const D = x => Math.pow(10, 1 + (x - XL) / (XR - XL) * Math.log10(500));
+  const YR = f => PB - f * (PB - PT), YA = a => PB - a / AMAX * (PB - PT);
+  let dose = 1000;
+  function render() {
+    let s = '';
+    // 身体流水线条（不可点）
+    s += '<text class="mono" x="56" y="25">身体流水线</text>';
+    ['输入', '加工', '调控', '输出'].forEach((t, n) => {
+      const x = 172 + n * 76, on = n === 1;
+      s += '<rect x="' + x + '" y="10" width="70" height="20" style="fill:' + (on ? 'var(--accfill)' : 'none') + ';stroke:' + (on ? 'var(--accfill)' : 'var(--rule)') + '"/>';
+      s += '<text x="' + (x + 35) + '" y="24" text-anchor="middle" style="font-size:12px;fill:' + (on ? 'var(--accink)' : 'var(--mute)') + '">' + t + '</text>';
+    });
+    // 背景两段
+    const x2k = X(2000);
+    s += '<rect x="' + XL + '" y="' + PT + '" width="' + (x2k - XL).toFixed(1) + '" height="' + (PB - PT) + '" style="fill:var(--hfl);fill-opacity:.07"/>';
+    s += '<rect x="' + x2k.toFixed(1) + '" y="' + PT + '" width="' + (XR - x2k).toFixed(1) + '" height="' + (PB - PT) + '" style="fill:var(--hbd);fill-opacity:.09"/>';
+    s += tag(XL + 4, PT + 16, '有效区间');
+    s += tag(XR - 4, PT + 16, '毒性区间', true);
+    // 网格刻度
+    [10, 20, 50, 100, 200, 500, 1000, 2000, 5000].forEach(d => {
+      const x = X(d);
+      s += '<line x1="' + x.toFixed(1) + '" y1="' + PB + '" x2="' + x.toFixed(1) + '" y2="' + (PB + 4) + '" style="stroke:var(--rule)"/>';
+      s += '<text class="mono" x="' + x.toFixed(1) + '" y="' + (PB + 16) + '" text-anchor="middle">' + (d >= 1000 ? d / 1000 + 'k' : d) + '</text>';
+    });
+    s += '<text class="mono" x="' + XR + '" y="' + (PB + 30) + '" text-anchor="end">剂量 mg（对数）</text>';
+    for (let k = 0; k <= 4; k++) {
+      const y = PT + k * (PB - PT) / 4;
+      s += '<line x1="' + XL + '" y1="' + y + '" x2="' + XR + '" y2="' + y + '" style="stroke:var(--line);stroke-width:' + (k === 4 ? 1.2 : 0.6) + '"/>';
+      s += '<text class="mono" x="' + (XL - 6) + '" y="' + (y + 4) + '" text-anchor="end" style="fill:var(--acc)">' + (100 - k * 25) + '</text>';
+      s += '<text class="mono" x="' + (XR + 5) + '" y="' + (y + 4) + '" style="fill:var(--vel)">' + (AMAX - k * AMAX / 4) + '</text>';
+    }
+    s += '<text class="mono" x="' + (XL - 6) + '" y="' + (PT - 8) + '" text-anchor="end" style="fill:var(--acc)">吸收率 %</text>';
+    s += '<text class="mono" x="' + (XR + 5) + '" y="' + (PT - 8) + '" style="fill:var(--vel)">mg</text>';
+    // 1000 mg：转运体饱和；2000 mg：尿草酸
+    const x1k = X(1000);
+    s += '<line x1="' + x1k.toFixed(1) + '" y1="' + PT + '" x2="' + x1k.toFixed(1) + '" y2="' + PB + '" style="stroke:var(--mute);stroke-width:.8;stroke-dasharray:2 3"/>';
+    s += '<line x1="' + x2k.toFixed(1) + '" y1="' + PT + '" x2="' + x2k.toFixed(1) + '" y2="' + PB + '" style="stroke:var(--hbd);stroke-width:1.4;stroke-dasharray:5 3"/>';
+    ['长期每天', '尿草酸', '显著升高'].forEach((t, n) => { s += '<text x="' + (x2k + 5).toFixed(1) + '" y="' + (140 + n * 15) + '" style="font-size:11px;fill:var(--hbd)">' + t + '</text>'; });
+    // 曲线
+    let pr = '', pa = '';
+    for (let k = 0; k <= 160; k++) {
+      const d = Math.pow(10, 1 + Math.log10(500) * k / 160);
+      pr += (k ? 'L' : 'M') + X(d).toFixed(1) + ' ' + YR(rate(d)).toFixed(1);
+      pa += (k ? 'L' : 'M') + X(d).toFixed(1) + ' ' + YA(absorbed(d)).toFixed(1);
+    }
+    s += '<path d="' + pa + '" style="fill:none;stroke:var(--vel);stroke-width:1.8;stroke-dasharray:6 3"/>';
+    s += '<path d="' + pr + '" style="fill:none;stroke:var(--acc);stroke-width:2.2;filter:drop-shadow(0 0 3px var(--glow))"/>';
+    // 原稿锚点
+    [[200, 0.90, '90%', -6, 18, 'end'], [1000, 0.50, '50%', 6, -9, 'start'], [3000, 0.20, '20%', -6, 18, 'end']].forEach(a => {
+      const x = X(a[0]), y = YR(a[1]);
+      s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.6" style="fill:var(--paper);stroke:var(--acc);stroke-width:1.6"/>';
+      s += '<text class="num" x="' + (x + a[3]).toFixed(1) + '" y="' + (y + a[4]).toFixed(1) + '" text-anchor="' + a[5] + '" style="fill:var(--acc)">' + a[2] + '</text>';
+    });
+    // 游标
+    const xd = X(dose), f = rate(dose), a = absorbed(dose);
+    s += '<line x1="' + xd.toFixed(1) + '" y1="' + PT + '" x2="' + xd.toFixed(1) + '" y2="' + PB + '" style="stroke:var(--ink);stroke-width:1"/>';
+    s += '<circle cx="' + xd.toFixed(1) + '" cy="' + YR(f).toFixed(1) + '" r="5" style="fill:var(--acc)"/>';
+    s += '<circle cx="' + xd.toFixed(1) + '" cy="' + YA(a).toFixed(1) + '" r="5" style="fill:var(--vel)"/>';
+    s += '<rect x="' + (xd - 14).toFixed(1) + '" y="' + PT + '" width="28" height="' + (PB - PT) + '" style="fill:transparent;cursor:ew-resize"/>';
+    const lab = Math.round(dose) + ' mg', lx = Math.min(Math.max(xd - (tw(lab) + 12) / 2, XL), XR - tw(lab) - 12);
+    s += tag(lx, PB + 46, lab);
+    // 这一剂的去向（100% 堆叠条）
+    const BX = 462, BW = 24, ya = PB - f * (PB - PT);
+    s += '<text class="zh" x="' + (BX + BW / 2) + '" y="' + (PT - 8) + '" text-anchor="middle" style="fill:var(--ink)">这一剂</text>';
+    s += '<rect x="' + BX + '" y="' + PT + '" width="' + BW + '" height="' + (ya - PT).toFixed(1) + '" style="fill:url(#f-curve-hatch);stroke:var(--faint);stroke-dasharray:3 2"/>';
+    s += '<rect x="' + BX + '" y="' + ya.toFixed(1) + '" width="' + BW + '" height="' + (PB - ya).toFixed(1) + '" style="fill:var(--acc);fill-opacity:.4;stroke:var(--acc)"/>';
+    s += '<text class="zh" x="' + (BX + BW + 6) + '" y="' + ((PT + ya) / 2 + 4).toFixed(1) + '">肠道</text>';
+    s += '<text class="zh" x="' + (BX + BW + 6) + '" y="' + ((ya + PB) / 2 + 4).toFixed(1) + '" style="fill:var(--acc)">吸收</text>';
+    // 公式
+    s += '<text class="sym" x="' + XL + '" y="' + (PB + 76) + '">absorbed = dose × rate(dose)</text>';
+    s += '<line x1="270" y1="' + (PB + 72) + '" x2="290" y2="' + (PB + 72) + '" style="stroke:var(--acc);stroke-width:2.2"/><text class="zh" x="295" y="' + (PB + 76) + '">吸收率（左轴）</text>';
+    s += '<line x1="390" y1="' + (PB + 72) + '" x2="410" y2="' + (PB + 72) + '" style="stroke:var(--vel);stroke-width:1.8;stroke-dasharray:6 3"/><text class="zh" x="415" y="' + (PB + 76) + '">吸收量（右轴）</text>';
+    G.innerHTML = s;
+    readout(f, a);
+  }
+  function readout(f, a) {
+    const d = dose, marg = absorbed(Math.min(d + 100, 5100)) - a;
+    let zone;
+    if (d < 200) zone = '剂量 <200 mg：吸收率 90% 以上，几乎全收';
+    else if (d < 1000) zone = '200–1000 mg：转运体开始吃紧，吸收率往下走';
+    else zone = '>1000 mg：钠依赖性维生素C转运体（SVCT1）饱和，吸收率降到 50% 以下' + (d >= 2900 ? '；数克以上可降到 20% 以下' : '');
+    $('ro').innerHTML = '剂量 ' + Math.round(d) + ' mg · 吸收率 ' + (f * 100).toFixed(0) + '% · 吸收 ' + Math.round(a) + ' mg · 留在肠道 ' + Math.round(d - a) + ' mg' +
+      '<span>此处每多吃 100 mg，只多吸收约 ' + Math.max(0, marg).toFixed(0) + ' mg</span>' +
+      '<span>' + zone + '</span>' +
+      '<span>' + (d >= 2000 ? '毒性区间：长期每天超过 2000 mg，尿液草酸浓度会显著升高（原稿，出处待查）' : '有效区间：满足酶促反应的辅因子需求；没吸收的留在肠道改变渗透压，超过肾阈值的经肾排泄') + '</span>';
+  }
+  function ui() {
+    $('d').value = d2sl(dose); $('d-v').textContent = Math.round(dose) + ' mg';
+    [100, 200, 1000, 2000, 5000].forEach(p => $('p' + p).classList.toggle('on', Math.abs(dose - p) < 0.5));
+    $('play').textContent = playing ? '暂停' : '播放：剂量从 10 扫到 5000';
+  }
+  function setDose(d) { dose = Math.max(10, Math.min(5000, d)); ui(); render(); }
+
+  /* ---------- 操作 ---------- */
+  $('d').oninput = e => { stop(); setDose(sl2d(+e.target.value)); };
+  [100, 200, 1000, 2000, 5000].forEach(p => { $('p' + p).onclick = () => { stop(); setDose(p); }; });
+  let playing = false, last = 0, u = 0;
+  function frame(t) {
+    if (!playing) return;
+    const dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
+    u += dt / 7;                                                       // 7 秒扫完
+    if (u >= 1) { u = 1; playing = false; }
+    setDose(Math.pow(10, 1 + Math.log10(500) * u));
+    if (playing) requestAnimationFrame(frame);
+  }
+  function stop() { if (playing) { playing = false; ui(); } }
+  $('play').onclick = () => {
+    if (playing) { stop(); return; }
+    playing = true; last = 0; u = dose >= 4999 ? 0 : (Math.log10(dose) - 1) / Math.log10(500);
+    ui(); requestAnimationFrame(frame);
+  };
+  function pt(e) { const m = svg.getScreenCTM().inverse(), q = svg.createSVGPoint(); q.x = e.clientX; q.y = e.clientY; return q.matrixTransform(m); }
+  let drag = false;
+  svg.addEventListener('pointerdown', e => {
+    const q = pt(e);
+    if (q.x < XL - 6 || q.x > XR + 6 || q.y < PT || q.y > PB + 20) return;
+    stop(); drag = true; svg.setPointerCapture(e.pointerId); setDose(D(q.x));
+  });
+  svg.addEventListener('pointermove', e => { if (drag) setDose(D(pt(e).x)); });
+  const end = () => { drag = false; };
+  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+
+  setDose(1000);
+  if (reduce) playing = false;
+}
+</script>
+</figure>
+<h2 id="草酸像钳子一样夹住钙">草酸：像钳子一样夹住钙</h2>
+<p>草酸是多齿配体，结构紧凑，两个氧原子像钳子一样同时夹住钙离子，形成五元环结构。这样的结构在热力学和动力学上极稳定，难溶于水，人体消化酶无法分解，最终会随粪便排出体外。这也就是螯合效应。</p>
+<p>同一把钳子在两个地方意思相反（补写）：在肠道里，草酸夹住食物里的钙一起随粪便排出，钙少吸收了一些，草酸也没进血；在尿里，草酸夹住钙析出晶体，就是上一节的草酸钙结石。菠菜的草酸装在液泡里，焯水能带走一部分，见<a href="plants.html">植物结构与加工</a>。草酸对铁吸收的影响，铁那页写的是”常被认为会显著妨碍铁吸收，但其实际影响不宜夸大”（待查，原页无出处）。</p>
+<h2 id="植酸种子的防御">植酸：种子的防御</h2>
+<p>在生物演化中，种子是植物基因延续的载体，也是昆虫、鸟类等的营养食物。因此植酸为植物提供了防御机制。昆虫、鸟类体内缺乏植酸酶。植酸进入消化道后，会螯合动物体内的锌、铁、钙等必需矿物质，抑制消化酶活性，阻碍消化吸收。所以过度摄入高植酸食物会导致动物出现矿物质缺乏症或消化不良。</p>
+<p>原文 / 审核。审核：植酸在种子里首先是磷和矿物质的储存形式，发芽时由种子自己的植酸酶分解、把磷放出来给幼苗用；“防御”是在这之上的一种演化解读（待查）。原文说昆虫、鸟类缺乏植酸酶，人的小肠同样基本没有足量的植酸酶，所以螯合矿物质这件事对人也成立（补写）。铁那页的说法与此一致：植酸（全谷物、豆类、坚果）会降低同餐铁吸收。浸泡、发芽、发酵能降低植酸，具体做法见<a href="plants.html">植物结构与加工</a>。</p>
+<h2 id="铁两种形态">铁：两种形态</h2>
+<p>膳食铁有两种形态。血红素铁主要在肉类和动物内脏里，以血红素结合的形式存在，走自己的吸收途径；非血红素铁在植物性食物里，动物性食物里也有，吸收前通常要在肠腔里还原、再由肠上皮细胞摄取，吸收率很受同餐搭配影响。吸收进来以后两种铁进同一个铁代谢池，用于血红蛋白、肌红蛋白和其他含铁蛋白质；进池以前，两种来源的生物利用度不同。</p>
+<p>两种铁共用一个总闸门：肝脏分泌的铁调素。铁充足或有炎症时铁调素升高，抑制膜铁转运蛋白把铁从肠细胞送进血；缺铁时铁调素降低。血红素铁同样受这个闸门和铁状态的调节，并不是完全绕过。</p>
+<p>非血红素铁的可调性最强。往下拉的：植酸（全谷物、豆类、坚果），茶、咖啡、可可里的多酚；往上推的：维生素C，这也是维生素C有效区间里的一项具体用途（补写）。草酸的影响见上一节。所以搭配上：豆类、谷物或深绿色蔬菜同餐配甜椒、柑橘、猕猴桃或西兰花，冷冻西兰花也可以；茶、咖啡、高可可巧克力和富含非血红素铁的那一餐错开，尤其在需要提高铁吸收的时候。牛奶和钙对单餐铁吸收可能有影响，但长期饮食里的意义不确定，不必一概避开。原页把蓝莓也列为维生素C来源，蓝莓维生素C含量低，这里拿掉。</p>
+<p>红肉这一侧：较高的红肉摄入和结直肠癌风险升高有关，血红素铁是被提出的机制之一，加工肉和红肉的证据强度不同。被提出的机制有两条：血红素可能促进肠道里亚硝基化合物的形成；血红素促进氧化，可能增加丙二醛、4-羟基壬烯醛这类脂质过氧化产物，细胞和动物研究提示它们会影响肠上皮。这些是观察性关联加机制假说，不是确定的人体因果。原页自己写着：有缺铁、贫血、铁过载风险或正在补铁，应依据化验结果并咨询医疗专业人员，不要仅凭饮食机制自行补铁或停用处方补充剂。这页全文原无出处（待查）。</p>
+<h2 id="尿酸抗氧化主力为什么选它">尿酸：抗氧化主力为什么选它</h2>
+<p>（修正）原先写的是”维生素C很难穿过血脑屏障，尿酸可以，脑脊液里尿酸是抗氧化主力”，这一点说反了。脉络丛会用 SVCT2 主动把维生素C泵进脑脊液，脑脊液维生素C浓度约为血浆的数倍，神经元内部更高；尿酸在脑脊液中只有血浆的十分之一左右。尿酸是血浆里的抗氧化主力，不是脑里的。</p>
+<p>人类祖先丢失制造维生素C的基因（GULO，约六千万年前，整个类人猿亚目都丢了）和丢失尿酸酶基因（约一两千万年前，人猿超科）是两次独立的事件，相隔几千万年，并不是同时发生。（核对，待查：丢 GULO 的通常说是简鼻亚目，连眼镜猴也算在内，比类人猿亚目范围大一点。）尿酸酶失活使人类尿酸水平是其他哺乳动物的 5–10 倍，一种流行假说认为它部分补位了血浆抗氧化能力。“获得维生素C合成能力后人就变傻了”只能算玩笑，没有证据。</p>
+<p>而且维生素C有一个问题，合成太耗葡萄糖了，牛羊每天要用 4% 的葡萄糖合成维生素C，这已经是不小的演化压力了；相比之下，尿酸却只是代谢副产物再利用。</p>
+<p>虽然尿酸占据了血清抗氧化能力的 60%，但不意味着维生素C不重要，维生素C依旧占血清抗氧化能力的 15%～20%。维生素C由于还原性是尿酸的 8 倍，天然适合高效中和大量产生自由基的地方，比如被紫外线照射的皮肤，所以维生素C会显著减少紫外线损伤，对皮肤有极强的保护作用。同时，维生素C还是胶原蛋白合成酶（脯氨酸羟化酶）的辅助因子，没有它胶原蛋白合成不了（原文写作”脑氨酸羟化酶”，这里改正）。所以身体会把维生素C”泵”进皮肤，皮肤的维生素C水平是血液的 4–6 倍。如果缺乏维生素C，皮肤失去保护，胶原蛋白消耗更多，同时还无法补充，很快就会伤口不愈合，血管脆弱，得坏血病。这一节的数字（4%、60%、15%～20%、8 倍、4–6 倍）原页没有出处（待查）。</p>
+<p>虽然无法主动合成，但这东西植物很喜欢造，对于生活在热带雨林里啃水果的祖先来说，简直是唾手可得（原文写作”热爱雨林”，这里改正）。</p>
+<p>综上所述，抗氧化主力选尿酸而非维生素C，是非常划算，能让人变聪明，减少能量消耗，代价也只是偶尔得吃点水果蔬菜，直到一群猴子登上了帆船……</p>
+<p>原文 / 审核。“能让人变聪明”和上面自己说的”变傻了只能算玩笑”是同一类说法，没有证据，当玩笑留着；“减少能量消耗”和”代价只是偶尔吃点水果蔬菜”是这段推理站得住的部分。现版本补的一句也附在这里：尿酸在血浆中有化学抗氧化作用，但这不等于高尿酸有益，下一节就是它越过阈值的那一头。</p>
+<h2 id="嘌呤尿酸从哪来">嘌呤：尿酸从哪来</h2>
+<p>嘌呤不是能量的单位，而是构成能量货币（ATP、ADP）和遗传物质（DNA、RNA）的核心含氮杂环碱基。ATP 由腺嘌呤、核糖和三个磷酸基团组成，高能磷酸键储存并释放能量，腺嘌呤是分子的碱基骨架。</p>
+<p>临床营养学上按每 100 g 食物里的嘌呤含量分三档：低嘌呤小于 50 mg；中嘌呤 50–150 mg（如三文鱼约 120–150 mg、金枪鱼约 120–150 mg、鸡胸肉约 130 mg）；高嘌呤大于 150 mg（如沙丁鱼约 210–300 mg、动物内脏约 250–400 mg）。动物内脏高，是因为肝脏、胰脏这些器官细胞排列紧密，细胞核多、体积大，单位重量里的 DNA 和 RNA 多。</p>
+<p>原文 / 审核。原文：“沙丁鱼等小型鱼类：肌肉中富含能量代谢活跃的肌纤维（含大量 ATP、ADP），且常连带鱼皮、鱼籽或部分小内脏食用，核酸含量高。”审核：食物嘌呤主要按核酸（DNA、RNA）和肌苷酸、次黄嘌呤这类游离嘌呤来算；鱼死后肌肉里的 ATP 会降解成肌苷酸（鲜味的来源），所以和 ATP 有间接关系，但”肌纤维能量代谢活跃所以 ATP 多”不是主因。后半句”常连皮、籽、小内脏一起吃，核酸多”更像主因（待查）。鱼罐头里的沙丁鱼见<a href="foods.html">食材</a>。</p>
+<p>摄入以后的路径是一样的：人体的嘌呤约 80% 由自己合成，约 20% 来自食物；无论是中嘌呤的三文鱼还是高嘌呤的沙丁鱼、内脏，嘌呤最终都被黄嘌呤氧化酶氧化成尿酸，主要经肾随尿（约 70%）和经肠随粪（约 30%）排出。正常浓度下尿酸有抗氧化作用；短期或长期大量摄入高嘌呤食物，尿酸生成超过肾的排泄上限，血尿酸浓度越过溶解度上限（约 420 μmol/L）时，会析出针状的单钠尿酸盐结晶，沉积在关节或肾脏，可能引发痛风、尿酸性肾结石或痛风性肾病。这几个比例、420 μmol/L 和各食物的毫克数原页没有出处，可对照日本的食品嘌呤含量表（待查）。</p>
+<p>这和维生素C那条线是同一个模型（补写）：有效区间里尿酸是血浆的抗氧化主力，越过溶解度阈值就从溶液里析出结晶，也就是开头说的”代谢产物浓度超过物理化学平衡的阈值，导致不可逆的相变”。草酸钙结石和尿酸盐结晶，是同一种失衡落在两种物质上。</p>
+<p>日常参考按原页：尿酸正常且无痛风史的人，正常吃中嘌呤食物（如三文鱼、鸡胸肉）并保持充足饮水，通常可正常代谢；高尿酸或痛风的人要控制高嘌呤食物的频率和单次分量，避免集中大量吃沙丁鱼、动物内脏。</p>
+<h2 id="转运蛋白这一关">转运蛋白这一关</h2>
+<p>吸收要过转运蛋白这一关的不只维生素C。人体能从食物里吸收多种类胡萝卜素，吸收受食物基质、烹饪、同餐脂肪、肠道消化和个体差异影响，部分转运蛋白参与它们的摄取和运输；β-胡萝卜素可以在体内转化为维生素A。各种类胡萝卜素的生理作用各不相同。改写版专门否定了两种说法：“人体只吸收固定的 6 至 7 种，其他类胡萝卜素一律被排出”，以及”少数常见类胡萝卜素已经覆盖人体所有生理需求”，原来的具体写法找不回了。类胡萝卜素装在叶绿体和有色体里、要配油才好吸收，见<a href="plants.html">植物结构与加工</a>。</p>
+<blockquote class="src"><p>原笔记（8 篇）：效益曲线（以维生素C为例）（原稿）、草酸（原稿）、尿酸（原稿）、转运蛋白的特异性（原稿）、植酸（原稿）、维生素C、尿酸与草酸、嘌呤与高嘌呤食物：定义、代谢与饮食参考、血红素铁与非血红素铁：肠道风险与吸收调控 这几篇改写前的原稿已找不回，按现在的版本写：血红素铁与非血红素铁（“转运蛋白的特异性”虽在归档原稿里，但 11-17 又改过，已是改写后的句式，按其中的内容正面写）</p>
+</blockquote>
+</article>
+<nav class="pn"><a href="energy.html"><span>← 07</span>能量与代谢：从乙酰CoA到肌肉收缩</a><a class="n" href="rhythm.html"><span>09 →</span>光照、氨基酸、压力与节律</a></nav>
+</main>
+</body>
+</html>

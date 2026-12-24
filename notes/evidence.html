@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>证据与方法 · 生活系统笔记</title>
+<meta name="claude:search" content="生活系统笔记的一篇讲解页，暗底紫色技术笔记风格，把身体看成输入、加工、调控、输出，带可操作的小图和原笔记里的原图。">
+<style>
+:root{color-scheme:dark;
+--paper:#0c0b12;--ink:#e9e8f1;--mute:#9a97ad;--faint:#625f75;
+--rule:rgba(233,232,241,.18);--line:rgba(233,232,241,.08);--plane:rgba(255,255,255,.035);
+--g1:rgba(255,255,255,.035);--acc:#b1a6ff;--accfill:#6f5ce8;--accink:#fff;
+--hov:rgba(177,166,255,.10);--glow:rgba(177,166,255,.45);--link:#c3baff;--hin:#7fa8e6;--hbd:#e06d7b;--hfl:#86c9a0}
+:root[data-gn=light]{color-scheme:light;
+--paper:#f6f5f9;--ink:#17151f;--mute:#5f5c6f;--faint:#a19eb0;
+--rule:rgba(23,21,31,.22);--line:rgba(23,21,31,.09);--plane:rgba(23,21,31,.035);
+--g1:rgba(40,30,90,.06);--acc:#5a48d8;--accfill:#6a58e6;
+--hov:rgba(106,88,230,.09);--glow:transparent;--link:#4a3ac9;--hin:#2f6fc0;--hbd:#c0303f;--hfl:#2f8a55}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);scroll-padding-top:60px}
+html body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+code{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:.86em;background:var(--plane);padding:.1em .3em;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--plane);padding:14px 16px;line-height:1.55;border-left:1px solid var(--rule)}
+pre code{background:none;padding:0;font-size:13.5px;overflow-wrap:normal}
+mark{background:none;color:var(--acc);font-weight:600;text-shadow:0 0 14px var(--glow)}
+.mono{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace}
+.lbl{font:500 11px/1.4 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;align-items:center;gap:18px;padding:12px 0;font-size:14px}
+.bar a{color:var(--ink);text-decoration:none}
+.bar a:hover{color:var(--acc)}
+.bar .sp{flex:1}
+.bar .dim{color:var(--mute)}
+.thm{font:11px ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.12em;padding:4px 9px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer}
+.thm:hover{color:var(--acc);border-color:var(--acc)}
+/* 四角折线 */
+.box{position:relative;padding:20px 22px}
+.box::before,.box::after{content:"";position:absolute;inset:0;pointer-events:none;background-repeat:no-repeat;
+--c:var(--rule)}
+.box::before{background:linear-gradient(var(--c),var(--c)) top left/12px 1px,linear-gradient(var(--c),var(--c)) top left/1px 12px,
+linear-gradient(var(--c),var(--c)) top right/12px 1px,linear-gradient(var(--c),var(--c)) top right/1px 12px;background-repeat:no-repeat}
+.box::after{background:linear-gradient(var(--c),var(--c)) bottom left/12px 1px,linear-gradient(var(--c),var(--c)) bottom left/1px 12px,
+linear-gradient(var(--c),var(--c)) bottom right/12px 1px,linear-gradient(var(--c),var(--c)) bottom right/1px 12px;background-repeat:no-repeat}
+.tag{position:absolute;top:-9px;left:20px;background:var(--accfill);color:var(--accink);padding:0 6px;font:600 10.5px/18px ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.14em}
+
+.col{max-width:720px;margin:0 auto;padding:0 22px}
+.top{padding:64px 0 8px}
+.top .lbl b{color:var(--acc);font-weight:600;text-shadow:0 0 12px var(--glow)}
+h1{font-size:clamp(28px,4.6vw,40px);line-height:1.2;margin:14px 0 0;font-weight:700;letter-spacing:-.005em}
+article{padding:4px 0 32px}
+article>p:first-child{font-size:18.5px;line-height:1.75;margin:30px 0 12px;padding:2px 0 2px 18px;border-left:1px solid var(--acc)}
+h2{font-size:21px;line-height:1.35;margin:2.6em 0 .7em;padding-top:18px;border-top:1px solid var(--line);position:relative}
+h2::before{content:"";position:absolute;top:-1px;left:0;width:28px;height:1px;background:var(--acc);box-shadow:0 0 8px var(--glow)}
+h3{font-size:17.5px;margin:1.8em 0 .5em}
+table{border-collapse:collapse;font-size:14.5px;line-height:1.55;width:100%}
+.tw{overflow-x:auto;margin:1.4em 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;text-align:start;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px;border-bottom:1px solid var(--rule)}
+blockquote{margin:1.4em 0;padding:0 0 0 16px;border-left:1px solid var(--rule);color:var(--mute)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:28px 0 72px;border-top:1px solid var(--line);font-size:15px}
+.pn a{color:var(--ink);text-decoration:none;display:block}
+.pn a:hover{color:var(--acc)}
+.pn span{display:block;font:11px/1.8 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.14em;color:var(--mute)}
+.pn .n{text-align:end}
+figure{margin:2.2em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute);margin-top:10px}figcaption a{color:var(--acc)}.src{font-size:13.5px;color:var(--mute);border-left:1px solid var(--acc)}figure.orig img{display:block;width:100%;height:auto;background:#fff;border-radius:4px}figure.orig iframe{display:block;width:100%;border:1px solid var(--line);border-radius:4px;background:#fff}.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}.gal img{flex:0 0 88%;scroll-snap-align:start;border:1px solid var(--line)}
+</style>
+<script>try{const s=localStorage.getItem("gn-mode");if(s)document.documentElement.dataset.gn=s}catch(e){}</script>
+</head>
+<body>
+<nav class="bar"><div class="col in"><a href="../index.html">生活系统笔记</a><span class="sp"></span><a href="mouth.html" aria-label="上一篇">←</a><span class="dim mono">14 / 14</span><button class="thm" type="button" onclick="const r=document.documentElement,n=r.dataset.gn==='light'?'dark':'light';r.dataset.gn=n;try{localStorage.setItem('gn-mode',n)}catch(e){}">亮 / 暗</button></div></nav>
+<main class="col">
+<div class="top"><div class="lbl"><b>14</b>　方法　·　融合 5 篇原笔记</div><h1>证据与方法</h1></div>
+<article>
+<p>一个说法站不站得住，先问它是机制假说、检测结果，还是已经证实的临床获益。我用”人体像化学反应堆”理解输入怎样进入身体的生化过程，这个比喻帮我想清楚”输入—转化—结果”，但它本身不证明任何干预有效；这页给出判断用的四问，并用抹茶和咖啡的逐条”原文 / 审核”做范例，全库被改写过的页都照这个格式写。</p>
+<h2 id="判断一个说法的步骤">判断一个说法的步骤</h2>
+<p>下面把这页的判断步骤排成一串函数（排法是补写的，每一步的内容都来自原笔记）：</p>
+<pre class="txt"><code>judge(说法):
+    类型   = 机制假说 | 检测结果 | 已证实的临床获益          # 四问第 1 问
+    来源   = 体外 / 动物 / 观察性 / 随机对照试验 / 荟萃分析
+    if 来源 == 体外:       只说明&quot;可能有这条通路&quot;，不说明口服后发生
+    if 来源 == 观察性:     只说明&quot;有关联&quot;，混杂没排除，不能推出因果
+    if 来源 == 随机对照试验: 可信度 = f(随机化, 盲法, 失访, 样本量, 结局, 时长)
+    if 来源 == 荟萃分析:   可信度 = f(纳入研究的质量, 异质性, 偏倚风险)
+    检测   = 可靠吗？结果会不会改变处理？                    # 第 2 问
+    干预   = 获益、风险、成本、替代方案                      # 第 3 问
+    结局   = 可观察的健康结局，而不是&quot;排毒&quot;&quot;平衡&quot;或通路变化  # 第 4 问
+    写法   = 原文 + 审核（站不站得住、为什么）+ 可保留的结论</code></pre>
+<h2 id="人体像化学反应堆">人体像化学反应堆</h2>
+<p>我把 Functional Medicine 理解为一种以人体功能为中心的干预视角：营养摄入提供底物或辅助因子，其他手段则可能通过物理刺激、化学作用或行为改变影响生理过程。我用”人体像化学反应堆”作比喻，强调输入的物质和干预会进入身体的生化过程。</p>
+<p>这个比喻适合理解”输入—转化—结果”，但要补一句：人体不是均匀、被动的反应器，而是有组织差异、反馈调节和动态适应能力的生物系统。列出一条反应通路，不等于能准确预测某个人、某个时刻的全身反应。</p>
+<p>我也用”功能药剂学”批评性地重译 Functional Medicine：它看起来更像通过营养、补剂及其他干预调节身体功能的实践框架，而不是一个全新的医学原理。这是我的判断性说法，不是通行译名，常见译名仍是”功能医学”。</p>
+<p>对许多局部的代谢反应、酶和信号通路，现代生物医学已经有较系统的描述，Reactome 这类数据库持续整理正常和疾病相关的分子过程（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10767911">Reactome 2024</a>）。但”已知有哪些反应”和”能实时测出并预测人体里的反应速率”是两回事。代谢物检测也有覆盖局限：一项研究发现，代谢网络节点平均约 40% 能对应到带标准品质谱数据的条目（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6161000">PMC6161000</a>），这是特定谱库的匹配覆盖率，不代表人类只掌握了 40% 的生化知识。所以人体更像一个受调节、随情境变化的生化网络，而不是只要知道”投进去什么”就能推出”发生什么”的固定反应堆。</p>
+<h2 id="功能医学可能的实际价值">功能医学可能的实际价值</h2>
+<p>可能有价值的部分，是比较完整地了解生活方式、既往经历、营养、睡眠、活动、用药和症状之间的关系，从中找可验证、可干预的因素，再跟踪是否真的改善。这类价值不专属于”功能医学”这个品牌，也不意味着它整套理论、检测或治疗方案都已经验证过：机制上说得通，不等于临床上证明有益，要逐项看检测是否可靠、干预是否安全、成本是否合理、患者真正在意的结局有没有改善。</p>
+<p>一项单中心观察性研究里，功能医学中心患者自评身体健康状况在 6 个月时改善幅度较大，但到 12 个月时和对照组的差异已不显著（<a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2753520">JAMA Network Open</a>）。观察性结果只提示可能有关联，不能单独证明是功能医学模式造成了改善，也不足以证明它整体优于常规照护。</p>
+<h2 id="判断框架四问">判断框架：四问</h2>
+<p>评估某项功能医学主张时，追问：</p>
+<ol type="1">
+<li>这是机制假说、检测结果，还是已经证实的临床获益？</li>
+<li>相关检测或诊断标准是否可靠，结果会不会改变处理？</li>
+<li>干预是否有可说明的获益、风险、成本与替代方案？</li>
+<li>是否用可观察的健康结局跟进，而不是只用”排毒”“平衡”或通路变化来证明有效？</li>
+</ol>
+<p>归纳：功能医学的潜在价值，在于把整体生活背景带进评估，并落实为有证据、可检验的干预；这份价值不来自”人体就是化学反应堆”这个比喻，也不能只凭”个体化”或”找到根因”的说法成立。</p>
+<figure class="f-evidence box"><span class="tag">图 · 随机分配</span>
+<style>
+.f-evidence{margin:2.2em 0;padding:34px 20px 18px}
+.f-evidence svg{width:100%;height:auto;display:block;background-image:linear-gradient(var(--g1) 1px,transparent 1px),linear-gradient(90deg,var(--g1) 1px,transparent 1px);background-size:20px 20px}
+.f-evidence .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.f-evidence button{font:12px ui-monospace,Menlo,Consolas,monospace;padding:7px 11px;min-height:36px;border:1px solid var(--rule);background:none;color:var(--ink);cursor:pointer}
+.f-evidence button:hover{border-color:var(--acc);color:var(--acc)}
+.f-evidence button.main,.f-evidence button.on{background:var(--accfill);border-color:var(--accfill);color:var(--accink)}
+.f-evidence input[type=range]{accent-color:var(--acc);width:130px}
+.f-evidence label{display:inline-flex;align-items:center;gap:6px;font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--mute);min-height:36px}
+.f-evidence label b{font-weight:400;color:var(--ink);min-width:2.4em}
+.f-evidence .ro{margin:12px 0 0;font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+.f-evidence .ro span{display:block;color:var(--mute)}
+.f-evidence .mono{font:11px ui-monospace,Menlo,Consolas,monospace;fill:var(--mute)}
+.f-evidence .zh{font-size:12px;fill:var(--mute)}
+.f-evidence .sym{font:italic 13px Georgia,serif;fill:var(--ink)}
+.f-evidence .tg rect{fill:var(--accfill)}
+.f-evidence .tg text{font:600 10px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;fill:var(--accink)}
+</style>
+<svg viewBox="0 0 540 326" role="img" aria-label="受试者圆点分成喝咖啡组和不喝组，颜色深浅表示看不见的混杂因素；下方横轴记录两组混杂平均值之差">
+<g id="f-evidence-g"></g>
+</svg>
+<div class="ctl">
+<button id="f-evidence-self" class="on">自己选组</button>
+<button id="f-evidence-rand" class="main">随机分组</button>
+<button id="f-evidence-again">再随机一次</button>
+<button id="f-evidence-play">连抽 ▶</button>
+<button id="f-evidence-show" class="on">显示混杂</button>
+</div>
+<div class="ctl">
+<label>人数 <input type="range" id="f-evidence-n" min="20" max="200" step="10" value="40"><b id="f-evidence-nv">40</b></label>
+</div>
+<p class="ro" id="f-evidence-ro"></p>
+<figcaption>每个圆点是一名受试者，颜色越深表示这人"本来就更健康"，这是看不见的混杂因素（可关掉"显示混杂"，看真实情况下研究者看到的样子）。按"自己选组"，健康的人更愿意喝咖啡，深色点集中到左边，两组平均值之差 Δ 明显偏离 0；按"随机分组"或"再随机一次"，Δ 落在 0 附近，下面的横轴记下每次的 Δ，淡紫带是随机时大约 95% 会落进的范围。拖人数滑块，看样本越大波动越小。示意，数值不对应任何真实试验。</figcaption>
+<script>
+{
+  const F = document.querySelector('.f-evidence');
+  const $ = id => F.querySelector('#f-evidence-' + id);
+  const G = $('g');
+  const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tw = s => { let w = 0; for (const ch of s) w += /[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 10.5 : 6.4; return w; };
+  const tag = (x, y, s) => '<g class="tg"><rect x="' + x.toFixed(1) + '" y="' + (y - 11) + '" width="' + (tw(s) + 12).toFixed(1) + '" height="16"/><text x="' + (x + 6).toFixed(1) + '" y="' + (y + 1) + '">' + s + '</text></g>';
+  const f2 = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2);
+
+  /* ---------- 数值部分（不依赖 DOM） ---------- */
+  let N = 40, h = [], grp = [], mode = 'self', hist = [], selfD = null;
+  function population(n) { const a = []; for (let i = 0; i < n; i++) a.push(Math.random()); return a; }
+  function selfSelect(h) {                     // 越健康越可能自己选咖啡组（0 = 喝咖啡，1 = 不喝）
+    return h.map(v => Math.random() < 1 / (1 + Math.exp(-7 * (v - 0.5))) ? 0 : 1);
+  }
+  function randomize(n) {                      // 打乱后对半分
+    const idx = []; for (let i = 0; i < n; i++) idx.push(i);
+    for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+    const g = new Array(n); idx.forEach((k, j) => { g[k] = j < n / 2 ? 0 : 1; }); return g;
+  }
+  function stats(h, g) {
+    const s = [0, 0], c = [0, 0];
+    for (let i = 0; i < h.length; i++) { s[g[i]] += h[i]; c[g[i]]++; }
+    const m = [c[0] ? s[0] / c[0] : 0, c[1] ? s[1] / c[1] : 0];
+    return { m, c, d: m[0] - m[1] };
+  }
+  const se2 = c => 2 * 0.2887 * Math.sqrt(1 / Math.max(c[0], 1) + 1 / Math.max(c[1], 1));  // 均匀分布标准差约 0.289
+
+  /* ---------- 版面 ---------- */
+  const BX = [30, 285], BW = 225, BY = 84, BH = 110;
+  const cell = () => N <= 40 ? 18 : N <= 90 ? 13 : N <= 140 ? 11 : 9;
+  function targets(g) {
+    const c = cell(), cols = Math.floor((BW - 10) / c), k = [0, 0], out = [];
+    for (let i = 0; i < g.length; i++) {
+      const j = k[g[i]]++;
+      out.push([BX[g[i]] + 5 + c / 2 + (j % cols) * c, BY + 16 + c / 2 + Math.floor(j / cols) * c]);
+    }
+    return out;
+  }
+  let pos = [], from = [], to = [], t0 = 0, raf = 0;
+  const AX0 = 100, AX1 = 500, AY = 290, DM = 0.6;
+  const AXX = d => AX0 + (Math.max(-DM, Math.min(DM, d)) + DM) / (2 * DM) * (AX1 - AX0);
+
+  function draw() {
+    const st = stats(h, grp), show = $('show').classList.contains('on'), c = cell(), r = c * 0.36;
+    let s = '';
+    // 身体流水线条：证据与方法横穿四格（不可点）
+    s += '<text class="mono" x="60" y="22">身体流水线</text>';
+    ['输入', '加工', '调控', '输出'].forEach((t, n) => {
+      const x = 172 + n * 76;
+      s += '<rect x="' + x + '" y="6" width="70" height="18" style="fill:none;stroke:var(--rule)"/><text x="' + (x + 35) + '" y="19" text-anchor="middle" style="font-size:11px;fill:var(--mute)">' + t + '</text>';
+    });
+    s += '<rect x="172" y="28" width="298" height="14" style="fill:var(--accfill)"/><text x="321" y="39" text-anchor="middle" style="font-size:11px;fill:var(--accink)">证据与方法</text>';
+    // 两个组框（四角折线）
+    ['喝咖啡组', '不喝组'].forEach((t, g) => {
+      const x = BX[g], y = BY, L = 10;
+      s += '<rect x="' + x + '" y="' + y + '" width="' + BW + '" height="' + BH + '" style="fill:var(--plane);fill-opacity:.35;stroke:var(--line)"/>';
+      [[x, y, 1, 1], [x + BW, y, -1, 1], [x, y + BH, 1, -1], [x + BW, y + BH, -1, -1]].forEach(p => {
+        s += '<path d="M' + (p[0] + p[2] * L) + ' ' + p[1] + 'H' + p[0] + 'V' + (p[1] + p[3] * L) + '" style="fill:none;stroke:var(--acc);stroke-width:1.2"/>';
+      });
+      s += tag(x, y - 4, t);
+      s += '<text class="mono" x="' + (x + BW - 6) + '" y="' + (y + 13) + '" text-anchor="end">n = ' + st.c[g] + '</text>';
+      // 组内混杂平均值的小刻度尺
+      const gy = BY + BH + 14, gx0 = x + 70, gx1 = x + BW - 10, mx = gx0 + st.m[g] * (gx1 - gx0);
+      s += '<text class="zh" x="' + x + '" y="' + (gy + 4) + '">混杂平均</text>';
+      s += '<line x1="' + gx0 + '" y1="' + gy + '" x2="' + gx1 + '" y2="' + gy + '" style="stroke:var(--rule)"/>';
+      for (let q = 0; q <= 4; q++) { const tx = gx0 + q / 4 * (gx1 - gx0); s += '<line x1="' + tx + '" y1="' + (gy - 3) + '" x2="' + tx + '" y2="' + (gy + 3) + '" style="stroke:var(--rule)"/>'; }
+      s += '<circle cx="' + mx.toFixed(1) + '" cy="' + gy + '" r="4.5" style="fill:var(--acc)"/>';
+      s += '<text class="mono" x="' + mx.toFixed(1) + '" y="' + (gy + 15) + '" text-anchor="middle" style="fill:var(--ink)">' + st.m[g].toFixed(2) + '</text>';
+    });
+    // 受试者圆点
+    for (let i = 0; i < N; i++) {
+      const p = pos[i]; if (!p) continue;
+      const fill = show ? 'fill:var(--acc);fill-opacity:' + (0.1 + 0.9 * h[i]).toFixed(2) : 'fill:var(--mute);fill-opacity:.5';
+      s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + r.toFixed(1) + '" style="' + fill + ';stroke:var(--rule);stroke-width:.6"/>';
+    }
+    if (show) {
+      s += '<text class="zh" x="' + BX[1] + '" y="' + (BY - 24) + '" style="font-size:11px">浅 → 深：本来就更健康</text>';
+      for (let q = 0; q < 6; q++) s += '<circle cx="' + (BX[1] + 140 + q * 13) + '" cy="' + (BY - 28) + '" r="4" style="fill:var(--acc);fill-opacity:' + (0.1 + 0.18 * q).toFixed(2) + ';stroke:var(--rule);stroke-width:.6"/>';
+    }
+    // Δ 横轴
+    const band = se2([Math.floor(N / 2), Math.ceil(N / 2)]);
+    s += '<text class="zh" x="20" y="' + (AY - 44) + '">两组混杂平均值之差</text><text class="sym" x="142" y="' + (AY - 44) + '">Δ</text>';
+    s += '<rect x="' + AXX(-band).toFixed(1) + '" y="' + (AY - 26) + '" width="' + (AXX(band) - AXX(-band)).toFixed(1) + '" height="30" style="fill:var(--acc);fill-opacity:.12"/>';
+    s += '<text class="mono" x="' + AX1 + '" y="' + (AY - 30) + '" text-anchor="end">淡带 = 随机时 ±2 标准误</text>';
+    s += '<line x1="' + AX0 + '" y1="' + AY + '" x2="' + AX1 + '" y2="' + AY + '" style="stroke:var(--rule)"/>';
+    for (let v = -0.6; v <= 0.601; v += 0.2) {
+      const x = AXX(v), z = Math.abs(v) < 1e-6;
+      s += '<line x1="' + x + '" y1="' + (AY - (z ? 30 : 3)) + '" x2="' + x + '" y2="' + (AY + 3) + '" style="stroke:var(--' + (z ? 'mute' : 'rule') + ');stroke-dasharray:' + (z ? '3 3' : 'none') + '"/>';
+      s += '<text class="mono" x="' + x + '" y="' + (AY + 16) + '" text-anchor="middle">' + (z ? '0' : f2(v).replace('.00', '').replace(/0$/, '')) + '</text>';
+    }
+    const bins = {};
+    hist.forEach((d, k) => {
+      const b = Math.round(d / 0.025), lv = bins[b] = (bins[b] || 0) + 1;
+      if (lv > 4) return;
+      const last = k === hist.length - 1 && mode === 'rand';
+      s += '<circle cx="' + AXX(d).toFixed(1) + '" cy="' + (AY - 5 - (lv - 1) * 7) + '" r="3.2" style="fill:var(--acc);fill-opacity:' + (last ? 1 : 0.5) + '"/>';
+    });
+    if (selfD !== null) {
+      const x = AXX(selfD);
+      s += '<circle cx="' + x.toFixed(1) + '" cy="' + (AY - 5) + '" r="5" style="fill:none;stroke:var(--hbd);stroke-width:1.6"/>';
+      s += '<text class="mono" x="' + x.toFixed(1) + '" y="' + (AY + 30) + '" text-anchor="middle" style="fill:var(--hbd)">自己选组</text>';
+    }
+    const cd = mode === 'self' ? selfD : hist[hist.length - 1];
+    if (cd !== undefined && cd !== null) {
+      const x = AXX(cd), lab = 'Δ = ' + f2(cd), lx = Math.max(165, Math.min(AX1 - tw(lab) - 12, x - (tw(lab) + 12) / 2));
+      s += '<line x1="' + x.toFixed(1) + '" y1="' + (AY - 12) + '" x2="' + x.toFixed(1) + '" y2="' + (AY - 40) + '" style="stroke:var(--acc);stroke-width:.8"/>';
+      s += tag(lx, AY - 44, lab);
+    }
+    G.innerHTML = s;
+    readout(st, band);
+  }
+
+  function readout(st, band) {
+    const ro = $('ro');
+    if (mode === 'self') {
+      ro.innerHTML = '自己选组：喝咖啡 ' + st.c[0] + ' 人、不喝 ' + st.c[1] + ' 人，混杂平均 ' + st.m[0].toFixed(2) + ' 对 ' + st.m[1].toFixed(2) + '，Δ = ' + f2(st.d) +
+        '<span>健康的人更愿意喝咖啡，"本来就更健康"集中到一组；这时两组结局的差里混着它，分不出是不是咖啡的作用。</span>';
+    } else {
+      const k = hist.length, avg = hist.reduce((a, b) => a + Math.abs(b), 0) / Math.max(k, 1);
+      ro.innerHTML = '随机分组第 ' + k + ' 次：Δ = ' + f2(st.d) + '；N = ' + N + ' 时 ±2 标准误约 ±' + band.toFixed(2) + '，已抽 ' + k + ' 次平均 |Δ| = ' + avg.toFixed(2) +
+        '<span>看得见、看不见的混杂都被摊平，差在 0 附近波动；人数越多，波动越小。</span>';
+    }
+  }
+
+  function moveTo(g) {
+    grp = g; to = targets(g);
+    if (RM || pos.length !== N) { pos = to.map(p => p.slice()); draw(); return; }
+    from = pos.map(p => p.slice()); t0 = performance.now();
+    cancelAnimationFrame(raf);
+    const step = now => {
+      const t = Math.min(1, (now - t0) / 450), e = t * t * (3 - 2 * t);
+      pos = from.map((p, i) => [p[0] + (to[i][0] - p[0]) * e, p[1] + (to[i][1] - p[1]) * e]);
+      draw(); if (t < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
+  function doSelf() { mode = 'self'; const g = selfSelect(h); selfD = stats(h, g).d; btns(); moveTo(g); }
+  function doRand(clear) { mode = 'rand'; if (clear) hist = []; const g = randomize(N); hist.push(stats(h, g).d); if (hist.length > 120) hist.shift(); btns(); moveTo(g); }
+  function btns() { $('self').classList.toggle('on', mode === 'self'); }
+  function reset() { h = population(N); hist = []; selfD = null; pos = []; if (mode === 'self') doSelf(); else doRand(true); }
+
+  let timer = 0;
+  function stopPlay() { clearInterval(timer); timer = 0; $('play').textContent = '连抽 ▶'; $('play').classList.remove('on'); }
+  $('self').addEventListener('click', () => { stopPlay(); doSelf(); });
+  $('rand').addEventListener('click', () => { stopPlay(); doRand(mode !== 'rand'); });
+  $('again').addEventListener('click', () => { stopPlay(); doRand(mode !== 'rand'); });
+  $('play').addEventListener('click', () => {
+    if (timer) { stopPlay(); return; }
+    if (mode !== 'rand') doRand(true);
+    $('play').textContent = '暂停 ❚❚'; $('play').classList.add('on');
+    timer = setInterval(() => doRand(false), RM ? 900 : 600);
+  });
+  $('show').addEventListener('click', () => { $('show').classList.toggle('on'); draw(); });
+  $('n').addEventListener('input', e => { N = +e.target.value || 40; $('nv').textContent = N; stopPlay(); reset(); });
+
+  reset();
+}
+</script>
+</figure>
+<h2 id="随机分配为什么有用">随机分配为什么有用</h2>
+<p>随机对照试验通过随机分配比较干预和对照，能同时减少已测量和未测量的混杂，从而评估因果效应。上面的图演示的就是这一点：自己选组时，“本来就更健康”这类看不见的因素会集中到一组，组间差异里混着它；随机分组把它摊平，差接近 0，样本越大越接近。但随机对照试验的可信度仍然取决于随机化、盲法、失访、样本量、结局选择、研究时长和其他偏倚，它不自动代表最高质量，也不一定能回答长期安全性或真实世界效果。</p>
+<p>药理学研究涵盖药物和生物系统的相互作用、剂量、药代动力学和药效学，可以包括体外、动物和人体研究。临床试验和机制研究回答不同的问题，互相补充，不能简单分成”人体随机对照试验”和”非人体药理学”两类。</p>
+<p>系统综述和荟萃分析的证据强度取决于纳入研究的质量、异质性和偏倚风险，不能只看它在证据金字塔上的位置。</p>
+<h2 id="比喻不是诊断">比喻不是诊断</h2>
+<p>“失衡”是我用来理解生理变化的比喻（来历见<a href="map.html">总纲</a>的”失衡”一节，具体算例是<a href="curve.html">效益曲线</a>），不是诊断术语，不能由单一”失衡”推断疾病病因或治疗方法。疾病通常涉及多种生物、环境和行为因素；休息、睡眠和饮食支持健康，但不能替代针对具体疾病的评估与治疗。瘀青、血肿或骨折后的肿胀疼痛，按原因、部位和严重程度评估，骨折后应先接受专业评估；放血、拔罐或”排出陈血”不是普遍适用的处理方式。把”毒与虚”当比喻用时，要和医学诊断、治疗建议、已证实的机制分开。</p>
+<h2 id="范例咖啡与抹茶的功效说法逐条审核">范例：咖啡与抹茶的功效说法逐条审核</h2>
+<p>原笔记已整篇划掉，这里逐条审核后保留能站住的部分。食材那页的咖啡与抹茶只写简版，详细的格式在这里（<a href="foods.html">食材</a>）。</p>
+<p>第 1 条，维生素C 或柑橘汁让绿茶儿茶素”回收率”提高。</p>
+<p>原文：加维C或柑橘汁后 EGCG 回收率飙升到 98%，可跨膜吸收的游离儿茶素猛增 6 到 13 倍。</p>
+<p>审核：研究是真的（Purdue，Green 等 2007，Molecular Nutrition and Food Research），但它是体外模拟胃和小肠消化，测的是消化液里还剩多少儿茶素，不是人体吸收了多少。纯绿茶模拟消化后剩下不到 20%，加柑橘汁能保留得多得多；维C 让两种主要儿茶素的回收量分别提高约 6 倍和 13 倍。“可跨膜吸收的数量猛增 6 到 13 倍”把体外回收直接说成了人体吸收，说过头了。</p>
+<p>可保留的结论：喝抹茶或绿茶时挤点柠檬汁，能减少儿茶素在偏碱性的肠道环境里被降解，这一步代价几乎为零。</p>
+<p>第 2 条，咖啡绿原酸随烘焙损耗。</p>
+<p>原文：绿原酸在烘焙中大量损耗，中浅烘保留较多，深烘极少。</p>
+<p>审核：正确，保留。</p>
+<p>第 3 条，多酚量级。</p>
+<p>原文：15 g 手冲约 150 到 300 mg 抗氧化多酚；2 g 高质量抹茶约 200 到 300 mg 儿茶素，两者同一量级。</p>
+<p>审核：咖啡这边大体合理。抹茶这边偏向上限：不同产品实测差异极大，有研究测了 27 个日本抹茶样品，EGCG 平均只有每克十几毫克（出处待查），等级和价格也不代表含量；也有资料给到每克上百毫克。结论改成”同一量级，但抹茶的波动远大于咖啡，具体看产品”。</p>
+<p>第 4 条，“咖啡只萃取 20% 到 25%，抹茶吃下 100%，所以抹茶利用率极高”。</p>
+<p>审核：这条逻辑有两个错。第一，20% 左右是咖啡粉总质量的萃取率，绿原酸这类水溶性多酚的萃取率高得多，大部分都进了杯子；而且上面那 150 到 300 mg 本来就是杯中的量，不能再打一次折。第二，“吃下 100%”不等于”吸收 100%“。儿茶素和绿原酸一样，口服生物利用度都很低，进入血液的只有很小一部分。全叶摄入的优势在于原料总量更多，而不是利用率更高。</p>
+<p>第 5 条，“EGCG 是已知最强的天然抗氧化剂之一，在护 DNA、抗衰老、调血糖方面证据比咖啡更集中”。</p>
+<p>审核：“最强”来自试管里的化学抗氧化测定。口服后血浆浓度不足以直接清除自由基，真正发生的主要是 Nrf2 这类间接效应。人体随机对照试验里，绿茶或儿茶素对空腹血糖的改善很小，谈不上”证据更集中”。补充一条安全边界：高剂量 EGCG 浓缩补充剂（每天几百毫克以上）和肝损伤病例有关；日常喝抹茶一般达不到这个量，但不建议另外吃 EGCG 胶囊。</p>
+<p>咖啡那一侧的拆解（原页”药理学拆解咖啡夸大功效的逻辑”的拆解过程已被改写删掉，留下的是这些边界）：咖啡含咖啡因和多种其他化合物，观察性研究发现的健康关联不等于因果，短期随机试验也不能直接证明长期疾病预防或危害。2023 年一项纳入 100 名成人的随机交叉试验（<a href="https://www.nejm.org/doi/full/10.1056/NEJMoa2204737">NEJM 2023</a>）比较了喝含咖啡因咖啡的日子和不喝咖啡的日子的短期差异，看的是室性早搏、步数和睡眠时间这些指标；这是小型短期试验，不能单独推断长期心血管风险，也不能代表所有人的反应。未过滤咖啡里的咖啡醇等成分可能影响血脂；咖啡因也可能影响血压、睡眠和焦虑感，反应因人而异。咖啡和肝病、糖尿病等慢性结局的观察性关联，要和临床试验、潜在混杂分开讨论。“直接清除自由基”“护肝”“预防帕金森”这类说法要先说明是什么研究类型、什么人群，不能从体外机制或观察性关联直接推出对个人的结论。</p>
+<p>结论：抹茶和咖啡的多酚大致在同一量级，两者”抗氧化”的卖点都主要停留在体外和机制层面。真正能区分两者的是别的东西：咖啡因剂量（一份抹茶通常比一杯滴滤咖啡少）、抹茶里的 L-茶氨酸，以及我自己的耐受和睡眠反应。</p>
+<blockquote class="src"><p>原笔记（5 篇）：功能医学：生化干预视角与证据边界、随机对照试验、失衡（原稿）、抹茶和咖啡豆（审核版）、药理学拆解咖啡夸大功效的逻辑</p>
+</blockquote>
+<blockquote>
+<p>这几篇改写前的原稿已找不回，按现在的版本写：功能医学：生化干预视角与证据边界、随机对照试验、药理学拆解咖啡夸大功效的逻辑、失衡（归档留下的这一版已是核对后的措辞）</p>
+</blockquote>
+</article>
+<nav class="pn"><a href="mouth.html"><span>← 13</span>口腔与正畸</a><a class="n" href="../index.html"><span>总页 →</span>生活系统笔记</a></nav>
+</main>
+</body>
+</html>

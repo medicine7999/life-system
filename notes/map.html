@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>总纲：身体作为输入与输出 · 生活系统笔记</title>
+<meta name="claude:search" content="生活系统笔记的一篇讲解页，暗底紫色技术笔记风格，把身体看成输入、加工、调控、输出，带可操作的小图和原笔记里的原图。">
+<style>
+:root{color-scheme:dark;
+--paper:#0c0b12;--ink:#e9e8f1;--mute:#9a97ad;--faint:#625f75;
+--rule:rgba(233,232,241,.18);--line:rgba(233,232,241,.08);--plane:rgba(255,255,255,.035);
+--g1:rgba(255,255,255,.035);--acc:#b1a6ff;--accfill:#6f5ce8;--accink:#fff;
+--hov:rgba(177,166,255,.10);--glow:rgba(177,166,255,.45);--link:#c3baff;--hin:#7fa8e6;--hbd:#e06d7b;--hfl:#86c9a0}
+:root[data-gn=light]{color-scheme:light;
+--paper:#f6f5f9;--ink:#17151f;--mute:#5f5c6f;--faint:#a19eb0;
+--rule:rgba(23,21,31,.22);--line:rgba(23,21,31,.09);--plane:rgba(23,21,31,.035);
+--g1:rgba(40,30,90,.06);--acc:#5a48d8;--accfill:#6a58e6;
+--hov:rgba(106,88,230,.09);--glow:transparent;--link:#4a3ac9;--hin:#2f6fc0;--hbd:#c0303f;--hfl:#2f8a55}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);scroll-padding-top:60px}
+html body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+code{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:.86em;background:var(--plane);padding:.1em .3em;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--plane);padding:14px 16px;line-height:1.55;border-left:1px solid var(--rule)}
+pre code{background:none;padding:0;font-size:13.5px;overflow-wrap:normal}
+mark{background:none;color:var(--acc);font-weight:600;text-shadow:0 0 14px var(--glow)}
+.mono{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace}
+.lbl{font:500 11px/1.4 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;align-items:center;gap:18px;padding:12px 0;font-size:14px}
+.bar a{color:var(--ink);text-decoration:none}
+.bar a:hover{color:var(--acc)}
+.bar .sp{flex:1}
+.bar .dim{color:var(--mute)}
+.thm{font:11px ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.12em;padding:4px 9px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer}
+.thm:hover{color:var(--acc);border-color:var(--acc)}
+/* 四角折线 */
+.box{position:relative;padding:20px 22px}
+.box::before,.box::after{content:"";position:absolute;inset:0;pointer-events:none;background-repeat:no-repeat;
+--c:var(--rule)}
+.box::before{background:linear-gradient(var(--c),var(--c)) top left/12px 1px,linear-gradient(var(--c),var(--c)) top left/1px 12px,
+linear-gradient(var(--c),var(--c)) top right/12px 1px,linear-gradient(var(--c),var(--c)) top right/1px 12px;background-repeat:no-repeat}
+.box::after{background:linear-gradient(var(--c),var(--c)) bottom left/12px 1px,linear-gradient(var(--c),var(--c)) bottom left/1px 12px,
+linear-gradient(var(--c),var(--c)) bottom right/12px 1px,linear-gradient(var(--c),var(--c)) bottom right/1px 12px;background-repeat:no-repeat}
+.tag{position:absolute;top:-9px;left:20px;background:var(--accfill);color:var(--accink);padding:0 6px;font:600 10.5px/18px ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.14em}
+
+.col{max-width:720px;margin:0 auto;padding:0 22px}
+.top{padding:64px 0 8px}
+.top .lbl b{color:var(--acc);font-weight:600;text-shadow:0 0 12px var(--glow)}
+h1{font-size:clamp(28px,4.6vw,40px);line-height:1.2;margin:14px 0 0;font-weight:700;letter-spacing:-.005em}
+article{padding:4px 0 32px}
+article>p:first-child{font-size:18.5px;line-height:1.75;margin:30px 0 12px;padding:2px 0 2px 18px;border-left:1px solid var(--acc)}
+h2{font-size:21px;line-height:1.35;margin:2.6em 0 .7em;padding-top:18px;border-top:1px solid var(--line);position:relative}
+h2::before{content:"";position:absolute;top:-1px;left:0;width:28px;height:1px;background:var(--acc);box-shadow:0 0 8px var(--glow)}
+h3{font-size:17.5px;margin:1.8em 0 .5em}
+table{border-collapse:collapse;font-size:14.5px;line-height:1.55;width:100%}
+.tw{overflow-x:auto;margin:1.4em 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;text-align:start;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px;border-bottom:1px solid var(--rule)}
+blockquote{margin:1.4em 0;padding:0 0 0 16px;border-left:1px solid var(--rule);color:var(--mute)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:28px 0 72px;border-top:1px solid var(--line);font-size:15px}
+.pn a{color:var(--ink);text-decoration:none;display:block}
+.pn a:hover{color:var(--acc)}
+.pn span{display:block;font:11px/1.8 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.14em;color:var(--mute)}
+.pn .n{text-align:end}
+figure{margin:2.2em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute);margin-top:10px}figcaption a{color:var(--acc)}.src{font-size:13.5px;color:var(--mute);border-left:1px solid var(--acc)}figure.orig img{display:block;width:100%;height:auto;background:#fff;border-radius:4px}figure.orig iframe{display:block;width:100%;border:1px solid var(--line);border-radius:4px;background:#fff}.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}.gal img{flex:0 0 88%;scroll-snap-align:start;border:1px solid var(--line)}
+</style>
+<script>try{const s=localStorage.getItem("gn-mode");if(s)document.documentElement.dataset.gn=s}catch(e){}</script>
+</head>
+<body>
+<nav class="bar"><div class="col in"><a href="../index.html">生活系统笔记</a><span class="sp"></span><span class="dim mono">01 / 14</span><a href="foods.html" aria-label="下一篇">→</a><button class="thm" type="button" onclick="const r=document.documentElement,n=r.dataset.gn==='light'?'dark':'light';r.dataset.gn=n;try{localStorage.setItem('gn-mode',n)}catch(e){}">亮 / 暗</button></div></nav>
+<main class="col">
+<div class="top"><div class="lbl"><b>01</b>　入口　·　融合 4 篇原笔记</div><h1>总纲：身体作为输入与输出</h1></div>
+<article>
+<p>把身体看成一条流水线：食物、光照和接触的用品是输入，消化吸收、植物化学与烹饪、碳骨架、线粒体、蛋白质合成、细胞分裂是加工，神经内分泌、节律和睡眠是调控，肌肉收缩和训练是输出，证据与方法横穿全部。维生素和矿物质不单独成一张清单，而是挂在它们参与的那一步上；生活用品和体内化学也不是两套知识，而是同一个镜头换了尺度。</p>
+<h2 id="一天就是一串函数">一天就是一串函数</h2>
+<p>下面这串伪代码是整个库的骨架。“人体输入输出”那页已经用这种写法写出了中间一段（从糖和脂肪酸到 ATP），这里把两头补齐：前面接上输入，后面接上调控和输出，最后一行是横穿全部的证据检查。</p>
+<pre class="txt"><code>body(day):
+    intake    = 食物 + 光照 + 用品与材料接触                 # 输入
+    nutrients = digest(intake.食物)                          # 加工：消化吸收（铁、植酸、草酸）
+    nutrients = plant_chem(nutrients, 烹饪方式)              #       植物化学与烹饪（细胞结构、焦化）
+    params    = 维生素 + 矿物质                              #       挂在下面每一步上的参数接口
+    acetyl    = carbon_skeleton(糖, 脂肪酸, 氨基酸)          #       碳骨架互转，汇到乙酰CoA
+    ATP       = mitochondria(acetyl, O₂, params)             #       线粒体供能
+    protein   = synthesize(必需氨基酸配比, 训练信号)         #       蛋白质合成
+    cells     = divide(DNA 原料, params)                     #       细胞分裂、卫星细胞
+    control   = 神经内分泌(光照, 压力) + 昼夜节律 + 睡眠     # 调控
+    output    = 肌肉收缩(ATP) → 体态与训练                   # 输出
+
+evidence(说法) = 随机对照试验 + 功能医学证据边界 + 逐条审核  # 证据与方法（横穿全部）</code></pre>
+<p>读法是从上往下一步一步算：每一行的输出是下一行的输入，params 那一行不是一个独立步骤，而是被 mitochondria 和 divide 当参数传进去。evidence 不在 body 里面，它是对任何一行写下的说法做的检查。</p>
+<p>原来的 Notion 入口页”生活系统｜生活、运动与营养交互地图”写的是”一张可点击的房间索引：从日常物件进入材料 / 结构、作用机制与资料边界”，主体是一张可点击的房间线稿，原样放在下面，点物件看材料、结构、机制和资料边界；图里”相关笔记”的链接还指向 Notion。这一页按上面的骨架重新排，再往下那张流水线图是按新骨架画的。</p>
+<figure class="orig"><iframe src="../orig/map-room.html" title="生活系统房间线稿" loading="lazy" style="height:860px"></iframe><figcaption>原互动图：生活系统房间线稿　·　来自「生活系统｜生活、运动与营养交互地图」　·　<a href="../orig/map-room.html">单独打开</a></figcaption></figure>
+<figure class="f-map box"><span class="tag">图 · 身体流水线</span>
+<style>
+.f-map{margin:2.2em 0;padding:34px 20px 18px}
+.f-map svg{width:100%;height:auto;display:block;background-image:linear-gradient(var(--g1) 1px,transparent 1px),linear-gradient(90deg,var(--g1) 1px,transparent 1px);background-size:20px 20px;user-select:none;-webkit-user-select:none}
+.f-map .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.f-map button{font:12px ui-monospace,Menlo,Consolas,monospace;padding:7px 11px;min-height:36px;border:1px solid var(--rule);background:none;color:var(--ink);cursor:pointer}
+.f-map button:hover{border-color:var(--acc);color:var(--acc)}
+.f-map button.main,.f-map button.on{background:var(--accfill);border-color:var(--accfill);color:var(--accink)}
+.f-map .ro{margin:12px 0 0;font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+.f-map .ro span{display:block;color:var(--mute)}
+.f-map .ro a{color:var(--acc)}
+.f-map .mono{font:11px ui-monospace,Menlo,Consolas,monospace;fill:var(--mute)}
+.f-map .zh{font-size:11.5px;fill:var(--mute)}
+.f-map .nd{cursor:pointer}
+.f-map .nd text{font-size:12.5px;fill:var(--ink);pointer-events:none}
+.f-map .nd:hover rect{stroke:var(--acc)}
+.f-map .pm{cursor:pointer}
+.f-map .pm text{font:11px ui-monospace,Menlo,Consolas,monospace;fill:var(--mute)}
+.f-map .pm:hover text{fill:var(--acc)}
+.f-map .sym{font:italic 12px Georgia,serif;fill:var(--mute)}
+.f-map .tg rect{fill:var(--accfill)}
+.f-map .tg text{font:600 10px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;fill:var(--accink)}
+</style>
+<svg viewBox="0 0 540 352" role="img" aria-label="身体流水线总图：输入、加工、调控、输出四列，每个节点是一篇讲解页，底部是横穿全部的证据与方法">
+<defs>
+<marker id="f-map-ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--rule)"/></marker>
+<marker id="f-map-ara" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--acc)"/></marker>
+</defs>
+<g id="f-map-g"></g>
+</svg>
+<div class="ctl">
+<button id="f-map-par" class="on">显示参数接口</button>
+<button id="f-map-play" class="main">播放：沿流水线走一遍</button>
+<button id="f-map-step">单步</button>
+</div>
+<p class="ro" id="f-map-ro"></p>
+<figcaption>四列是身体流水线的四层，每个方块是这组讲解页的一页（"光照"是虚线方块，它没有单独一页，内容并在节律那页），中间那条竖线按伪代码的顺序把加工这一层串起来。点方块，它的上下游连线变紫，读数行给出这页一句话和链接；底部横条是证据与方法，它不在流水线里，而是对每一列写下的说法做检查。能量与代谢右侧的小圆点是挂在步骤上的参数接口（维生素、矿物质），可以开关，点一行看它挂在哪一步。</figcaption>
+<script>
+{
+  const F = document.querySelector('.f-map');
+  const $ = id => F.querySelector('#f-map-' + id);
+  const G = $('g');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tw = s => { let w = 0; for (const ch of s) w += /[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 10.5 : 6.4; return w; };
+  const tag = (x, y, s) => '<g class="tg"><rect x="' + x + '" y="' + (y - 11) + '" width="' + (tw(s) + 12).toFixed(1) + '" height="16"/><text x="' + (x + 6) + '" y="' + (y + 1) + '">' + s + '</text></g>';
+
+  /* ---------- 节点和连线 ---------- */
+  const CX = [66, 202, 338, 472], COLN = ['输入', '加工', '调控', '输出'], W = 104, H = 30;
+  const N = {
+    light:    { c: 0, y: 56,  t: '光照', stub: true, link: 'rhythm', title: '光照（输入）', s: '同一个输入两条通路：皮肤在 UVB 下合成维生素D，白天自然光管昼夜节律。内容很薄，并在节律那页。' },
+    intake:   { c: 0, y: 104, t: '每日摄入', title: '每日摄入、过载与碳水', s: '吃多少：围绕 TDEE 动态调整，不是死板的数字；"肠胃容易受刺激"是这一格的硬约束。' },
+    foods:    { c: 0, y: 152, t: '食材', title: '食材：鱼罐头、可可、咖啡、豆乳与肉', s: '吃什么：具体买的鱼罐头、可可粉、豆乳、肉和海鲜。' },
+    contact:  { c: 0, y: 200, t: '接触面', link: 'wear', title: '接触面：穿着、清洁与口腔（三页，从穿着那页进）', s: '衣服被子、床垫、锅具、净水器、镜片，以及皮肤、头皮、牙面这些身体和外界接触的表面。' },
+    curve:    { c: 1, y: 80,  t: '效益曲线', title: '效益曲线：维生素C、草酸、尿酸与嘌呤', s: '吃进去的不等于吸收的：维生素C 剂量越大吸收率越低，草酸、植酸、铁的吸收都在这一步。' },
+    plants:   { c: 1, y: 128, t: '植物结构', title: '植物结构与加工', s: '按细胞器记营养；切碎、加热、加油、焯水、发酵改变细胞器的边界。' },
+    cooking:  { c: 1, y: 176, t: '高温烹饪', title: '高温烹饪与油脂', s: '高温加表面变干这条链产生有害产物；核心原则"不产生油烟，也不把食物烤焦"。' },
+    energy:   { c: 1, y: 224, t: '能量与代谢', title: '能量与代谢：从乙酰CoA到肌肉收缩', s: '主干页：糖和脂肪酸最终都切成 2 碳乙酰CoA，电子装进 NADH 交给氧，换成 ATP；维生素矿物质挂在每一步上，肌肉收缩和细胞分裂也在这里。' },
+    protein:  { c: 1, y: 272, t: '蛋白质合成', title: '蛋白质合成：按配方装配', s: '九种必需氨基酸按配方装配，最短的那根决定整份能用多少，奶昔是算例。' },
+    rhythm:   { c: 2, y: 56,  t: '节律', title: '光照、氨基酸、压力与节律', s: '色氨酸、酪氨酸是递质原料，光照管褪黑素，压力有快慢两条速度；睡眠一格还空着。' },
+    training: { c: 3, y: 248, t: '训练与体测', title: '训练与体测', s: '肌肉收缩靠 ATP；训练策略、平衡板、体态复核和体脂秤读数。' },
+    evidence: { c: -1, y: 324, t: '证据与方法 · 横穿全部', title: '证据与方法', s: '横穿全部：判断框架四问、随机对照试验，以及"原文 / 审核"的范例。' }
+  };
+  // 流水线边：上游 → 下游。kind: x 跨列（右口→左口），v 同列竖线（下口→上口），s 光照那条水平线
+  const E = [
+    ['intake', 'curve'], ['foods', 'curve'], ['intake', 'energy'], ['foods', 'cooking'], ['foods', 'protein'], ['contact', 'cooking'],
+    ['curve', 'plants'], ['plants', 'cooking'], ['cooking', 'energy'], ['energy', 'protein'],
+    ['light', 'rhythm'], ['energy', 'training'], ['protein', 'training'], ['rhythm', 'training']
+  ];
+  const WHY = {
+    'intake>curve': '吃进去 → 吸收', 'foods>curve': '草酸、嘌呤、铁', 'intake>energy': '能量', 'foods>cooking': '做法', 'foods>protein': '豆乳、牛奶、肉',
+    'contact>cooking': '锅具', 'curve>plants': 'digest → plant_chem', 'plants>cooking': '烹饪方式', 'cooking>energy': '→ carbon_skeleton',
+    'energy>protein': 'ATP、原料', 'light>rhythm': '视交叉上核、维生素D', 'energy>training': 'ATP → 肌肉收缩', 'protein>training': '训练信号', 'rhythm>training': '调控 → 输出'
+  };
+  const PARAMS = [
+    ['B1 B5', '丙酮酸脱氢那一步'], ['B2 B3', '变成 FAD、NAD，整条线搬电子'], ['铁 铜', '电子传递链（细胞色素、铁硫簇；细胞色素c氧化酶）'],
+    ['镁', 'ATP 以 Mg-ATP 形式工作；也是 DNA 聚合酶辅因子'], ['叶酸 B12', 'DNA 复制：提供一碳单位，合成胸腺嘧啶'], ['锌', 'DNA 聚合酶和锌指转录因子']
+  ];
+  const ORDER = ['light', 'intake', 'foods', 'contact', 'curve', 'plants', 'cooking', 'energy', 'protein', 'rhythm', 'training', 'evidence'];
+  const st = { sel: 'energy', par: true, psel: -1 };
+
+  function edgesOf(k) { return { up: E.filter(e => e[1] === k).map(e => e[0]), down: E.filter(e => e[0] === k).map(e => e[1]) }; }
+  function path(a, b) {
+    const A = N[a], B = N[b];
+    if (A.c === B.c) return 'M' + CX[A.c] + ',' + (A.y + H / 2) + ' L' + CX[B.c] + ',' + (B.y - H / 2 - 1);
+    if (a === 'light') return 'M' + (CX[0] + W / 2) + ',' + A.y + ' L' + (CX[2] - W / 2 - 1) + ',' + B.y;
+    let x1 = CX[A.c] + W / 2, y1 = A.y;
+    if (a === 'energy') { x1 = CX[1] + W / 2 - 16; y1 = A.y + H / 2; }                  // 从底边右侧出，让开参数接口
+    const x2 = CX[B.c] - W / 2 - 1, y2 = B.y;
+    if (a === 'energy') return 'M' + x1 + ',' + y1 + ' C' + x1 + ',' + (y1 + 12) + ' ' + (x2 - 60) + ',' + y2 + ' ' + x2 + ',' + y2;
+    const dx = Math.max(18, (x2 - x1) * 0.5);
+    return 'M' + x1 + ',' + y1 + ' C' + (x1 + dx) + ',' + y1 + ' ' + (x2 - dx) + ',' + y2 + ' ' + x2 + ',' + y2;
+  }
+
+  /* ---------- 画面 ---------- */
+  function render() {
+    const sel = st.sel, nb = sel ? edgesOf(sel) : { up: [], down: [] }, selC = sel && N[sel] ? N[sel].c : -2;
+    let s = '';
+    // 列标题（流水线条）
+    COLN.forEach((n, i) => {
+      const on = selC === i || sel === 'evidence';
+      s += '<rect x="' + (CX[i] - W / 2) + '" y="12" width="' + W + '" height="20" style="fill:' + (on ? 'var(--accfill)' : 'none') + ';stroke:' + (on ? 'var(--accfill)' : 'var(--rule)') + ';stroke-width:1"/>';
+      s += '<text x="' + CX[i] + '" y="26" text-anchor="middle" style="font-size:12px;fill:' + (on ? 'var(--accink)' : 'var(--mute)') + '">' + n + '</text>';
+      if (i < 3) s += '<text class="mono" x="' + ((CX[i] + CX[i + 1]) / 2) + '" y="26" text-anchor="middle">→</text>';
+    });
+    // 证据横条的竖向检查线
+    CX.forEach(x => { s += '<line x1="' + x + '" y1="' + (N.evidence.y - 12) + '" x2="' + x + '" y2="' + 296 + '" style="stroke:' + (sel === 'evidence' ? 'var(--acc)' : 'var(--line)') + ';stroke-width:1;stroke-dasharray:2 3"/>'; });
+    // 连线
+    let hiLab = '';
+    E.forEach(e => {
+      const hi = e[0] === sel || e[1] === sel;
+      s += '<path d="' + path(e[0], e[1]) + '" style="fill:none;stroke:' + (hi ? 'var(--acc)' : 'var(--rule)') + ';stroke-width:' + (hi ? 1.7 : 1) + ';opacity:' + (sel && !hi ? 0.45 : 1) + '" marker-end="url(#f-map-' + (hi ? 'ara' : 'ar') + ')"/>';
+    });
+    // 参数接口
+    if (st.par) {
+      const E0 = N.energy, nx = CX[1] + W / 2, px = 292, py0 = 112;
+      s += tag(px, 96, '参数接口');
+      PARAMS.forEach((p, i) => {
+        const dy = E0.y - 13 + i * 5.2, ry = py0 + 6 + i * 16, on = st.psel === i || (sel === 'energy' && st.psel < 0);
+        s += '<line x1="' + nx + '" y1="' + dy.toFixed(1) + '" x2="' + (nx + 6) + '" y2="' + dy.toFixed(1) + '" style="stroke:var(--acc);stroke-width:1"/>';
+        const lx = nx + 12 + i * 3.5;                                        // 每条引线一条竖向车道，互不交叉
+        s += '<polyline points="' + (nx + 8) + ',' + dy.toFixed(1) + ' ' + lx + ',' + dy.toFixed(1) + ' ' + lx + ',' + (ry - 4) + ' ' + (px - 4) + ',' + (ry - 4) + '" style="fill:none;stroke:' + (st.psel === i ? 'var(--acc)' : 'var(--line)') + ';stroke-width:1"/>';
+        s += '<circle cx="' + (nx + 8) + '" cy="' + dy.toFixed(1) + '" r="2.4" style="fill:var(--acc);opacity:' + (on ? 1 : 0.55) + '"/>';
+        s += '<g class="pm" data-p="' + i + '"><rect x="' + (px - 4) + '" y="' + (ry - 12) + '" width="96" height="16" style="fill:' + (st.psel === i ? 'var(--hov)' : 'transparent') + '"/>';
+        s += '<circle cx="' + (px + 2) + '" cy="' + (ry - 4) + '" r="2.6" style="fill:var(--acc)"/><text x="' + (px + 10) + '" y="' + ry + '"' + (st.psel === i ? ' style="fill:var(--acc)"' : '') + '>' + p[0] + '</text></g>';
+      });
+    }
+    // 节点
+    for (const k in N) {
+      const n = N[k];
+      if (k === 'evidence') {
+        const on = sel === 'evidence';
+        s += '<g class="nd" data-k="evidence"><rect x="14" y="' + (n.y - 13) + '" width="512" height="26" style="fill:' + (on ? 'var(--hov)' : 'var(--paper)') + ';stroke:' + (on ? 'var(--acc)' : 'var(--rule)') + ';stroke-width:' + (on ? 1.6 : 1) + '"/>';
+        s += '<text x="270" y="' + (n.y + 4) + '" text-anchor="middle">' + n.t + '</text></g>';
+        continue;
+      }
+      const on = k === sel, near = nb.up.includes(k) || nb.down.includes(k), x = CX[n.c] - W / 2;
+      const stroke = on ? 'var(--acc)' : near ? 'var(--acc)' : 'var(--rule)';
+      s += '<g class="nd" data-k="' + k + '"><rect x="' + x + '" y="' + (n.y - H / 2) + '" width="' + W + '" height="' + H + '" style="fill:' + (on ? 'var(--hov)' : 'var(--paper)') + ';stroke:' + stroke + ';stroke-width:' + (on ? 1.8 : 1) + (n.stub ? ';stroke-dasharray:4 3' : '') + ';opacity:' + (sel && sel !== 'evidence' && !on && !near ? 0.75 : 1) + '"/>';
+      s += '<text x="' + CX[n.c] + '" y="' + (n.y + 4.5) + '" text-anchor="middle"' + (n.stub ? ' style="fill:var(--mute)"' : '') + '>' + n.t + '</text></g>';
+    }
+    // 选中边的小注
+    if (sel && sel !== 'evidence' && N[sel].y > 60) {
+      const n = N[sel];
+      s += '<text class="sym" x="' + (CX[n.c] - W / 2) + '" y="' + (n.y - H / 2 - 4) + '">' + (n.stub ? 'input' : 'f(x)') + '</text>';
+    }
+    G.innerHTML = s;
+    G.querySelectorAll('.nd').forEach(g => g.addEventListener('click', () => { stopPlay(); st.sel = g.getAttribute('data-k'); st.psel = -1; refresh(); }));
+    G.querySelectorAll('.pm').forEach(g => g.addEventListener('click', () => { stopPlay(); st.psel = +g.getAttribute('data-p'); st.sel = 'energy'; refresh(); }));
+    readout();
+  }
+  const T = k => N[k].title.split('：')[0];
+  function readout() {
+    const k = st.sel, n = N[k];
+    if (!n) { $('ro').textContent = ''; return; }
+    const slug = n.link || k;
+    let h = n.title + '：' + n.s + ' <a href="' + slug + '.html">打开这页 →</a>';
+    if (k === 'evidence') h += '<span>evidence(说法) 不在 body 里面，它是对任何一行写下的说法做的检查</span>';
+    else {
+      const nb = edgesOf(k);
+      h += '<span>上游：' + (nb.up.length ? nb.up.map(u => T(u) + '（' + WHY[u + '>' + k] + '）').join('、') : '无（流水线入口）') + '</span>';
+      h += '<span>下游：' + (nb.down.length ? nb.down.map(d => T(d) + '（' + WHY[k + '>' + d] + '）').join('、') : '无（流水线出口）') + '</span>';
+    }
+    if (st.psel >= 0) h += '<span>参数接口 ' + PARAMS[st.psel][0] + '：' + PARAMS[st.psel][1] + '。不单独列表，挂在它参与的那一步上</span>';
+    else if (k === 'energy' && st.par) h += '<span>右侧 6 个小圆点是参数接口：params = 维生素 + 矿物质，被 mitochondria 和 divide 当参数传进去；铁、镁两条线都用</span>';
+    $('ro').innerHTML = h;
+  }
+  function ui() {
+    $('par').classList.toggle('on', st.par);
+    $('par').textContent = st.par ? '显示参数接口' : '参数接口已隐藏';
+    $('play').textContent = playing ? '暂停' : '播放：沿流水线走一遍';
+  }
+  function refresh() { ui(); render(); }
+
+  /* ---------- 操作 ---------- */
+  $('par').addEventListener('click', () => { st.par = !st.par; if (!st.par) st.psel = -1; refresh(); });
+  function step() { const i = ORDER.indexOf(st.sel); st.sel = ORDER[(i + 1) % ORDER.length]; st.psel = -1; refresh(); }
+  $('step').addEventListener('click', () => { stopPlay(); step(); });
+  let playing = false, timer = 0;
+  function stopPlay() { if (playing) { playing = false; clearInterval(timer); ui(); } }
+  $('play').addEventListener('click', () => {
+    if (playing) { stopPlay(); return; }
+    playing = true; if (st.sel === 'evidence') st.sel = null; step();
+    timer = setInterval(() => { if (st.sel === 'evidence') { stopPlay(); return; } step(); }, 1300);
+    ui();
+  });
+
+  refresh();
+}
+</script>
+</figure>
+<h2 id="每一层去哪页看">每一层去哪页看</h2>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>一层</th>
+<th>讲解页</th>
+<th>这一格讲什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>输入·食物</td>
+<td><a href="intake.html">每日摄入、过载与碳水</a>、<a href="foods.html">食材：鱼罐头、可可、咖啡、豆乳与肉</a></td>
+<td>吃多少（围绕 TDEE 动态调整，不是死板的数字）和吃什么（具体买的罐头、可可粉、豆乳、肉和海鲜）。“肠胃容易受刺激”是这一格的硬约束。</td>
+</tr>
+<tr class="even">
+<td>输入·光照</td>
+<td><a href="rhythm.html">光照、氨基酸、压力与节律</a></td>
+<td>同一个输入两条通路：皮肤在 UVB 下合成维生素D，白天自然光管昼夜节律。内容很薄，并在调控那页。</td>
+</tr>
+<tr class="odd">
+<td>输入·接触面</td>
+<td><a href="wear.html">穿着、床品、水与镜片</a>、<a href="clean.html">皮肤、头皮与衣物清洁</a>、<a href="mouth.html">口腔与正畸</a></td>
+<td>衣服被子、床垫、锅具、净水器、镜片，以及皮肤、头皮、牙面这些身体和外界接触的表面。</td>
+</tr>
+<tr class="even">
+<td>加工·消化吸收</td>
+<td><a href="curve.html">效益曲线：维生素C、草酸、尿酸与嘌呤</a></td>
+<td>吃进去的不等于吸收的：维生素C 剂量越大吸收率越低，草酸、植酸、铁的吸收都在这一步。</td>
+</tr>
+<tr class="odd">
+<td>加工·植物化学与烹饪</td>
+<td><a href="plants.html">植物结构与加工</a>、<a href="cooking.html">高温烹饪与油脂</a></td>
+<td>按细胞器记营养，切碎、加热、加油、焯水、发酵改变细胞器的边界；高温加表面变干这条链产生有害产物。</td>
+</tr>
+<tr class="even">
+<td>加工·碳骨架、线粒体、细胞分裂</td>
+<td><a href="energy.html">能量与代谢：从乙酰CoA到肌肉收缩</a></td>
+<td>主干页。糖和脂肪酸最终都切成 2 碳乙酰CoA，电子装进 NADH 交给氧；维生素矿物质挂在每一步上；肌肉收缩和细胞分裂也在这里。</td>
+</tr>
+<tr class="odd">
+<td>加工·蛋白质合成</td>
+<td><a href="protein.html">蛋白质合成：按配方装配</a></td>
+<td>九种必需氨基酸按配方装配，最短的那根决定整份能用多少，奶昔是算例。</td>
+</tr>
+<tr class="even">
+<td>调控</td>
+<td><a href="rhythm.html">光照、氨基酸、压力与节律</a></td>
+<td>色氨酸、酪氨酸是递质原料，光照管褪黑素，压力有快慢两条速度；神经元的多通道计算。睡眠一格还空着，见下文。</td>
+</tr>
+<tr class="odd">
+<td>输出</td>
+<td><a href="energy.html">能量与代谢</a> 的肌肉端、<a href="training.html">训练与体测</a></td>
+<td>肌肉收缩靠 ATP；训练策略、平衡板、体态复核和体脂秤读数。</td>
+</tr>
+<tr class="even">
+<td>证据与方法</td>
+<td><a href="evidence.html">证据与方法</a></td>
+<td>横穿全部：判断框架四问、随机对照试验，以及”原文 / 审核”的范例。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="三个判断">三个判断</h2>
+<p>第一，维生素和矿物质是挂在步骤上的参数接口。加工这一层的写法已经定了，“人体输入输出”那页的原话是：“把人体看成输入 → 处理 → 输出……微量元素不单独列表，而是挂在它们参与的那一步上，像节点上的参数接口。”所以维生素、矿物质那几篇不各自成一张清单，而是分两种角色：维生素结构那部分是”化学身份证”（每种维生素长什么样），主干页是”用在哪一步”（B1、B5 在丙酮酸脱氢，B2、B3 搬电子，铁、铜在电子传递链，叶酸、B12 在 DNA 复制）。两边互链，不重复写。植物结构那页按细胞器记营养，“绿叶菜主要吃的是叶绿体加液泡，水果主要是液泡里的细胞液，番茄胡萝卜主要是有色体，主食基本就是淀粉体，豆类坚果是油体和蛋白体”，是同一个思路用在输入那一端的拆法：营养不按名字列表，而按它住在哪个结构里记。</p>
+<p>第二，用品和身体化学是同一个镜头。“不同观测尺度下的材料理解”这页原话全文如下：</p>
+<p>生活用品与人体内的生物化学，看似对象不同，其实是从不同尺度理解物质。</p>
+<ul>
+<li>宏观材料尺度：纤维、薄膜、陶瓷、金属等日用品材料；关注组成、结构、物理化学性质及使用条件。</li>
+<li>生物分子尺度：人体内的分子、离子、细胞及其相互作用；关注这些组成如何参与生理过程。</li>
+</ul>
+<p>两者可以放在同一知识框架里：前者研究人体周围和接触的材料，后者研究生物体内部的物质基础。它们共享”组成—结构—性质—功能”的理解路径，但研究对象、观测尺度与健康证据仍需区分。</p>
+<p>所以衣服被子、床垫、锅具、净水器、东丽镜片放在输入层的”接触面”一格是顺的：它们和食物一样，是从外面进来、和身体发生作用的物质，只是作用发生在表面而不是肠道里。清洁和口腔也放在这一格，皮肤、头皮、牙面正是身体和外界接触的表面。</p>
+<p>第三，被改写过的页用”原文 / 审核”写。2026-11-16 有过一次”核对修正”式的大改写，很多页被改成”X 不等于 Y”“不能据此推断……”的句式，原说法删掉，直觉和具体数字一起没了。这组讲解页的做法是：原稿能找回的按原稿写，原话、原数字、原比喻全部保留；原稿里站不住的说法不删，照”抹茶和咖啡豆（审核版）“那样写成”原文 / 审核”，原说法留着，后面一句说站不站得住、为什么。判断站不站得住用的是功能医学那页的四问。范例和四问都在证据与方法那页。</p>
+<h2 id="失衡毒与虚的平衡">失衡：毒与虚的平衡</h2>
+<p>“失衡”是我理解生理变化的一个比喻，出处是两篇原稿里的两句话。“每日摄入与过载”开头写的是”启发思考　有关毒与虚的平衡之道”：吃得太多是”毒”（长期高出 TDEE 30% 会造成多器官负担），吃得太少是”虚”（低于基础代谢，身体会主动降低代谢底线）。“效益曲线”开头写的是”这其实在生物化学的视角解释了失衡”，接着把它落到一个具体物质上：“任何物质的摄入都存在一个效益曲线”，有效区间满足酶促反应的辅因子需求，毒性区间超过系统处理能力，代谢产物浓度越过物理化学平衡的阈值。所以”失衡”在这个库里的意思是：每种输入都有一个合适的区间，偏到哪一头都会出问题。这条线的两个算例分别在<a href="curve.html">效益曲线</a>和<a href="intake.html">每日摄入</a>。</p>
+<p>“失衡”这页本身留下来的版本已经是核对后的措辞，内容是比喻的边界：“失衡”只作为理解生理变化的比喻，不是诊断术语，不能据此推断疾病必然由单一失衡造成；疾病通常涉及多种生物、环境和行为因素，休息、睡眠和饮食支持健康，但不能替代针对具体疾病的评估与治疗。瘀青或血肿的处理取决于原因、部位和严重程度，骨折后出现肿胀、疼痛或血肿应先接受专业评估，不应把放血、拔罐或”排出陈血”当作普遍有效的处理方式。页上的提示框写着：把”毒与虚”视为比喻时，应与医学诊断、治疗建议和已证实机制区分开来。这一段在证据与方法那页也作为”比喻不是诊断”一小节出现。</p>
+<h2 id="还空着的一格睡眠">还空着的一格：睡眠</h2>
+<p>调控层里睡眠这一格目前只有一篇”深度睡眠与饮食结构（待讨论）“，里面没有正文，只记了两个还没讨论的问题。</p>
+<p>第一，怎么增加深度睡眠（慢波睡眠）。讨论前需要的信息：平时几点睡、几点起，有没有用手环之类记录睡眠，晚上咖啡因、酒精和屏幕使用的习惯。相关的 Gemini 对话：腺苷与褪黑素、神经递质，可以并进这个话题。</p>
+<p>第二，脑力工作加轻度无氧训练，每天的饮食结构怎么安排。讨论前需要的信息：目前体重和目标（增肌、维持还是减脂），每周训练几次、每次多久，一天吃几顿。相关的 Gemini 对话：蛋白质来源、线粒体与运动、蔬菜含水量与加工，可以并进这个话题。</p>
+<p>第二个问题其实已经被蛋白质合成、奶昔和每日摄入几页回答了大半；第一个问题是睡眠一格唯一的内容。这两个问题还没讨论，讨论完写成正式的睡眠页，和接触面那页的床垫一节互链。</p>
+<blockquote class="src"><p>原笔记（4 篇）：生活系统｜生活、运动与营养交互地图、不同观测尺度下的材料理解、失衡（原稿）、深度睡眠与饮食结构（待讨论）</p>
+</blockquote>
+<blockquote>
+<p>这几篇改写前的原稿已找不回，按现在的版本写：失衡（归档留下的这一版已是 11-17 核对后的措辞；“毒与虚”“效益曲线解释了失衡”这两句原话取自每日摄入与过载、效益曲线两篇原稿，全文分别写在 intake 和 curve 页）</p>
+</blockquote>
+</article>
+<nav class="pn"><a href="../index.html"><span>← 总页</span>生活系统笔记</a><a class="n" href="foods.html"><span>02 →</span>食材：鱼罐头、可可、咖啡、豆乳与肉</a></nav>
+</main>
+</body>
+</html>

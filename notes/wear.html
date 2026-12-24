@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>穿着、床品、水与镜片 · 生活系统笔记</title>
+<meta name="claude:search" content="生活系统笔记的一篇讲解页，暗底紫色技术笔记风格，把身体看成输入、加工、调控、输出，带可操作的小图和原笔记里的原图。">
+<style>
+:root{color-scheme:dark;
+--paper:#0c0b12;--ink:#e9e8f1;--mute:#9a97ad;--faint:#625f75;
+--rule:rgba(233,232,241,.18);--line:rgba(233,232,241,.08);--plane:rgba(255,255,255,.035);
+--g1:rgba(255,255,255,.035);--acc:#b1a6ff;--accfill:#6f5ce8;--accink:#fff;
+--hov:rgba(177,166,255,.10);--glow:rgba(177,166,255,.45);--link:#c3baff;--hin:#7fa8e6;--hbd:#e06d7b;--hfl:#86c9a0}
+:root[data-gn=light]{color-scheme:light;
+--paper:#f6f5f9;--ink:#17151f;--mute:#5f5c6f;--faint:#a19eb0;
+--rule:rgba(23,21,31,.22);--line:rgba(23,21,31,.09);--plane:rgba(23,21,31,.035);
+--g1:rgba(40,30,90,.06);--acc:#5a48d8;--accfill:#6a58e6;
+--hov:rgba(106,88,230,.09);--glow:transparent;--link:#4a3ac9;--hin:#2f6fc0;--hbd:#c0303f;--hfl:#2f8a55}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);scroll-padding-top:60px}
+html body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+code{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:.86em;background:var(--plane);padding:.1em .3em;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--plane);padding:14px 16px;line-height:1.55;border-left:1px solid var(--rule)}
+pre code{background:none;padding:0;font-size:13.5px;overflow-wrap:normal}
+mark{background:none;color:var(--acc);font-weight:600;text-shadow:0 0 14px var(--glow)}
+.mono{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace}
+.lbl{font:500 11px/1.4 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;align-items:center;gap:18px;padding:12px 0;font-size:14px}
+.bar a{color:var(--ink);text-decoration:none}
+.bar a:hover{color:var(--acc)}
+.bar .sp{flex:1}
+.bar .dim{color:var(--mute)}
+.thm{font:11px ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.12em;padding:4px 9px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer}
+.thm:hover{color:var(--acc);border-color:var(--acc)}
+/* 四角折线 */
+.box{position:relative;padding:20px 22px}
+.box::before,.box::after{content:"";position:absolute;inset:0;pointer-events:none;background-repeat:no-repeat;
+--c:var(--rule)}
+.box::before{background:linear-gradient(var(--c),var(--c)) top left/12px 1px,linear-gradient(var(--c),var(--c)) top left/1px 12px,
+linear-gradient(var(--c),var(--c)) top right/12px 1px,linear-gradient(var(--c),var(--c)) top right/1px 12px;background-repeat:no-repeat}
+.box::after{background:linear-gradient(var(--c),var(--c)) bottom left/12px 1px,linear-gradient(var(--c),var(--c)) bottom left/1px 12px,
+linear-gradient(var(--c),var(--c)) bottom right/12px 1px,linear-gradient(var(--c),var(--c)) bottom right/1px 12px;background-repeat:no-repeat}
+.tag{position:absolute;top:-9px;left:20px;background:var(--accfill);color:var(--accink);padding:0 6px;font:600 10.5px/18px ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.14em}
+
+.col{max-width:720px;margin:0 auto;padding:0 22px}
+.top{padding:64px 0 8px}
+.top .lbl b{color:var(--acc);font-weight:600;text-shadow:0 0 12px var(--glow)}
+h1{font-size:clamp(28px,4.6vw,40px);line-height:1.2;margin:14px 0 0;font-weight:700;letter-spacing:-.005em}
+article{padding:4px 0 32px}
+article>p:first-child{font-size:18.5px;line-height:1.75;margin:30px 0 12px;padding:2px 0 2px 18px;border-left:1px solid var(--acc)}
+h2{font-size:21px;line-height:1.35;margin:2.6em 0 .7em;padding-top:18px;border-top:1px solid var(--line);position:relative}
+h2::before{content:"";position:absolute;top:-1px;left:0;width:28px;height:1px;background:var(--acc);box-shadow:0 0 8px var(--glow)}
+h3{font-size:17.5px;margin:1.8em 0 .5em}
+table{border-collapse:collapse;font-size:14.5px;line-height:1.55;width:100%}
+.tw{overflow-x:auto;margin:1.4em 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;text-align:start;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px;border-bottom:1px solid var(--rule)}
+blockquote{margin:1.4em 0;padding:0 0 0 16px;border-left:1px solid var(--rule);color:var(--mute)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:28px 0 72px;border-top:1px solid var(--line);font-size:15px}
+.pn a{color:var(--ink);text-decoration:none;display:block}
+.pn a:hover{color:var(--acc)}
+.pn span{display:block;font:11px/1.8 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.14em;color:var(--mute)}
+.pn .n{text-align:end}
+figure{margin:2.2em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute);margin-top:10px}figcaption a{color:var(--acc)}.src{font-size:13.5px;color:var(--mute);border-left:1px solid var(--acc)}figure.orig img{display:block;width:100%;height:auto;background:#fff;border-radius:4px}figure.orig iframe{display:block;width:100%;border:1px solid var(--line);border-radius:4px;background:#fff}.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}.gal img{flex:0 0 88%;scroll-snap-align:start;border:1px solid var(--line)}
+</style>
+<script>try{const s=localStorage.getItem("gn-mode");if(s)document.documentElement.dataset.gn=s}catch(e){}</script>
+</head>
+<body>
+<nav class="bar"><div class="col in"><a href="../index.html">生活系统笔记</a><span class="sp"></span><a href="training.html" aria-label="上一篇">←</a><span class="dim mono">11 / 14</span><a href="clean.html" aria-label="下一篇">→</a><button class="thm" type="button" onclick="const r=document.documentElement,n=r.dataset.gn==='light'?'dark':'light';r.dataset.gn=n;try{localStorage.setItem('gn-mode',n)}catch(e){}">亮 / 暗</button></div></nav>
+<main class="col">
+<div class="top"><div class="lbl"><b>11</b>　输入·接触面　·　融合 6 篇原笔记</div><h1>穿着、床品、水与镜片</h1></div>
+<article>
+<p>输入层除了食物和光照，还有一格是”接触”：衣服被子、床垫、水、镜片贴着身体，皮肤、头皮、牙面是身体和外界碰头的表面。这一格的共同原则是，接触面要调节冷热湿气、挡住该挡的东西，而清洁只是把污物降到日常可接受的水平，不是灭菌，也不是把基底一起洗掉。</p>
+<p>这一格的导言是”不同观测尺度下的材料理解”那页的原话：</p>
+<p>生活用品与人体内的生物化学，看似对象不同，其实是从不同尺度理解物质。宏观材料尺度看纤维、薄膜、陶瓷、金属等日用品材料，关注组成、结构、物理化学性质及使用条件；生物分子尺度看人体内的分子、离子、细胞及其相互作用，关注这些组成如何参与生理过程。两者可以放在同一知识框架里：前者研究人体周围和接触的材料，后者研究生物体内部的物质基础。它们共享”组成—结构—性质—功能”的理解路径，但研究对象、观测尺度与健康证据仍需区分。</p>
+<p>接触面分成三页：这一页是穿着、床品、水与镜片，另两页是<a href="clean.html">皮肤、头皮与衣物清洁</a>和<a href="mouth.html">口腔与正畸</a>。三页里中空纤维、聚乙烯丝、表面活性剂胶束、角质层的”砖和灰浆”、牙面的生物膜，用的都是同一个读法：它由什么组成，怎么排列，因此有什么性质，用起来是什么效果。锅具也属于这一格，但它和烹饪化学绑在一起，放在<a href="cooking.html">高温烹饪与油脂</a>。这一格放在输入层。</p>
+<h2 id="穿着与床品身体和外界之间的热湿层">穿着与床品：身体和外界之间的热湿层</h2>
+<p>衣服和被子一个穿在身上、一个盖在身上，作用却相通：在身体与天气之间调节冷热和湿气。冷的时候要留住空气保温，遇到风雨时减少热量流失；活动或睡觉时，也要让汗气和湿气散出去，免得贴身闷湿。</p>
+<pre class="txt"><code>layer(身体 → 外界):
+    贴身层 : 舒适、排汗                         # 把湿气从皮肤带走
+    保暖层 : 蓬松度留住空气                     # 天暖或活动量大时减薄
+    外层   : 挡风、防水
+quilt_warmth = 填充物能否蓬松留住空气 + 面料透气 + 重量   # 不只看厚度</code></pre>
+<p>被子的保暖不只看厚度。棉被吸湿性较好，但通常更有分量，需要通风晾晒并定期清洁；聚酯纤维被较容易水洗、晾干，但汗液和皮屑仍会留在织物里，要按洗标清洗，长时间强晒或高温烘干可能加快化纤老化。中空聚酯纤维靠纤维内部的空腔留住空气，做成被子可以较轻也保暖，实际透气和舒适还看面料、填充量和做工。商品名里出现”大豆”这类植物字样，不代表填充物是纯天然纤维，看成分标签。</p>
+<p>长袖那页是一个具体的选品决定：用一件”全天候基底层”（All-Season Base Layer）替代传统短袖 T 恤，冬天当贴身保暖内衣，春秋单穿也够体面，目的是精简衣橱和决策成本，同时避免秋衣感和冬天叠穿的臃肿。选的是两个极端之间的中间态：</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>维度</th>
+<th>理想标准（中间态）</th>
+<th>避开的两个极端</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>版型</td>
+<td>运动修身（Athletic Fit）：肩线和胸围贴合，腰身下摆留微余量，成衣胸围比净胸围大 4–6 cm</td>
+<td>过紧的压缩衣（像秋衣、勒肉）；过宽的常规或落肩版（冬天套外套腋下堆叠）</td>
+</tr>
+<tr class="even">
+<td>面料与克重</td>
+<td>中等克重约 150–200 g/m²，有挺括度或表面肌理（细华夫格、中克重美利奴羊毛），单穿不透、不塌</td>
+<td>过薄（单穿露点、没型）；过厚或加绒（春夏没法外穿）</td>
+</tr>
+<tr class="odd">
+<td>细节</td>
+<td>高袖笼 + 1.5–2 cm 宽幅罗纹小圆领：套外套利落不卡，领口有外衣感</td>
+<td>低袖笼（叠穿难受）；大领口或无罗纹包边（内衣感重）</td>
+</tr>
+</tbody>
+</table></div>
+<p>接受的取舍：主力舒适温区 10–25℃（春秋单穿，冬季当内搭，夏季用于 20–28℃ 空调房、早晚温差或户外物理防晒）；极寒静态环境保暖上限低于专业加绒内衣，要靠外层；盛夏高温高湿（30℃ 以上）散热不如超薄短袖或网眼速干衣。搜索词：Midweight Merino Wool Baselayer（中克重美利奴羊毛基底层），Heavyweight Thermal / Waffle Knit（重磅华夫格长袖）；买前核对尺码表，按”净胸围 + 4–6 cm”挑。</p>
+<p>床垫是夜里的接触面。睡眠时身体仍持续产热、皮肤排出水汽，室温、睡衣被褥和床垫的表层、内部结构一起影响热感、潮湿感和翻身阻力。床垫还要承重：侧睡时肩髋压力集中，仰睡时受力相对分散；体压图只显示某种姿势和设备条件下的压力，不能单独代表整夜睡感，也证明不了脊柱一定处于理想位置。硬度和结构决定身体下沉多少、哪里被承托：表层软给肩和髋留下沉空间，底层支撑限制骨盆过度下陷。慢性非特异性腰痛的一项随机试验里，中等硬度床垫在部分疼痛和功能结局上优于较硬床垫，但结果来自特定研究对象，不代表所有人的合适硬度都相同（<a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(03)14792-7/fulltext">Lancet 原文</a>）。</p>
+<p>两种具体材料：TPE 薄垫回弹快、翻身省力，能减轻肩腰压迫，透气、可水洗，铺在现有床垫上不易滑动；但它只是一层薄垫，睡感仍受下面床垫影响，单人款十多公斤，搬动清洗费力，价格较高，不能直接铺地上单用，体重较大时也会被压实。airweave 的”エアファイバー”由细聚乙烯丝构成三维结构，内部大量空气，回弹快、透气、芯材可水洗、翻身省力；支撑感明显但硬度相对均匀，贴合肩髋不是强项，“体重偏轻、常侧睡的人不容易把这种高回弹结构压下去，肩部可能受顶，腰部也可能出现悬空感”。Smart Z01 是约 9 cm 的三折床垫，Smart 01 是约 4 cm 的铺垫，要放在现有床垫上（两个厚度待对官网核）。枕头高度改变头颈和脊柱的相对位置，对侧睡者，肩颈距离和枕高的关系尤其明显；床垫的贴合、承托和枕高一起构成睡姿下的支撑，材料或品牌本身不单独决定睡感。睡眠本身在调控层，那一格还空着，见<a href="rhythm.html">光照、氨基酸、压力与节律</a>。</p>
+<p>原页那张体压示意图（日文标注）：太软时腰部陷得太深、脊柱弯曲；软硬适中时压力均匀分散、保留脊柱的 S 形；太硬时身体沉不下去，腰部悬空、压力集中在肩和腰。</p>
+<figure class="orig"><img src="../orig/wear-mattress.svg" alt="软硬与体压分布" loading="lazy"><figcaption>原图：软硬与体压分布　·　来自「床垫材质、身体需求与睡感」</figcaption></figure>
+<h2 id="水与镜片两层膜">水与镜片：两层膜</h2>
+<p>净水器的中空纤维膜可以理解为一束细小的中空管状纤维，纤维壁上有许多微孔，水在压力下穿过膜壁（具体流向看滤芯设计）。尺寸大于有效孔径的颗粒被拦在膜表面或孔道里，所以它能滤掉部分悬浮颗粒、降低浑浊度。微塑料也是颗粒物，符合截留条件时可能被拦下，实际效果受颗粒尺寸和形态、膜孔径分布及完整性、流量和使用状况影响，标称孔径给不出具体去除率。这是物理截留，溶解性物质、离子和大部分化学污染物不归它管；颗粒积累会让流量下降、滤芯堵塞，要按说明维护更换。以后补上型号，以及这个型号针对特定污染物的第三方检测或认证和测试条件。</p>
+<p>东丽（Toray）Breath-o 是硬性透氧隐形眼镜（RGP）的镜片材料，特点从分子结构看：高强度成分紧密包裹透氧成分，形成兼具支撑和透氧的结构；普通硬性镜片里两类成分分散排列、连接处较薄弱，这种排列更稳固，所以镜片受外力时能适度弯曲、不易碎裂，同时保留氧气透过镜片的能力。这段是厂商说明的转述。原页附的厂商分子结构示意图放在下面：左边 Breath-o，透氧成分（紫）被强度成分（蓝）整圈包住，各方向都”强”；右边一般硬性镜片两类成分交错排列，连接处”弱”。RGP 验配记录在别处。</p>
+<figure class="orig"><img src="../orig/wear-breatho.gif" alt="Breath-o 的分子结构（厂商图）" loading="lazy"><figcaption>原图：Breath-o 的分子结构（厂商图）　·　来自「东丽（Toray）Breath-o」</figcaption></figure>
+<blockquote class="src"><p>原笔记（6 篇）：不同观测尺度下的材料理解、衣服与被子的保暖、透气和材质、极简全天候长袖穿搭需求与选品总结、床垫材质、身体需求与睡感、净水器、东丽（Toray）Breath-o 这一篇改写前的原稿已找不回，按现在的版本写：净水器</p>
+</blockquote>
+</article>
+<nav class="pn"><a href="training.html"><span>← 10</span>训练与体测</a><a class="n" href="clean.html"><span>12 →</span>皮肤、头皮与衣物清洁</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>口腔与正畸 · 生活系统笔记</title>
+<meta name="claude:search" content="生活系统笔记的一篇讲解页，暗底紫色技术笔记风格，把身体看成输入、加工、调控、输出，带可操作的小图和原笔记里的原图。">
+<style>
+:root{color-scheme:dark;
+--paper:#0c0b12;--ink:#e9e8f1;--mute:#9a97ad;--faint:#625f75;
+--rule:rgba(233,232,241,.18);--line:rgba(233,232,241,.08);--plane:rgba(255,255,255,.035);
+--g1:rgba(255,255,255,.035);--acc:#b1a6ff;--accfill:#6f5ce8;--accink:#fff;
+--hov:rgba(177,166,255,.10);--glow:rgba(177,166,255,.45);--link:#c3baff;--hin:#7fa8e6;--hbd:#e06d7b;--hfl:#86c9a0}
+:root[data-gn=light]{color-scheme:light;
+--paper:#f6f5f9;--ink:#17151f;--mute:#5f5c6f;--faint:#a19eb0;
+--rule:rgba(23,21,31,.22);--line:rgba(23,21,31,.09);--plane:rgba(23,21,31,.035);
+--g1:rgba(40,30,90,.06);--acc:#5a48d8;--accfill:#6a58e6;
+--hov:rgba(106,88,230,.09);--glow:transparent;--link:#4a3ac9;--hin:#2f6fc0;--hbd:#c0303f;--hfl:#2f8a55}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);scroll-padding-top:60px}
+html body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+code{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:.86em;background:var(--plane);padding:.1em .3em;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--plane);padding:14px 16px;line-height:1.55;border-left:1px solid var(--rule)}
+pre code{background:none;padding:0;font-size:13.5px;overflow-wrap:normal}
+mark{background:none;color:var(--acc);font-weight:600;text-shadow:0 0 14px var(--glow)}
+.mono{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace}
+.lbl{font:500 11px/1.4 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;align-items:center;gap:18px;padding:12px 0;font-size:14px}
+.bar a{color:var(--ink);text-decoration:none}
+.bar a:hover{color:var(--acc)}
+.bar .sp{flex:1}
+.bar .dim{color:var(--mute)}
+.thm{font:11px ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.12em;padding:4px 9px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer}
+.thm:hover{color:var(--acc);border-color:var(--acc)}
+/* 四角折线 */
+.box{position:relative;padding:20px 22px}
+.box::before,.box::after{content:"";position:absolute;inset:0;pointer-events:none;background-repeat:no-repeat;
+--c:var(--rule)}
+.box::before{background:linear-gradient(var(--c),var(--c)) top left/12px 1px,linear-gradient(var(--c),var(--c)) top left/1px 12px,
+linear-gradient(var(--c),var(--c)) top right/12px 1px,linear-gradient(var(--c),var(--c)) top right/1px 12px;background-repeat:no-repeat}
+.box::after{background:linear-gradient(var(--c),var(--c)) bottom left/12px 1px,linear-gradient(var(--c),var(--c)) bottom left/1px 12px,
+linear-gradient(var(--c),var(--c)) bottom right/12px 1px,linear-gradient(var(--c),var(--c)) bottom right/1px 12px;background-repeat:no-repeat}
+.tag{position:absolute;top:-9px;left:20px;background:var(--accfill);color:var(--accink);padding:0 6px;font:600 10.5px/18px ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.14em}
+
+.col{max-width:720px;margin:0 auto;padding:0 22px}
+.top{padding:64px 0 8px}
+.top .lbl b{color:var(--acc);font-weight:600;text-shadow:0 0 12px var(--glow)}
+h1{font-size:clamp(28px,4.6vw,40px);line-height:1.2;margin:14px 0 0;font-weight:700;letter-spacing:-.005em}
+article{padding:4px 0 32px}
+article>p:first-child{font-size:18.5px;line-height:1.75;margin:30px 0 12px;padding:2px 0 2px 18px;border-left:1px solid var(--acc)}
+h2{font-size:21px;line-height:1.35;margin:2.6em 0 .7em;padding-top:18px;border-top:1px solid var(--line);position:relative}
+h2::before{content:"";position:absolute;top:-1px;left:0;width:28px;height:1px;background:var(--acc);box-shadow:0 0 8px var(--glow)}
+h3{font-size:17.5px;margin:1.8em 0 .5em}
+table{border-collapse:collapse;font-size:14.5px;line-height:1.55;width:100%}
+.tw{overflow-x:auto;margin:1.4em 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;text-align:start;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px;border-bottom:1px solid var(--rule)}
+blockquote{margin:1.4em 0;padding:0 0 0 16px;border-left:1px solid var(--rule);color:var(--mute)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:28px 0 72px;border-top:1px solid var(--line);font-size:15px}
+.pn a{color:var(--ink);text-decoration:none;display:block}
+.pn a:hover{color:var(--acc)}
+.pn span{display:block;font:11px/1.8 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.14em;color:var(--mute)}
+.pn .n{text-align:end}
+figure{margin:2.2em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute);margin-top:10px}figcaption a{color:var(--acc)}.src{font-size:13.5px;color:var(--mute);border-left:1px solid var(--acc)}figure.orig img{display:block;width:100%;height:auto;background:#fff;border-radius:4px}figure.orig iframe{display:block;width:100%;border:1px solid var(--line);border-radius:4px;background:#fff}.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}.gal img{flex:0 0 88%;scroll-snap-align:start;border:1px solid var(--line)}
+</style>
+<script>try{const s=localStorage.getItem("gn-mode");if(s)document.documentElement.dataset.gn=s}catch(e){}</script>
+</head>
+<body>
+<nav class="bar"><div class="col in"><a href="../index.html">生活系统笔记</a><span class="sp"></span><a href="clean.html" aria-label="上一篇">←</a><span class="dim mono">13 / 14</span><a href="evidence.html" aria-label="下一篇">→</a><button class="thm" type="button" onclick="const r=document.documentElement,n=r.dataset.gn==='light'?'dark':'light';r.dataset.gn=n;try{localStorage.setItem('gn-mode',n)}catch(e){}">亮 / 暗</button></div></nav>
+<main class="col">
+<div class="top"><div class="lbl"><b>13</b>　输入·接触面　·　融合 3 篇原笔记</div><h1>口腔与正畸</h1></div>
+<article>
+<p>牙面是身体和外界碰头的最后一个表面：牙菌斑要靠机械力带走，深覆合要靠牙套一副一副地搬。这是接触面的第三页，前两页是<a href="wear.html">穿着、床品、水与镜片</a>和<a href="clean.html">皮肤、头皮与衣物清洁</a>。</p>
+<h2 id="口腔牙菌斑深覆合与正畸">口腔：牙菌斑、深覆合与正畸</h2>
+<p>牙面是最后一个接触面，先记基础。牙菌斑是附着在牙面的微生物群落，形成生物膜、嵌在宿主和细菌来源的基质里；食物残渣可能在，但不是它的定义。形成顺序是唾液成分先在牙面形成一层获得性膜，微生物再附着上去、逐步长成生物膜。刷牙和牙线这类机械清洁能去掉它，清水漱口替代不了。牙结石是牙菌斑吸收唾液或龈沟液里的矿物质后逐渐矿化而成，不是细菌本身”变硬”，形成后要专业洁治。和<a href="clean.html">清洁</a>那页同一个道理：生物膜要靠机械力带走，不是靠冲。</p>
+<p>下面是一个具体的决策。背景：在日本生活，健康保险自付 30%；作息是集中进食、平时只喝水；有重度深覆合（上门牙完全盖住下门牙），感觉智齿受挤压。</p>
+<p>做不做正畸，先按口腔功能受损程度二选一，避免为纯外观微调过度医疗。选”不矫正”（只走保险拔阻生智齿 + 定期洗牙）的前提是：张闭口没有耳前关节弹响或酸痛、下门牙没顶伤上腭牙龈、没有明显的重度磨耗敏感，且对外观没有强烈不满；好处是没有正畸并发症、不用长期管保持器，总花费只是拔智齿的数万日元。选”规范全口正畸”的前提是临床检查确认深覆合已经造成下门牙切端严重磨耗、上腭牙龈长期受压红肿，或伴颞下颌关节弹响、疲劳疼痛；目标是恢复正常覆合，上门牙只遮下门牙 1/4–1/3（约 2–3 mm），解除关节压迫。原文还写了”解除下颌后缩锁定”和”下颌骨从被锁死的后缩位置释放回自然生理位”，这类说法要问正畸医生。原文给的”排列整齐度可改善 90%–100%““后牙咬合 85%–95%”没有出处，这里删掉。</p>
+<p>智齿：感觉牙齿严重挤压智齿，多半是阻生智齿，留作备用的可能性较低，大概率要拔。顺序是先看方案 → 再拔智齿 → 后做牙套：</p>
+<pre class="txt"><code>1 拍全景片      一般牙科, 保险 30% 自付 (约 1,500–2,500 日元)   パノラマレントゲン
+2 正畸初诊      确认是否保留某颗智齿替代坏牙, 定拔哪几颗
+3 保险拔智齿    一般牙科或口腔外科, 30% 自付, 可分批 (4 颗约 1.5 万–3.5 万日元)
+4 愈合后口扫    拔后等 2–4 周牙槽窝初步长平, 再 3D 口扫生产牙套
+                # 避免牙套边缘不贴合报废, 也防戴牙套期间智齿急性发炎</code></pre>
+<p>有时候智齿也能变成替代牙：其他大牙严重蛀坏或预后差，而某颗智齿位置和条件合适时，正畸医生会评估保留并前移它来替代受损的大牙，可能减少将来种植牙的需要。适不适用要医生结合检查和影像个别判断。</p>
+<p>三种方案的全套成本，以 2026 年 11 月行情（1 万日元约合 421 元人民币）测算，这张表是 AI 估算，以诊所报价为准：</p>
+<div class="tw"><table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>方案</th>
+<th>医院账单</th>
+<th>交通</th>
+<th>保险与退税</th>
+<th>总支出估算</th>
+<th>适配度</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A 日本本地隐适美</td>
+<td>70 万–100 万日元（约 2.9 万–4.2 万元）</td>
+<td>本地交通</td>
+<td>拔智齿走保险；次年可申报医疗费控除退税（约退 6 万–12 万日元）</td>
+<td>约 72 万–86 万日元（约 3.0 万–3.6 万元）</td>
+<td>不用频繁回国、突发状况随时处理，总价和国内隐适美接近</td>
+</tr>
+<tr class="even">
+<td>B 日本本地传统 / 陶瓷托槽</td>
+<td>60 万–85 万日元（约 2.5 万–3.6 万元）</td>
+<td>本地交通</td>
+<td>同上（退税约 5 万–10 万日元）</td>
+<td>约 65 万–75 万日元（约 2.7 万–3.1 万元）</td>
+<td>垂直向打开深覆合效率高，但外观明显，刷牙和进食不便</td>
+</tr>
+<tr class="odd">
+<td>C 回国做国产隐形矫治</td>
+<td>1.5 万–3.0 万元（拔智齿另计约 2,500 元）</td>
+<td>两年往返 5–6 次（约 1.5 万元）</td>
+<td>无日本保险和退税</td>
+<td>约 3.95 万元（约 93.8 万日元）</td>
+<td>只适合本来每年固定自费回国 2–3 次的情况，否则机票吃掉差价</td>
+</tr>
+</tbody>
+</table></div>
+<p>隐适美和这套作息很契合：集中进食加平时只喝白水（喝白水不用摘），每天戴满 22 小时以上没有压力，全天只在正餐前后摘戴一两次。前一周用牙套摘取器（アライナーリムーバー）辅助，熟练后双手摘戴 3–5 秒；每次换新一副时配合咬胶确保贴合。选诊所看三条：主治医生有「日本矯正歯科学会 認定医」资格；实行总价制（トータルフィー制度），合同包含疗程内重启追加牙套（追加アライナー）和保持器费用；提前问清深覆合方案要不要配合树脂附件、橡皮圈或微种植钉。</p>
+<figure class="f-contact box"><span class="tag">图 · 一副一副地搬</span>
+<style>
+.f-contact{margin:2.2em 0;padding:34px 20px 18px}
+.f-contact svg{width:100%;height:auto;display:block;background-image:linear-gradient(var(--g1) 1px,transparent 1px),linear-gradient(90deg,var(--g1) 1px,transparent 1px);background-size:20px 20px;user-select:none;-webkit-user-select:none;touch-action:none}
+.f-contact .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.f-contact .ctl i{font:12px ui-monospace,Menlo,Consolas,monospace;font-style:normal;color:var(--mute)}
+.f-contact button{font:12px ui-monospace,Menlo,Consolas,monospace;padding:7px 11px;min-height:36px;border:1px solid var(--rule);background:none;color:var(--ink);cursor:pointer}
+.f-contact button:hover{border-color:var(--acc);color:var(--acc)}
+.f-contact button.main,.f-contact button.on{background:var(--accfill);border-color:var(--accfill);color:var(--accink)}
+.f-contact input[type=range]{accent-color:var(--acc);width:170px}
+.f-contact label{display:inline-flex;align-items:center;gap:6px;font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--mute);min-height:36px}
+.f-contact label b{font-weight:400;color:var(--ink);min-width:4.4em}
+.f-contact .ro{margin:12px 0 0;font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+.f-contact .ro span{display:block;color:var(--mute)}
+.f-contact .mono{font:11px ui-monospace,Menlo,Consolas,monospace;fill:var(--mute)}
+.f-contact .zh{font-size:12px;fill:var(--mute)}
+.f-contact .sym{font:italic 13px Georgia,serif;fill:var(--ink)}
+.f-contact .tg rect{fill:var(--accfill)}
+.f-contact .tg text{font:600 10px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;fill:var(--accink)}
+.f-contact .th{fill:var(--paper);stroke:var(--ink);stroke-width:1.1}
+</style>
+<svg viewBox="0 0 540 340" role="img" aria-label="透明矫治器分阶段移动示意：左边是前牙正面，上门牙盖住下门牙，右边是侧面剖视和覆合尺寸，下面一排圆点是全套牙套，可拖动到第几副">
+<g id="f-contact-g"></g>
+</svg>
+<div class="ctl">
+<label>第几副牙套 <input type="range" id="f-contact-k" min="0" max="45" step="1" value="12"><b id="f-contact-k-v"></b></label>
+<button id="f-contact-play" class="main">播放</button><button id="f-contact-one">单步 +1</button>
+</div>
+<div class="ctl"><i>每副移动</i><button data-s="0.2">0.20 mm</button><button data-s="0.22">0.22 mm</button><button data-s="0.25">0.25 mm</button>
+<i>每副戴</i><button data-d="7">7 天</button><button data-d="10">10 天</button><button data-d="14">14 天</button></div>
+<p class="ro" id="f-contact-ro"></p>
+<figcaption>左边是前牙正面：上门牙把下门牙整个盖住，紫色淡块是被盖住的部分，虚线是下门牙被挡住的轮廓，紫色虚线是目标咬合（上门牙只遮下门牙 1/4–1/3，约 2–3 mm）；右边是侧面剖视和覆合的尺寸。下面一排圆点是一次性生产的全套牙套。拖滑块或点圆点跳到第几副，播放时每副先"紧箍"再"变松"，然后换下一副。这里把整排牙各自的小移动压成一个量，整套合计约 10 mm、覆合从约 8 mm 走到 2.5 mm，都是示意，数值不对应个人方案。</figcaption>
+<script>
+{
+  const F = document.querySelector('.f-contact');
+  const $ = id => F.querySelector('#f-contact-' + id);
+  const svg = F.querySelector('svg'), G = $('g');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tw = s => { let w = 0; for (const ch of s) w += /[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 10.5 : 6.4; return w; };
+  const tag = (x, y, s) => '<g class="tg"><rect x="' + x.toFixed(1) + '" y="' + (y - 11) + '" width="' + (tw(s) + 12).toFixed(1) + '" height="16"/><text x="' + (x + 6).toFixed(1) + '" y="' + (y + 1) + '">' + s + '</text></g>';
+  const f1 = v => v.toFixed(1), f2 = v => v.toFixed(2);
+
+  /* ---------- 模型（不依赖 DOM） ---------- */
+  const PATH = 9.9, O0 = 8, OT = 2.5;                      // 整套合计移动（示意）、起止覆合 mm
+  const S = { step: 0.22, days: 10, k: 12, w: 1 };
+  const N = () => Math.round(PATH / S.step);              // 0.20→50，0.22→45，0.25→40
+  const pos = () => S.k === 0 ? 0 : S.k - 1 + S.w;        // 牙已经走到第几副的位置（可带小数）
+  function calc() {
+    const n = N(), p = pos(), moved = p * S.step, total = n * S.step;
+    return { n, p, moved, left: total - moved, day: p * S.days, O: O0 + (OT - O0) * p / n };
+  }
+
+  /* ---------- 画面 ---------- */
+  const SC = 6, LE = 172, UW = [30, 27, 34, 34, 27, 30], LW = [24, 20, 20, 20, 20, 24];
+  const tooth = (x, w, y0, y1, up, cusp) => {            // up：上牙，切端在 y1；下牙切端在 y0
+    const r = 6;
+    if (up) return 'M' + x + ' ' + y0 + 'V' + (y1 - r) + (cusp ? 'L' + (x + w / 2) + ' ' + (y1 + 3) + 'L' + (x + w) + ' ' + (y1 - r) : 'Q' + x + ' ' + y1 + ' ' + (x + r) + ' ' + y1 + 'H' + (x + w - r) + 'Q' + (x + w) + ' ' + y1 + ' ' + (x + w) + ' ' + (y1 - r)) + 'V' + y0 + 'Z';
+    return 'M' + x + ' ' + y1 + 'V' + (y0 + r) + (cusp ? 'L' + (x + w / 2) + ' ' + (y0 - 3) + 'L' + (x + w) + ' ' + (y0 + r) : 'Q' + x + ' ' + y0 + ' ' + (x + r) + ' ' + y0 + 'H' + (x + w - r) + 'Q' + (x + w) + ' ' + y0 + ' ' + (x + w) + ' ' + (y0 + r)) + 'V' + y1 + 'Z';
+  };
+  function render() {
+    const c = calc(), n = c.n, eY = LE + c.O * SC, tY = LE + OT * SC;
+    let s = '<text class="mono" x="24" y="25">身体流水线</text>';
+    ['输入', '加工', '调控', '输出'].forEach((t, i) => {
+      const x = 172 + i * 76, o = i === 0;
+      s += '<rect x="' + x + '" y="10" width="70" height="20" style="fill:' + (o ? 'var(--accfill)' : 'none') + ';stroke:' + (o ? 'var(--accfill)' : 'var(--rule)') + '"/><text x="' + (x + 35) + '" y="24" text-anchor="middle" style="font-size:12px;fill:' + (o ? 'var(--accink)' : 'var(--mute)') + '">' + t + '</text>';
+    });
+    s += '<text class="zh" x="40" y="56" style="fill:var(--ink)">正面</text><text class="zh" x="372" y="56" style="fill:var(--ink)">侧面剖视</text>';
+    // 下牙
+    let x = 101, low = '';
+    LW.forEach((w, i) => { low += tooth(x, w, LE, LE + 56, 0, i === 0 || i === 5) ; x += w; });
+    s += '<path class="th" d="' + low + '"/>';
+    s += '<rect x="92" y="' + (LE + 54) + '" width="146" height="14" style="fill:var(--plane);stroke:var(--rule)"/>';
+    // 上牙（不透明，盖住下牙）
+    const top = eY - 63; x = 74; let up = '';
+    UW.forEach((w, i) => { const lat = i === 1 || i === 4, can = i === 0 || i === 5; up += tooth(x, w, top - 6, eY - (lat ? 6 : can ? 3 : 0), 1, can); x += w; });
+    s += '<path class="th" d="' + up + '"/>';
+    s += '<rect x="66" y="' + (top - 18) + '" width="198" height="14" style="fill:var(--plane);stroke:var(--rule)"/>';
+    // 被盖住的部分 + 下牙被挡的轮廓
+    s += '<rect x="101" y="' + LE + '" width="128" height="' + f1(Math.max(0, eY - LE)) + '" style="fill:var(--acc);fill-opacity:.13"/>';
+    s += '<path d="' + low + '" style="fill:none;stroke:var(--mute);stroke-width:.9;stroke-dasharray:2 2"/>';
+    // 目标
+    s += '<line x1="60" y1="' + tY + '" x2="270" y2="' + tY + '" style="stroke:var(--acc);stroke-width:1.3;stroke-dasharray:6 3"/>';
+    s += '<text x="274" y="' + (tY + 4) + '" style="font-size:11px;fill:var(--acc)">目标</text>';
+    // 牙套壳（第 k 副的设计位置）
+    if (S.k > 0) {
+      const sY = LE + (O0 + (OT - O0) * S.k / n) * SC, tight = S.w < 1;
+      s += '<rect x="70" y="' + f1(top - 6) + '" width="190" height="' + f1(sY - top + 9) + '" rx="8" style="fill:var(--acc);fill-opacity:.05;stroke:var(--acc);stroke-width:' + (tight ? 1.6 : 1) + '"/>';
+      s += '<line x1="260" y1="' + f1(top + 10) + '" x2="282" y2="' + f1(top - 2) + '" style="stroke:var(--acc)"/>';
+      s += tag(284, top + 2, '第 ' + S.k + ' 副' + (tight ? ' · 紧' : ' · 松'));
+    }
+    // 侧面剖视
+    const ex = 430, li = d => ex + 5 + Math.min(9, Math.max(0, (d - 6) / 39 * 9)), lx = li(eY - LE) + 1;
+    s += '<path class="th" d="M' + f1(lx) + ' ' + LE + 'L' + f1(lx - 1) + ' ' + (LE + 20) + 'L' + f1(lx + 1) + ' ' + (LE + 86) + 'H' + f1(lx + 13) + 'L' + f1(lx + 12) + ' ' + (LE + 30) + 'L' + f1(lx + 5) + ' ' + (LE + 3) + 'Z"/>';
+    s += '<path class="th" d="M' + ex + ' ' + f1(eY) + 'L' + (ex - 2) + ' ' + f1(eY - 40) + 'L' + (ex + 4) + ' ' + f1(eY - 100) + 'H' + (ex + 16) + 'L' + (ex + 14) + ' ' + f1(eY - 45) + 'L' + (ex + 5) + ' ' + f1(eY - 6) + 'Z"/>';
+    s += '<text class="zh" x="' + (ex + 24) + '" y="' + f1(eY - 70) + '">上门牙</text><text class="zh" x="' + f1(lx + 20) + '" y="' + (LE + 60) + '">下门牙</text>';
+    s += '<line x1="' + (ex - 40) + '" y1="' + tY + '" x2="' + (ex + 30) + '" y2="' + tY + '" style="stroke:var(--acc);stroke-width:1.3;stroke-dasharray:6 3"/>';
+    const dx = ex - 26;
+    s += '<line x1="' + (dx - 4) + '" y1="' + LE + '" x2="' + f1(lx) + '" y2="' + LE + '" style="stroke:var(--mute);stroke-width:.7"/>';
+    s += '<line x1="' + (dx - 4) + '" y1="' + f1(eY) + '" x2="' + ex + '" y2="' + f1(eY) + '" style="stroke:var(--mute);stroke-width:.7"/>';
+    s += '<path d="M' + dx + ' ' + LE + 'V' + f1(eY) + 'M' + (dx - 3) + ' ' + (LE + 5) + 'l3 -5l3 5M' + (dx - 3) + ' ' + f1(eY - 5) + 'l3 5l3 -5" style="fill:none;stroke:var(--ink)"/>';
+    s += '<text class="sym" x="' + (dx - 8) + '" y="' + f1((LE + eY) / 2 + 4) + '" text-anchor="end">o</text>';
+    s += '<text class="mono" x="' + (dx - 8) + '" y="' + f1((LE + eY) / 2 + 18) + '" text-anchor="end" style="fill:var(--ink)">' + f1(c.O) + ' mm</text>';
+    // 全套牙套时间线
+    const X0 = 40, X1 = 440, sp = (X1 - X0) / (n - 1), TY = 292;
+    s += '<text class="zh" x="' + X0 + '" y="' + (TY - 14) + '">主动矫正期：正在搬家（全套 ' + n + ' 副）</text>';
+    s += '<line x1="' + X0 + '" y1="' + TY + '" x2="' + X1 + '" y2="' + TY + '" style="stroke:var(--line)"/>';
+    for (let i = 1; i <= n; i++) {
+      const cx = X0 + (i - 1) * sp, done = i < S.k || (i === S.k && S.w >= 1), cur = i === S.k;
+      s += '<circle cx="' + f1(cx) + '" cy="' + TY + '" r="' + (cur ? 4.6 : 3) + '" style="fill:' + (done || cur ? 'var(--acc)' : 'var(--paper)') + ';stroke:' + (done || cur ? 'var(--acc)' : 'var(--rule)') + (cur ? ';filter:drop-shadow(0 0 3px var(--glow))' : '') + '"/>';
+    }
+    const fin = S.k === n && S.w >= 1;
+    s += '<text class="zh" x="456" y="' + (TY - 14) + '"' + (fin ? ' style="fill:var(--ink)"' : '') + '>打地基锁死</text>';
+    s += '<rect x="456" y="' + (TY - 8) + '" width="66" height="16" style="fill:' + (fin ? 'var(--accfill)' : 'none') + ';stroke:' + (fin ? 'var(--accfill)' : 'var(--rule)') + '"/>';
+    s += '<text x="489" y="' + (TY + 4) + '" text-anchor="middle" style="font-size:11px;fill:' + (fin ? 'var(--accink)' : 'var(--mute)') + '">保持器</text>';
+    [[0, X0, 'start'], [Math.round(n / 2), X0 + (Math.round(n / 2) - 1) * sp, 'middle'], [n, X1, 'end']].forEach(t => {
+      s += '<text class="mono" x="' + f1(t[1]) + '" y="' + (TY + 20) + '" text-anchor="' + t[2] + '">' + (t[0] ? '第 ' + t[0] + ' 副 · ' : '') + t[0] * S.days + ' 天</text>';
+    });
+    s += '<text class="sym" x="' + X0 + '" y="334">moved = k × step ' + '  ·  ' + 'o = 8 → 2.5 mm</text>';
+    G.innerHTML = s;
+    readout(c);
+  }
+  function readout(c) {
+    const n = c.n;
+    let q;
+    if (S.k === 0) q = '戴上之前：3D 口扫 → 模拟方案，从现在的深覆合一步步走到目标咬合；全套 ' + n + ' 副一次性生产';
+    else if (S.k === n && S.w >= 1) q = '最后一副戴完，咬合到达设定位置 → 才算"纠正好了"；接着是保持器期：不再推牙，只防止回移';
+    else if (S.w < 0.35) q = '戴上第 ' + S.k + ' 副：比上一副整齐一点点，紧箍、轻微酸胀';
+    else if (S.w < 1) q = '戴满 7–14 天：牙齿在牙槽骨里移动 0.2–0.25 mm，牙套变松 → 换下一副';
+    else q = '"每换一副新牙套，牙齿才跟着移动极小的一点点"';
+    $('ro').innerHTML = '第 ' + S.k + ' 副 / ' + n + ' · 每副 ' + f2(S.step) + ' mm · 每副戴 ' + S.days + ' 天' +
+      '<span>累计移动 ' + f2(c.moved) + ' mm · 离目标还差 ' + f2(c.left) + ' mm · 已用 ' + Math.round(c.day) + ' 天（约 ' + f1(c.day / 30.4) + ' 个月）</span>' +
+      '<span>覆合 ' + f1(c.O) + ' mm → 目标 2–3 mm（上门牙只遮下门牙 1/4–1/3）</span>' +
+      '<span>' + q + '</span>';
+  }
+  function ui() {
+    const n = N(), r = $('k');
+    r.max = n; r.value = S.k; $('k-v').textContent = S.k + ' / ' + n;
+    F.querySelectorAll('[data-s]').forEach(b => b.classList.toggle('on', +b.dataset.s === S.step));
+    F.querySelectorAll('[data-d]').forEach(b => b.classList.toggle('on', +b.dataset.d === S.days));
+    $('play').textContent = playing ? '暂停' : '播放';
+  }
+  function setK(k) { S.k = Math.max(0, Math.min(N(), Math.round(k))); S.w = 1; ui(); render(); }
+
+  /* ---------- 操作 ---------- */
+  let playing = false, last = 0;
+  function frame(t) {
+    if (!playing) return;
+    const dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
+    S.w += dt / 0.45;                                       // 每副约 0.45 秒
+    if (S.w >= 1) {
+      if (S.k >= N()) { S.w = 1; playing = false; }
+      else { S.k++; S.w = 0; }
+    }
+    ui(); render();
+    if (playing) requestAnimationFrame(frame);
+  }
+  function stop() { if (playing) { playing = false; S.w = 1; ui(); render(); } }
+  $('play').onclick = () => {
+    if (playing) { stop(); return; }
+    if (S.k >= N()) { S.k = 0; S.w = 1; }
+    playing = true; last = 0; ui(); requestAnimationFrame(frame);
+  };
+  $('one').onclick = () => { stop(); setK(S.k >= N() ? 0 : S.k + 1); };
+  $('k').oninput = e => { stop(); setK(+e.target.value); };
+  F.querySelectorAll('[data-s]').forEach(b => { b.onclick = () => { stop(); const f = pos() / N(); S.step = +b.dataset.s; setK(f * N()); }; });
+  F.querySelectorAll('[data-d]').forEach(b => { b.onclick = () => { S.days = +b.dataset.d; ui(); render(); }; });
+  function pt(e) { const m = svg.getScreenCTM().inverse(), q = svg.createSVGPoint(); q.x = e.clientX; q.y = e.clientY; return q.matrixTransform(m); }
+  let drag = false;
+  const pick = q => { const n = N(), sp = 400 / (n - 1); setK(q.x < 40 - sp / 2 ? 0 : (q.x - 40) / sp + 1); };
+  svg.addEventListener('pointerdown', e => {
+    const q = pt(e);
+    if (q.y < 270 || q.y > 314 || q.x < 30 || q.x > 450) return;
+    stop(); drag = true; if (svg.setPointerCapture) svg.setPointerCapture(e.pointerId); pick(q);
+  });
+  svg.addEventListener('pointermove', e => { if (drag) pick(pt(e)); });
+  const end = () => { drag = false; };
+  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+
+  setK(12);
+}
+</script>
+</figure>
+<h2 id="透明矫治器一副一副地搬">透明矫治器：一副一副地搬</h2>
+<p>这一节的核心是自己的两句直觉，原话：</p>
+<p>“并不是一戴上牙套牙齿就已经纠正好了，而是每换一副新牙套，牙齿才跟着移动极小的一点点，直到把全套 30 到 50 副全部按顺序戴完，牙齿才算真正纠正到位。”</p>
+<p>“把 2 年的移动过程，切分成 40 多个微小的阶段，每一副牙套对应其中一个阶段。”</p>
+<p>写成离散步骤就是：</p>
+<pre class="txt"><code>plan  = 3D口扫(现在的牙) -&gt; 模拟方案(ClinCheck) : 从现在的深覆合一步步走到目标咬合
+trays = split(plan, 30–50 副)                   # 一次性全部生产
+for k in 1..N:
+    戴上第 k 副 : 比上一副整齐一点点, 紧箍、轻微酸胀
+    戴满 7–14 天 : 牙齿在牙槽骨里移动 0.2–0.25 mm, 牙套变松
+    -&gt; 换第 k+1 副
+最后一副戴完, 咬合到达设定位置 -&gt; 才算&quot;纠正好了&quot;</code></pre>
+<p>一格格推进的过程中，肉眼能看到上门牙一点点被压低、下门牙逐渐露出来。牙套只能移动牙齿和微调牙槽骨形态，改变不了下颌骨本身的长度，也改变不了牙齿原本的大小形状；个别牙天生偏小或切端已磨损缺角，矫正完可能还要少量树脂补牙或贴面。原页页首有一句说明，保留：单副牙套的移动量、佩戴时间、总疗程和最终咬合效果因人而异，具体数值和效果要由正畸医生结合个人方案核实。</p>
+<p>两个比喻分开两个阶段。主动矫正期（戴 1 到 50 号牙套，约 1.5–2.5 年）是”正在搬家”：每 1–2 周换一副新编号的牙套，推着牙齿走向目标。保持器期是”打地基锁死”：保持器不再推牙，只防止牙齿回移。</p>
+<p>保持器的时间线，原文：第 1 年前 6 个月全天戴（20–22 小时），后 6 个月居家和夜间戴（12–14 小时）；第 2–3 年只在夜里睡觉时戴（7–8 小时）。原文接着说”第 3 年以后骨改建已完成，医学强制期结束，彻底不戴不会打回原形”，但又说 5–10 年后下门牙可能出现 0.5–1.5 mm 的轻微扭转或覆合略加深，建议每周夜间戴 1–2 晚长期维护；这和常见的长期保持建议不一致，要问正畸医生。另一个选项是拆牙套当天在上下前牙内侧粘舌侧固定保持丝（フィックスリテーナー），隐形、免摘戴（原文”死死锁住 90% 以上核心矫正效果”没有出处，删掉）。</p>
+<p>成人正畸的风险，原文：轻微”黑三角”、牙根尖端 1 mm 左右的生理性钝化、初期刮嘴，属于常见可控现象；隐形牙套可以摘下来彻底刷牙用牙线，清洁到位很少引发牙周炎；只拔智齿不会导致前牙内收或”牙套脸”。</p>
+<blockquote class="src"><p>原笔记（3 篇）：牙菌斑、成人深覆合与智齿：正畸与拔除决策、隐适美（透明矫治器）矫正深覆合：过程与预期 这一篇改写前的原稿已找不回，按现在的版本写：牙菌斑</p>
+</blockquote>
+</article>
+<nav class="pn"><a href="clean.html"><span>← 12</span>皮肤、头皮与衣物清洁</a><a class="n" href="evidence.html"><span>14 →</span>证据与方法</a></nav>
+</main>
+</body>
+</html>

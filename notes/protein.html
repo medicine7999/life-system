@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>蛋白质合成：按配方装配 · 生活系统笔记</title>
+<meta name="claude:search" content="生活系统笔记的一篇讲解页，暗底紫色技术笔记风格，把身体看成输入、加工、调控、输出，带可操作的小图和原笔记里的原图。">
+<style>
+:root{color-scheme:dark;
+--paper:#0c0b12;--ink:#e9e8f1;--mute:#9a97ad;--faint:#625f75;
+--rule:rgba(233,232,241,.18);--line:rgba(233,232,241,.08);--plane:rgba(255,255,255,.035);
+--g1:rgba(255,255,255,.035);--acc:#b1a6ff;--accfill:#6f5ce8;--accink:#fff;
+--hov:rgba(177,166,255,.10);--glow:rgba(177,166,255,.45);--link:#c3baff;--hin:#7fa8e6;--hbd:#e06d7b;--hfl:#86c9a0}
+:root[data-gn=light]{color-scheme:light;
+--paper:#f6f5f9;--ink:#17151f;--mute:#5f5c6f;--faint:#a19eb0;
+--rule:rgba(23,21,31,.22);--line:rgba(23,21,31,.09);--plane:rgba(23,21,31,.035);
+--g1:rgba(40,30,90,.06);--acc:#5a48d8;--accfill:#6a58e6;
+--hov:rgba(106,88,230,.09);--glow:transparent;--link:#4a3ac9;--hin:#2f6fc0;--hbd:#c0303f;--hfl:#2f8a55}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);scroll-padding-top:60px}
+html body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+code{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:.86em;background:var(--plane);padding:.1em .3em;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--plane);padding:14px 16px;line-height:1.55;border-left:1px solid var(--rule)}
+pre code{background:none;padding:0;font-size:13.5px;overflow-wrap:normal}
+mark{background:none;color:var(--acc);font-weight:600;text-shadow:0 0 14px var(--glow)}
+.mono{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace}
+.lbl{font:500 11px/1.4 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;align-items:center;gap:18px;padding:12px 0;font-size:14px}
+.bar a{color:var(--ink);text-decoration:none}
+.bar a:hover{color:var(--acc)}
+.bar .sp{flex:1}
+.bar .dim{color:var(--mute)}
+.thm{font:11px ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.12em;padding:4px 9px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer}
+.thm:hover{color:var(--acc);border-color:var(--acc)}
+/* 四角折线 */
+.box{position:relative;padding:20px 22px}
+.box::before,.box::after{content:"";position:absolute;inset:0;pointer-events:none;background-repeat:no-repeat;
+--c:var(--rule)}
+.box::before{background:linear-gradient(var(--c),var(--c)) top left/12px 1px,linear-gradient(var(--c),var(--c)) top left/1px 12px,
+linear-gradient(var(--c),var(--c)) top right/12px 1px,linear-gradient(var(--c),var(--c)) top right/1px 12px;background-repeat:no-repeat}
+.box::after{background:linear-gradient(var(--c),var(--c)) bottom left/12px 1px,linear-gradient(var(--c),var(--c)) bottom left/1px 12px,
+linear-gradient(var(--c),var(--c)) bottom right/12px 1px,linear-gradient(var(--c),var(--c)) bottom right/1px 12px;background-repeat:no-repeat}
+.tag{position:absolute;top:-9px;left:20px;background:var(--accfill);color:var(--accink);padding:0 6px;font:600 10.5px/18px ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.14em}
+
+.col{max-width:720px;margin:0 auto;padding:0 22px}
+.top{padding:64px 0 8px}
+.top .lbl b{color:var(--acc);font-weight:600;text-shadow:0 0 12px var(--glow)}
+h1{font-size:clamp(28px,4.6vw,40px);line-height:1.2;margin:14px 0 0;font-weight:700;letter-spacing:-.005em}
+article{padding:4px 0 32px}
+article>p:first-child{font-size:18.5px;line-height:1.75;margin:30px 0 12px;padding:2px 0 2px 18px;border-left:1px solid var(--acc)}
+h2{font-size:21px;line-height:1.35;margin:2.6em 0 .7em;padding-top:18px;border-top:1px solid var(--line);position:relative}
+h2::before{content:"";position:absolute;top:-1px;left:0;width:28px;height:1px;background:var(--acc);box-shadow:0 0 8px var(--glow)}
+h3{font-size:17.5px;margin:1.8em 0 .5em}
+table{border-collapse:collapse;font-size:14.5px;line-height:1.55;width:100%}
+.tw{overflow-x:auto;margin:1.4em 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;text-align:start;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px;border-bottom:1px solid var(--rule)}
+blockquote{margin:1.4em 0;padding:0 0 0 16px;border-left:1px solid var(--rule);color:var(--mute)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:28px 0 72px;border-top:1px solid var(--line);font-size:15px}
+.pn a{color:var(--ink);text-decoration:none;display:block}
+.pn a:hover{color:var(--acc)}
+.pn span{display:block;font:11px/1.8 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.14em;color:var(--mute)}
+.pn .n{text-align:end}
+figure{margin:2.2em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute);margin-top:10px}figcaption a{color:var(--acc)}.src{font-size:13.5px;color:var(--mute);border-left:1px solid var(--acc)}figure.orig img{display:block;width:100%;height:auto;background:#fff;border-radius:4px}figure.orig iframe{display:block;width:100%;border:1px solid var(--line);border-radius:4px;background:#fff}.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}.gal img{flex:0 0 88%;scroll-snap-align:start;border:1px solid var(--line)}
+</style>
+<script>try{const s=localStorage.getItem("gn-mode");if(s)document.documentElement.dataset.gn=s}catch(e){}</script>
+</head>
+<body>
+<nav class="bar"><div class="col in"><a href="../index.html">生活系统笔记</a><span class="sp"></span><a href="intake.html" aria-label="上一篇">←</a><span class="dim mono">06 / 14</span><a href="energy.html" aria-label="下一篇">→</a><button class="thm" type="button" onclick="const r=document.documentElement,n=r.dataset.gn==='light'?'dark':'light';r.dataset.gn=n;try{localStorage.setItem('gn-mode',n)}catch(e){}">亮 / 暗</button></div></nav>
+<main class="col">
+<div class="top"><div class="lbl"><b>06</b>　加工　·　融合 3 篇原笔记</div><h1>蛋白质合成：按配方装配</h1></div>
+<article>
+<p>九种必需氨基酸不是按 1:1 需要的，而是按固定比例，每种有自己的份额。判断短板看的不是谁的绝对量最少，而是谁相对自己那份要求完成得最差；最差的那一种决定整份蛋白质能用多少，配比之外还要总量够、训练给信号。</p>
+<p>这是骨架里”加工”一层的蛋白质合成那一步：吃进来的蛋白质拆成氨基酸，再按身体的配方重新装配。先把一步一步怎么算排出来（补写，按下面的原话排成步骤）：</p>
+<pre class="txt"><code>share[i]  = 参照份额（每 1 g 蛋白质需要多少 mg）              # 九个数，见下
+ratio[i]  = 食物里氨基酸 i 的 mg / 1 g 蛋白质 ÷ share[i]      # 达标率，100% 是够用线
+limit     = min(ratio[1..9])                                 # 完成得最差的那一种
+usable    = 蛋白质总量 × min(limit, 100%)                     # 某一种只到 80%，整份大致按八成用
+leftover  = 每种超过 limit 的部分 -&gt; 分解当能量用              # 单独多加一种不会多合成
+protein   = synthesize(usable, 训练信号)                      # 想合成更多：整套氨基酸更多 + 训练刺激</code></pre>
+<h2 id="装配最短的那根决定整份">装配：最短的那根决定整份</h2>
+<p>参照线（WHO 成人，每 1 g 蛋白质所需 mg）：组氨酸 15，异亮氨酸 30，亮氨酸 59，赖氨酸 45，蛋+胱氨酸 22，苯丙+酪氨酸 38，苏氨酸 23，色氨酸 6，缬氨酸 39。色氨酸要得很少，达到 6 就算够。（核对：这九个数和 WHO/FAO/UNU 2007 年的成人参考模式一致。）所以比较的时候不能看哪一种的毫克数最小，色氨酸的毫克数永远最小，但它只要 6；要把每种除以自己那份，看完成了百分之几。</p>
+<p>把合成蛋白质想成按固定配方装配零件。某一种只达到 80%，整份蛋白质大致只能按八成有效利用；全部过了 100%，就没有谁卡住别人。此时单独加赖氨酸不会合成更多，多出来的会被分解当能量用。只有某种低于 100% 时，单独补它才有用。</p>
+<p>想合成更多，要增加的是整套氨基酸（蛋白质总量），外加训练给肌肉的刺激（训练那一端见<a href="training.html">训练与体测</a>）。多出来被分解的氨基酸，脱掉氨基以后碳骨架走的是<a href="energy.html">能量与代谢</a>那条线。</p>
+<figure class="f-protein box"><span class="tag">图 · 按配方装配</span>
+<style>
+.f-protein{margin:2.2em 0;padding:34px 20px 18px}
+.f-protein svg{width:100%;height:auto;display:block;background-image:linear-gradient(var(--g1) 1px,transparent 1px),linear-gradient(90deg,var(--g1) 1px,transparent 1px);background-size:20px 20px;user-select:none;-webkit-user-select:none;touch-action:none}
+.f-protein .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.f-protein button{font:12px ui-monospace,Menlo,Consolas,monospace;padding:7px 11px;min-height:36px;border:1px solid var(--rule);background:none;color:var(--ink);cursor:pointer}
+.f-protein button:hover{border-color:var(--acc);color:var(--acc)}
+.f-protein button.main,.f-protein button.on{background:var(--accfill);border-color:var(--accfill);color:var(--accink)}
+.f-protein input[type=range]{accent-color:var(--acc);width:130px}
+.f-protein label{display:inline-flex;align-items:center;gap:6px;font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--mute);min-height:36px}
+.f-protein label b{font-weight:400;color:var(--ink);min-width:3.2em}
+.f-protein .ro{margin:12px 0 0;font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+.f-protein .ro span{display:block;color:var(--mute)}
+.f-protein .mono{font:11px ui-monospace,Menlo,Consolas,monospace;fill:var(--mute)}
+.f-protein .num{font:11px ui-monospace,Menlo,Consolas,monospace;fill:var(--ink);stroke:var(--paper);stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+.f-protein .zh{font-size:12px;fill:var(--mute)}
+.f-protein .sym{font:italic 13px Georgia,serif;fill:var(--ink)}
+.f-protein .tg rect{fill:var(--accfill)}
+.f-protein .tg text{font:600 10px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;fill:var(--accink)}
+</style>
+<svg viewBox="0 0 540 364" role="img" aria-label="九种必需氨基酸的达标率柱状图：可拖动柱子，最短的那根和 100% 中较低的一条是可用线，超出部分画成淡色表示被分解当能量">
+<defs>
+<pattern id="f-protein-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--faint);stroke-width:1.2"/></pattern>
+</defs>
+<g id="f-protein-g"></g>
+</svg>
+<div class="ctl">
+<button id="f-protein-milk" class="on">奶昔（不加きな粉）</button>
+<button id="f-protein-low">假设赖氨酸只到 80%</button>
+<button id="f-protein-lys" class="main">只加赖氨酸 +20%</button>
+</div>
+<div class="ctl">
+<label>选中 <b id="f-protein-sel-n"></b><input type="range" id="f-protein-sl" min="0" max="250" step="1" value="134"><b id="f-protein-sl-v"></b></label>
+</div>
+<p class="ro" id="f-protein-ro"></p>
+<figcaption>九根柱子是九种必需氨基酸各自完成了自己那份的百分之几（每种先除以 WHO 成人参照份额，柱子下面的小字就是份额 mg/g），默认是绿色蔬菜奶昔不加きな粉的达标率。紫色实线是可用线，取最短那根和 100% 里较低的一个：某一种只到 80%，整份就大致按八成用；全部过了 100%，就没有谁卡住别人。柱子超过可用线的部分画成淡色斜线，是会被分解当能量的那部分。拖动柱子顶端（或点选后用滑块）改达标率；按"只加赖氨酸"看单独加高一根什么时候有用、什么时候没用。富余比例按毫克加权估算，示意，数值不对应个人情况。</figcaption>
+<script>
+{
+  const F = document.querySelector('.f-protein');
+  const $ = id => F.querySelector('#f-protein-' + id);
+  const svg = F.querySelector('svg'), G = $('g');
+  const tw = s => { let w = 0; for (const ch of s) w += /[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 10.5 : 6.4; return w; };
+  const tag = (x, y, s) => '<g class="tg"><rect x="' + x + '" y="' + (y - 11) + '" width="' + (tw(s) + 12).toFixed(1) + '" height="16"/><text x="' + (x + 6) + '" y="' + (y + 1) + '">' + s + '</text></g>';
+
+  /* ---------- 数值部分 ---------- */
+  const NAME = ['组氨酸', '异亮氨酸', '亮氨酸', '赖氨酸', '蛋+胱氨酸', '苯丙+酪氨酸', '苏氨酸', '色氨酸', '缬氨酸'];
+  const SHORT = ['组', '异亮', '亮', '赖', '蛋+胱', '苯丙+酪', '苏', '色', '缬'];
+  const SHARE = [15, 30, 59, 45, 22, 38, 23, 6, 39];                 // WHO 成人参照，mg / 1 g 蛋白质
+  const SMOOTHIE = [166, 157, 141, 134, 155, 227, 173, 220, 151];    // 奶昔达标率 %
+  const PROT = 27;                                                    // 这杯约 27 g 蛋白质
+  const LYS = 3;
+  let r = SMOOTHIE.slice(), sel = LYS, preset = 'milk', msg = '';
+  function assemble(r) {                                              // 按配方装配
+    let k = 0; for (let i = 1; i < 9; i++) if (r[i] < r[k]) k = i;
+    const line = Math.min(r[k], 100);                                 // 可用线：最短那根和 100% 取低
+    let tot = 0, used = 0;
+    for (let i = 0; i < 9; i++) { tot += SHARE[i] * r[i]; used += SHARE[i] * Math.min(r[i], line); }
+    return { k, line, usable: PROT * line / 100, excess: tot > 0 ? 1 - used / tot : 0 };
+  }
+
+  /* ---------- 画面 ---------- */
+  const PT = 70, PB = 280, KY = (PB - PT) / 250, X0 = 60, SW = 52, BW = 30;
+  const Y = p => PB - p * KY, CX = i => X0 + SW * i + SW / 2;
+  function render() {
+    const a = assemble(r);
+    let s = '';
+    // 身体流水线条（不可点）
+    s += '<text class="mono" x="60" y="25">身体流水线</text>';
+    ['输入', '加工', '调控', '输出'].forEach((t, n) => {
+      const x = 172 + n * 76, on = n === 1;
+      s += '<rect x="' + x + '" y="10" width="70" height="20" style="fill:' + (on ? 'var(--accfill)' : 'none') + ';stroke:' + (on ? 'var(--accfill)' : 'var(--rule)') + '"/>';
+      s += '<text x="' + (x + 35) + '" y="24" text-anchor="middle" style="font-size:12px;fill:' + (on ? 'var(--accink)' : 'var(--mute)') + '">' + t + '</text>';
+    });
+    // 纵轴与刻度
+    for (let p = 0; p <= 250; p += 50) {
+      s += '<line x1="' + (X0 - 4) + '" y1="' + Y(p) + '" x2="' + (X0 + SW * 9) + '" y2="' + Y(p) + '" style="stroke:var(--line);stroke-width:' + (p ? 0.6 : 1.2) + '"/>';
+      s += '<text class="mono" x="' + (X0 - 8) + '" y="' + (Y(p) + 4) + '" text-anchor="end">' + p + '</text>';
+    }
+    s += '<text class="mono" x="' + (X0 - 8) + '" y="' + (PT - 10) + '" text-anchor="end">%</text>';
+    // 柱子
+    for (let i = 0; i < 9; i++) {
+      const x = CX(i) - BW / 2, top = Y(r[i]), cut = Y(Math.min(r[i], a.line)), isSel = i === sel;
+      s += '<rect x="' + (CX(i) - SW / 2 + 2) + '" y="' + PT + '" width="' + (SW - 4) + '" height="' + (PB - PT) + '" style="fill:' + (isSel ? 'var(--hov)' : 'transparent') + ';cursor:ns-resize"/>';
+      if (r[i] > a.line) s += '<rect x="' + x + '" y="' + top.toFixed(1) + '" width="' + BW + '" height="' + (cut - top).toFixed(1) + '" style="fill:url(#f-protein-hatch);stroke:var(--faint);stroke-width:1;stroke-dasharray:3 2;pointer-events:none"/>';
+      s += '<rect x="' + x + '" y="' + cut.toFixed(1) + '" width="' + BW + '" height="' + (PB - cut).toFixed(1) + '" style="fill:var(--acc);fill-opacity:' + (isSel ? 0.5 : 0.32) + ';stroke:var(--acc);stroke-width:' + (isSel ? 1.6 : 1) + ';pointer-events:none"/>';
+      s += '<line x1="' + (x - 3) + '" y1="' + top.toFixed(1) + '" x2="' + (x + BW + 3) + '" y2="' + top.toFixed(1) + '" style="stroke:var(--ink);stroke-width:1.4;pointer-events:none"/>';
+      s += '<text class="num" x="' + CX(i) + '" y="' + Math.max(PT - 4, top - 6).toFixed(1) + '" text-anchor="middle"' + (i === a.k ? ' style="fill:var(--acc)"' : '') + '>' + r[i] + '</text>';
+      s += '<text x="' + CX(i) + '" y="' + (PB + 17) + '" text-anchor="middle" style="font-size:12px;fill:' + (isSel ? 'var(--acc)' : 'var(--ink)') + '">' + SHORT[i] + '</text>';
+      s += '<text class="mono" x="' + CX(i) + '" y="' + (PB + 32) + '" text-anchor="middle">' + SHARE[i] + '</text>';
+    }
+    s += '<text class="mono" x="' + (X0 - 8) + '" y="' + (PB + 32) + '" text-anchor="end">mg/g</text>';
+    // 够用线 100%
+    s += '<line x1="' + (X0 - 4) + '" y1="' + Y(100) + '" x2="' + (X0 + SW * 9) + '" y2="' + Y(100) + '" style="stroke:var(--mute);stroke-width:1;stroke-dasharray:5 4;pointer-events:none"/>';
+    // 可用线
+    const ly = Y(a.line);
+    s += '<line x1="' + (X0 - 4) + '" y1="' + ly.toFixed(1) + '" x2="' + (X0 + SW * 9) + '" y2="' + ly.toFixed(1) + '" style="stroke:var(--acc);stroke-width:2;pointer-events:none;filter:drop-shadow(0 0 3px var(--glow))"/>';
+    // 最短那根：标签 + 引线
+    const kx = CX(a.k), ktop = Y(r[a.k]);
+    const tx = Math.min(Math.max(kx - 20, X0), X0 + SW * 9 - 60);
+    s += '<line x1="' + kx + '" y1="' + (PB + 38) + '" x2="' + kx + '" y2="' + (PB + 46) + '" style="stroke:var(--acc);stroke-width:1"/>';
+    s += tag(tx, PB + 57, '最短');
+    // 顶部图例
+    s += tag(60, 54, '可用线 ' + a.line + '%');
+    s += '<rect x="' + (172) + '" y="44" width="12" height="12" style="fill:url(#f-protein-hatch);stroke:var(--faint);stroke-dasharray:3 2"/>';
+    s += '<text class="zh" x="190" y="54">超过可用线 → 分解当能量</text>';
+    s += '<line x1="356" y1="50" x2="376" y2="50" style="stroke:var(--mute);stroke-dasharray:5 4"/><text class="zh" x="382" y="54">够用线 100%</text>';
+    // 公式
+    s += '<text class="sym" x="' + X0 + '" y="' + (PB + 78) + '">usable = 27 g × min(最短, 100%)</text>';
+    G.innerHTML = s;
+    readout(a);
+  }
+  function readout(a) {
+    const lim = a.line < 100
+      ? '整份蛋白质大致只能按' + (a.line % 10 === 0 ? ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'][a.line / 10] + '成' : ' ' + a.line + '%') + '有效利用'
+      : '全部过了 100%，没有谁卡住别人';
+    $('ro').innerHTML = '最短：' + NAME[a.k] + ' ' + r[a.k] + '% · 可用线 ' + a.line + '% · ' + lim +
+      '<span>按配方能用：27 g × ' + a.line + '% ≈ ' + a.usable.toFixed(1) + ' g；超过可用线、被分解当能量的约占九种必需氨基酸的 ' + Math.round(a.excess * 100) + '%（按毫克加权，示意）</span>' +
+      (msg ? '<span>' + msg + '</span>' : '') +
+      '<span>配比达标不等于总量够：这杯约 27 g，一天约需 65–85 g，其余 40–55 g 靠别的餐</span>';
+  }
+  function ui() {
+    $('milk').classList.toggle('on', preset === 'milk');
+    $('low').classList.toggle('on', preset === 'low');
+    $('sel-n').textContent = NAME[sel];
+    $('sl').value = r[sel]; $('sl-v').textContent = r[sel] + '%';
+  }
+  function refresh() { ui(); render(); }
+
+  /* ---------- 操作 ---------- */
+  $('milk').onclick = () => { r = SMOOTHIE.slice(); preset = 'milk'; sel = LYS; msg = ''; refresh(); };
+  $('low').onclick = () => { r = SMOOTHIE.slice(); r[LYS] = 80; preset = 'low'; sel = LYS; msg = '假设赖氨酸只到 80%：它成了最短那根，其余八种再多也只能按八成装配'; refresh(); };
+  $('lys').onclick = () => {
+    const before = assemble(r).usable;
+    r[LYS] = Math.min(250, r[LYS] + 20); sel = LYS; preset = '';
+    const after = assemble(r).usable;
+    msg = after > before + 1e-9
+      ? '只加赖氨酸：可用量从 ' + before.toFixed(1) + ' g 升到 ' + after.toFixed(1) + ' g（它原来低于 100%，单独补它有用）'
+      : '只加赖氨酸：可用量还是 ' + after.toFixed(1) + ' g，没变（全部已过 100%，多出来的会被分解当能量）';
+    refresh();
+  };
+  $('sl').oninput = e => { r[sel] = +e.target.value; preset = ''; msg = ''; refresh(); };
+  function pt(e) { const m = svg.getScreenCTM().inverse(), q = svg.createSVGPoint(); q.x = e.clientX; q.y = e.clientY; return q.matrixTransform(m); }
+  const slotAt = x => { const i = Math.floor((x - X0) / SW); return i >= 0 && i < 9 ? i : -1; };
+  const valAt = y => Math.max(0, Math.min(250, Math.round((PB - y) / KY)));
+  let drag = false;
+  svg.addEventListener('pointerdown', e => {
+    const q = pt(e), i = slotAt(q.x);
+    if (i < 0 || q.y < PT - 14 || q.y > PB + 36) return;
+    sel = i;
+    if (q.y <= PB) { drag = true; svg.setPointerCapture(e.pointerId); }
+    refresh();
+  });
+  svg.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const q = pt(e); r[sel] = valAt(q.y); preset = ''; msg = ''; refresh();
+  });
+  const end = () => { drag = false; };
+  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+
+  refresh();
+}
+</script>
+</figure>
+<h2 id="配比达标不等于总量够">配比达标不等于总量够</h2>
+<p>配比说的是每 1 g 蛋白质的质量；总量是一天吃够多少。53 kg、每天抗阻训练，约需 65–85 g/天（每公斤 1.2–1.6 g），到每公斤 1.6 g 左右以后，再多吃对增肌帮助很有限。（核对：1.6 g/kg 这个拐点常引的出处是 2018 年一篇抗阻训练加蛋白质补充的荟萃分析，置信区间上限约 2.2 g/kg。）一天的总量怎么分到三餐、和总能量怎么配，见<a href="intake.html">每日摄入、过载与碳水</a>。</p>
+<h2 id="算例绿色蔬菜奶昔">算例：绿色蔬菜奶昔</h2>
+<p>这是现在的定稿配方：</p>
+<ul>
+<li>无调整豆乳 400 ml</li>
+<li>香蕉 1 根</li>
+<li>燕麦 30–40 g</li>
+<li>混合坚果 20 g</li>
+<li>小松菜 + 菠菜共 40–50 g（各半）</li>
+<li>西兰花 40–50 g</li>
+<li>秋葵 30–40 g</li>
+<li>凯尔整叶粉 7 g</li>
+<li>冷冻蓝莓 80 g</li>
+<li>きな粉 10–20 g</li>
+<li>橄榄油 一勺</li>
+</ul>
+<p>不加きな粉也够用，氨基酸是互补的：牛奶九种必需氨基酸本身齐全，赖氨酸有富余，把燕麦和坚果缺的部分盖过去了。整杯九项全部超过 100%。きな粉只是多给 4–7 g 蛋白质，有没有它，结论一样。</p>
+<p>必需氨基酸达标率（不加きな粉，100% 为够用线；长条一格约 20%，五格为够用线）：</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>氨基酸</th>
+<th>参照线 mg/g</th>
+<th>达标率</th>
+<th>长条</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>组氨酸</td>
+<td>15</td>
+<td>166%</td>
+<td>████████</td>
+</tr>
+<tr class="even">
+<td>异亮氨酸</td>
+<td>30</td>
+<td>157%</td>
+<td>████████</td>
+</tr>
+<tr class="odd">
+<td>亮氨酸</td>
+<td>59</td>
+<td>141%</td>
+<td>███████</td>
+</tr>
+<tr class="even">
+<td>赖氨酸（最低）</td>
+<td>45</td>
+<td>134%</td>
+<td>███████</td>
+</tr>
+<tr class="odd">
+<td>蛋+胱氨酸</td>
+<td>22</td>
+<td>155%</td>
+<td>████████</td>
+</tr>
+<tr class="even">
+<td>苯丙+酪氨酸</td>
+<td>38</td>
+<td>227%</td>
+<td>███████████</td>
+</tr>
+<tr class="odd">
+<td>苏氨酸</td>
+<td>23</td>
+<td>173%</td>
+<td>█████████</td>
+</tr>
+<tr class="even">
+<td>色氨酸</td>
+<td>6</td>
+<td>220%</td>
+<td>███████████</td>
+</tr>
+<tr class="odd">
+<td>缬氨酸</td>
+<td>39</td>
+<td>151%</td>
+<td>████████</td>
+</tr>
+</tbody>
+</table></div>
+<p>下面这组数当初是按牛奶算的。换成无调整豆乳 400 ml，蛋白质总量相近（豆乳每 100 ml 约 3.5–4.5 g，以包装为准），赖氨酸略少一点，粗估每 1 g 蛋白质仍在参照线 45 mg 以上，结论不变。</p>
+<p>赖氨酸怎么算的（蛋白质 g → 赖氨酸 mg）：牛奶 400 ml 约 13 g → 1050；燕麦 35 g 约 4.8 g → 190；坚果 20 g 约 3.8 g → 120；蔬菜和凯尔粉约 4.5 g → 220；香蕉等约 1 g → 50。合计约 27 g 蛋白质、1630 mg，每 1 g 蛋白质约 60 mg，参照线 45 mg。按食物成分常见典型值粗算，非实测，未逐项查表，未扣除消化率。</p>
+<p>达标率是配比，不是一天的总量。这杯不加きな粉约 27 g 蛋白质，一天约需 65–85 g，其余 40–55 g 靠别的餐。亮氨酸约 2–2.5 g，刚到够用线；想更稳可加 100–150 g 无糖酸奶，或豆乳加到 500 ml。（亮氨酸这个数和上表对得上：59 × 1.41 × 27 ≈ 2.2 g。）（补写）</p>
+<p>按上面的装配规则读这张表：最低的赖氨酸也有 134%，九项都过了 100%，所以这杯里没有谁卡住别人，27 g 蛋白质按配方都能用上；各项超出的部分（比如苯丙+酪氨酸的 227%）不会让这杯”更能长肌肉”，只会被分解当能量。这杯要补的是总量，不是哪一种。（补写）</p>
+<h2 id="牛奶和豆乳的分工">牛奶和豆乳的分工</h2>
+<p>奶昔基底用无调整豆乳约 400 ml（Marusan 有机无调整豆乳，200 mL 两盒），你定的，图方便。</p>
+<p>牛奶做的事：钙、维生素B12、乳蛋白，九种必需氨基酸齐全、赖氨酸富余，现在用来做可可牛奶。豆乳做的事：大豆蛋白、不饱和脂肪酸、大豆异黄酮、卵磷脂；不含乳糖，但未强化产品的钙和 B12 通常低于牛奶。豆乳的钙和 B12 偏低，靠牛奶和别的餐补上；Marusan 的加工技术和与 Kikkoman 的对比在<a href="foods.html">食材</a>那页。</p>
+<blockquote class="src"><p>原笔记（3 篇）：蛋白质合成：必需氨基酸的互补与短板、绿色蔬菜奶昔、豆乳与牛奶的营养分工及食品加工技术</p>
+</blockquote>
+</article>
+<nav class="pn"><a href="intake.html"><span>← 05</span>每日摄入、过载与碳水</a><a class="n" href="energy.html"><span>07 →</span>能量与代谢：从乙酰CoA到肌肉收缩</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>能量与代谢：从乙酰CoA到肌肉收缩 · 生活系统笔记</title>
+<meta name="claude:search" content="生活系统笔记的一篇讲解页，暗底紫色技术笔记风格，把身体看成输入、加工、调控、输出，带可操作的小图和原笔记里的原图。">
+<style>
+:root{color-scheme:dark;
+--paper:#0c0b12;--ink:#e9e8f1;--mute:#9a97ad;--faint:#625f75;
+--rule:rgba(233,232,241,.18);--line:rgba(233,232,241,.08);--plane:rgba(255,255,255,.035);
+--g1:rgba(255,255,255,.035);--acc:#b1a6ff;--accfill:#6f5ce8;--accink:#fff;
+--hov:rgba(177,166,255,.10);--glow:rgba(177,166,255,.45);--link:#c3baff;--hin:#7fa8e6;--hbd:#e06d7b;--hfl:#86c9a0}
+:root[data-gn=light]{color-scheme:light;
+--paper:#f6f5f9;--ink:#17151f;--mute:#5f5c6f;--faint:#a19eb0;
+--rule:rgba(23,21,31,.22);--line:rgba(23,21,31,.09);--plane:rgba(23,21,31,.035);
+--g1:rgba(40,30,90,.06);--acc:#5a48d8;--accfill:#6a58e6;
+--hov:rgba(106,88,230,.09);--glow:transparent;--link:#4a3ac9;--hin:#2f6fc0;--hbd:#c0303f;--hfl:#2f8a55}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);scroll-padding-top:60px}
+html body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+code{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:.86em;background:var(--plane);padding:.1em .3em;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--plane);padding:14px 16px;line-height:1.55;border-left:1px solid var(--rule)}
+pre code{background:none;padding:0;font-size:13.5px;overflow-wrap:normal}
+mark{background:none;color:var(--acc);font-weight:600;text-shadow:0 0 14px var(--glow)}
+.mono{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace}
+.lbl{font:500 11px/1.4 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;align-items:center;gap:18px;padding:12px 0;font-size:14px}
+.bar a{color:var(--ink);text-decoration:none}
+.bar a:hover{color:var(--acc)}
+.bar .sp{flex:1}
+.bar .dim{color:var(--mute)}
+.thm{font:11px ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.12em;padding:4px 9px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer}
+.thm:hover{color:var(--acc);border-color:var(--acc)}
+/* 四角折线 */
+.box{position:relative;padding:20px 22px}
+.box::before,.box::after{content:"";position:absolute;inset:0;pointer-events:none;background-repeat:no-repeat;
+--c:var(--rule)}
+.box::before{background:linear-gradient(var(--c),var(--c)) top left/12px 1px,linear-gradient(var(--c),var(--c)) top left/1px 12px,
+linear-gradient(var(--c),var(--c)) top right/12px 1px,linear-gradient(var(--c),var(--c)) top right/1px 12px;background-repeat:no-repeat}
+.box::after{background:linear-gradient(var(--c),var(--c)) bottom left/12px 1px,linear-gradient(var(--c),var(--c)) bottom left/1px 12px,
+linear-gradient(var(--c),var(--c)) bottom right/12px 1px,linear-gradient(var(--c),var(--c)) bottom right/1px 12px;background-repeat:no-repeat}
+.tag{position:absolute;top:-9px;left:20px;background:var(--accfill);color:var(--accink);padding:0 6px;font:600 10.5px/18px ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.14em}
+
+.col{max-width:720px;margin:0 auto;padding:0 22px}
+.top{padding:64px 0 8px}
+.top .lbl b{color:var(--acc);font-weight:600;text-shadow:0 0 12px var(--glow)}
+h1{font-size:clamp(28px,4.6vw,40px);line-height:1.2;margin:14px 0 0;font-weight:700;letter-spacing:-.005em}
+article{padding:4px 0 32px}
+article>p:first-child{font-size:18.5px;line-height:1.75;margin:30px 0 12px;padding:2px 0 2px 18px;border-left:1px solid var(--acc)}
+h2{font-size:21px;line-height:1.35;margin:2.6em 0 .7em;padding-top:18px;border-top:1px solid var(--line);position:relative}
+h2::before{content:"";position:absolute;top:-1px;left:0;width:28px;height:1px;background:var(--acc);box-shadow:0 0 8px var(--glow)}
+h3{font-size:17.5px;margin:1.8em 0 .5em}
+table{border-collapse:collapse;font-size:14.5px;line-height:1.55;width:100%}
+.tw{overflow-x:auto;margin:1.4em 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;text-align:start;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px;border-bottom:1px solid var(--rule)}
+blockquote{margin:1.4em 0;padding:0 0 0 16px;border-left:1px solid var(--rule);color:var(--mute)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:28px 0 72px;border-top:1px solid var(--line);font-size:15px}
+.pn a{color:var(--ink);text-decoration:none;display:block}
+.pn a:hover{color:var(--acc)}
+.pn span{display:block;font:11px/1.8 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.14em;color:var(--mute)}
+.pn .n{text-align:end}
+figure{margin:2.2em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute);margin-top:10px}figcaption a{color:var(--acc)}.src{font-size:13.5px;color:var(--mute);border-left:1px solid var(--acc)}figure.orig img{display:block;width:100%;height:auto;background:#fff;border-radius:4px}figure.orig iframe{display:block;width:100%;border:1px solid var(--line);border-radius:4px;background:#fff}.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}.gal img{flex:0 0 88%;scroll-snap-align:start;border:1px solid var(--line)}
+</style>
+<script>try{const s=localStorage.getItem("gn-mode");if(s)document.documentElement.dataset.gn=s}catch(e){}</script>
+</head>
+<body>
+<nav class="bar"><div class="col in"><a href="../index.html">生活系统笔记</a><span class="sp"></span><a href="protein.html" aria-label="上一篇">←</a><span class="dim mono">07 / 14</span><a href="curve.html" aria-label="下一篇">→</a><button class="thm" type="button" onclick="const r=document.documentElement,n=r.dataset.gn==='light'?'dark':'light';r.dataset.gn=n;try{localStorage.setItem('gn-mode',n)}catch(e){}">亮 / 暗</button></div></nav>
+<main class="col">
+<div class="top"><div class="lbl"><b>07</b>　加工　·　融合 11 篇原笔记</div><h1>能量与代谢：从乙酰CoA到肌肉收缩</h1></div>
+<article>
+<p>把人体看成输入 → 处理 → 输出：糖和脂肪酸最终都被切成 2 个碳的乙酰CoA，在线粒体里拆成 CO₂，剥下来的电子交给氧，换成 ATP，再由肌肉花掉做功。微量元素不单独列表，而是挂在它们参与的那一步上，像节点上的参数接口；铁、镁两条线（发电线和分裂线）都要用。</p>
+<p>这是这个库的主干。输入是食物（碳水、脂肪、蛋白质）、氧气、水和微量营养素；处理是一串离散步骤；输出是机械功、热量、CO₂、水和新长出的细胞。下面先写发电线，再写肌肉怎么花这些 ATP，然后是分裂线要哪些原料，最后是两条线在时间上怎么错开。维生素和矿物质在最后一节按”化学身份证”列一次，每种标出它挂在哪一步。</p>
+<figure class="f-energy box"><span class="tag">图 · 供能流水线与参数接口</span>
+<style>
+.f-energy{margin:2.2em 0;padding:34px 20px 18px}
+.f-energy svg{width:100%;height:auto;display:block;background-image:linear-gradient(var(--g1) 1px,transparent 1px),linear-gradient(90deg,var(--g1) 1px,transparent 1px);background-size:20px 20px;user-select:none;-webkit-user-select:none}
+.f-energy .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.f-energy button{font:12px ui-monospace,Menlo,Consolas,monospace;padding:7px 11px;min-height:36px;border:1px solid var(--rule);background:none;color:var(--ink);cursor:pointer}
+.f-energy button:hover{border-color:var(--acc);color:var(--acc)}
+.f-energy button.main,.f-energy button.on{background:var(--accfill);border-color:var(--accfill);color:var(--accink)}
+.f-energy input[type=range]{accent-color:var(--acc);width:120px}
+.f-energy label{display:inline-flex;align-items:center;gap:6px;font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--mute);min-height:36px}
+.f-energy label b{font-weight:400;color:var(--ink);min-width:3.2em}
+.f-energy .ro{margin:12px 0 0;font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+.f-energy .ro span{display:block;color:var(--mute)}
+.f-energy .mono{font:11px ui-monospace,Menlo,Consolas,monospace;fill:var(--mute)}
+.f-energy .zh{font-size:12px;fill:var(--mute)}
+.f-energy .sym{font:italic 13px Georgia,serif;fill:var(--ink)}
+.f-energy .tg rect{fill:var(--accfill)}
+.f-energy .tg text{font:600 10px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;fill:var(--accink)}
+.f-energy .pin{cursor:pointer}
+.f-energy .pin:hover circle{stroke:var(--acc);stroke-width:2}
+</style>
+<svg viewBox="0 0 540 346" role="img" aria-label="供能流水线交互图：糖酵解、丙酮酸脱氢、β 氧化、三羧酸循环、电子传递链、ATP 合酶，每步下面挂着它的参数接口，可点掉；另一视图是三条供能通道随时间的占比">
+<defs>
+<pattern id="f-energy-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--hbd);stroke-width:1;stroke-opacity:.6"/></pattern>
+</defs>
+<g id="f-energy-g"></g>
+</svg>
+<div class="ctl">
+<button id="f-energy-va" class="on">参数接口</button>
+<button id="f-energy-vb">三条供能通道</button>
+<button id="f-energy-reset">全部插回</button>
+</div>
+<div class="ctl">
+<button id="f-energy-play" class="main">播放：0 → 3 分钟</button>
+<label>时间 <input type="range" id="f-energy-t" min="0" max="180" step="1" value="0"><b id="f-energy-t-v"></b></label>
+</div>
+<p class="ro" id="f-energy-ro"></p>
+<figcaption>上面一行是发电主线：葡萄糖经糖酵解、丙酮酸脱氢变成乙酰CoA，脂肪酸经 β 氧化从旁边汇入三羧酸循环，电子交给电子传递链，质子回流推动 ATP 合酶。每步下面挂着它的参数接口（维生素、矿物质、肉碱、CoQ10），同一个接口挂在几步上就出现几次；点一个接口把它"拔掉"，直接用它的步骤打上斜线，只靠这些步骤供料的下游变暗，读数行列出受影响的步骤和每个葡萄糖还剩多少 ATP。最下一行是分裂线（S 期复制 DNA），铁和镁在两条线上都出现。切到"三条供能通道"按播放，看磷酸肌酸、无氧糖酵解、有氧线的占比随时间交接；秒数是常见估值，曲线形状是示意，数值不对应个人情况。</figcaption>
+<script>
+{
+  const F = document.querySelector('.f-energy');
+  const $ = id => F.querySelector('#f-energy-' + id);
+  const svg = F.querySelector('svg'), G = $('g');
+  const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const tw = s => { let w = 0; for (const ch of s) w += /[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 10.5 : 6.4; return w; };
+  const tag = (x, y, s) => '<g class="tg"><rect x="' + x + '" y="' + (y - 11) + '" width="' + (tw(s) + 12).toFixed(1) + '" height="16"/><text x="' + (x + 6) + '" y="' + (y + 1) + '">' + s + '</text></g>';
+
+  /* ---------- 数据：步骤和它挂的参数接口（照笔记的流水线） ---------- */
+  const STEPS = {
+    glyc: { code: 'glycolysis', zh: '糖酵解', pins: ['Mg'] },
+    pdh: { code: 'PDH', zh: '丙酮酸脱氢', pins: ['B1', 'B2', 'B3', 'B5'] },
+    beta: { code: 'beta_ox', zh: 'β 氧化', pins: ['carn', 'B2', 'B3'] },
+    tca: { code: 'TCA', zh: '三羧酸循环', pins: ['B2', 'B3'] },
+    etc: { code: 'ETC', zh: '电子传递链', pins: ['Fe', 'Cu', 'Q10', 'B2', 'B3'] },
+    atps: { code: 'ATP_synthase', zh: 'ATP 合酶', pins: ['Mg'] }
+  };
+  const DIV = {
+    one: { zh: '一碳 → 胸腺嘧啶', pins: ['Fol', 'B12'] },
+    rnr: { zh: '核糖核苷酸还原酶', pins: ['Fe'] },
+    pol: { zh: 'DNA 聚合酶', pins: ['Zn', 'Mg'] }
+  };
+  const PIN = {
+    Mg: ['镁', '让 ATP 以 Mg-ATP 形式工作，糖酵解也要它；分裂线里是 DNA 聚合酶辅因子'],
+    B1: ['B1', '主要在丙酮酸脱氢那一步'],
+    B2: ['B2', '变成 FAD，整条线搬电子都要用'],
+    B3: ['B3', '变成 NAD，整条线搬电子都要用'],
+    B5: ['B5', '主要在丙酮酸脱氢那一步'],
+    carn: ['肉碱', '负责把脂肪酸运进线粒体'],
+    Fe: ['铁', '在细胞色素、铁硫簇里（也负责血红蛋白运氧）；分裂线里是核糖核苷酸还原酶的辅因子'],
+    Cu: ['铜', '在细胞色素c氧化酶'],
+    Q10: ['CoQ10', '在电子传递链'],
+    Fol: ['叶酸', '提供一碳单位，合成胸腺嘧啶要用'],
+    B12: ['B12', '提供一碳单位，合成胸腺嘧啶要用'],
+    Zn: ['锌', '用于 DNA 聚合酶和大量锌指转录因子']
+  };
+  // 上游：糖酵解只要葡萄糖，β 氧化只要脂肪酸；三羧酸循环从丙酮酸脱氢或 β 氧化任一处进料
+  const FEED = { glyc: [], beta: [], pdh: ['glyc'], tca: ['pdh', 'beta'], etc: ['tca', 'pdh', 'beta'], atps: ['etc'] };
+  const ORDER = ['glyc', 'pdh', 'beta', 'tca', 'etc', 'atps'];
+
+  function evalPipe(off) {                     // off: Set of pulled pins → 每步状态
+    const st = {};
+    for (const k of ORDER) {
+      const s = STEPS[k];
+      if (s.pins.some(p => off.has(p))) st[k] = 'blocked';
+      else if (FEED[k].length && !FEED[k].some(u => st[u] === 'ok')) st[k] = 'starved';
+      else st[k] = 'ok';
+    }
+    const dv = {};
+    for (const k in DIV) dv[k] = DIV[k].pins.some(p => off.has(p)) ? 'blocked' : 'ok';
+    const full = ['glyc', 'pdh', 'tca', 'etc', 'atps'].every(k => st[k] === 'ok');
+    const glucose = st.glyc !== 'ok' ? 0 : full ? 31 : 2;
+    const fat = ['beta', 'tca', 'etc', 'atps'].every(k => st[k] === 'ok');
+    return { st, dv, glucose, fat };
+  }
+
+  /* 三条供能通道的占比（玩具模型：磷酸肌酸约 10 秒，无氧糖酵解 1–2 分钟，之后有氧） */
+  function shares(t) {
+    const pc = 1 / (1 + Math.exp((t - 8) / 2.5));
+    const gly = (1 - Math.exp(-t / 4)) / (1 + Math.exp((t - 100) / 16));
+    const aer = 0.08 + 0.92 * (1 - Math.exp(-t / 55));
+    const s = pc + gly + aer;
+    return { pc: pc / s, gly: gly / s, aer: aer / s };
+  }
+
+  /* ---------- 状态 ---------- */
+  const off = new Set(['Fe']);
+  let view = 'a', t = 0, playing = false, last = 0, hover = null;
+
+  /* ---------- 画面 ---------- */
+  const BX = { glyc: 24, pdh: 125, tca: 226, etc: 327, atps: 428 }, BY = 140, BW = 82, BH = 40;
+  const BETA = { x: 226, y: 74, w: 82, h: 38 };
+  function arrowH(x1, x2, y, st) { return '<line x1="' + x1 + '" y1="' + y + '" x2="' + (x2 - 5) + '" y2="' + y + '" style="stroke:' + st + ';stroke-width:1.2"/><polygon points="' + x2 + ',' + y + ' ' + (x2 - 6) + ',' + (y - 3.5) + ' ' + (x2 - 6) + ',' + (y + 3.5) + '" style="fill:' + st + '"/>'; }
+  function arrowV(x, y1, y2, st) { const d = y2 > y1 ? 1 : -1; return '<line x1="' + x + '" y1="' + y1 + '" x2="' + x + '" y2="' + (y2 - 5 * d) + '" style="stroke:' + st + ';stroke-width:1.2"/><polygon points="' + x + ',' + y2 + ' ' + (x - 3.5) + ',' + (y2 - 6 * d) + ' ' + (x + 3.5) + ',' + (y2 - 6 * d) + '" style="fill:' + st + '"/>'; }
+  function box(k, x, y, w, h, state, tint) {
+    const s = STEPS[k];
+    const op = state === 'starved' ? 0.32 : 1;
+    let r = '<g style="opacity:' + op + '">';
+    r += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" style="fill:var(--paper);stroke:' + (state === 'blocked' ? 'var(--hbd)' : 'var(--ink)') + ';stroke-width:1.2' + (state === 'blocked' ? ';stroke-dasharray:4 3' : '') + '"/>';
+    if (tint) r += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" style="fill:var(' + tint[0] + ');fill-opacity:' + tint[1].toFixed(3) + '"/>';
+    if (state === 'blocked') r += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" style="fill:url(#f-energy-hatch)"/>';
+    r += '<text class="mono" x="' + (x + w / 2) + '" y="' + (y + 15) + '" text-anchor="middle" style="fill:var(' + (state === 'ok' ? '--ink' : '--mute') + ')">' + s.code + '</text>';
+    r += '<text class="zh" x="' + (x + w / 2) + '" y="' + (y + h - 9) + '" text-anchor="middle" style="font-size:11.5px">' + s.zh + '</text>';
+    return r + '</g>';
+  }
+  function pin(k, x, y, labelRight) {
+    const isOff = off.has(k), hv = hover === k, nm = PIN[k][0];
+    let r = '<g class="pin" data-k="' + k + '">';
+    r += '<rect x="' + (x - 7) + '" y="' + (y - 8) + '" width="' + (tw(nm) + 22) + '" height="16" style="fill:transparent"/>';
+    if (hv) r += '<circle cx="' + x + '" cy="' + y + '" r="8" style="fill:none;stroke:var(--acc);stroke-width:1"/>';
+    r += '<circle cx="' + x + '" cy="' + y + '" r="4.5" style="' + (isOff ? 'fill:var(--paper);stroke:var(--hbd);stroke-width:1.5' : 'fill:var(--acc);stroke:none') + '"/>';
+    r += '<text class="zh" x="' + (x + 9) + '" y="' + (y + 4) + '" style="font-size:11px;fill:var(' + (isOff ? '--hbd' : hv ? '--acc' : '--ink') + ')' + (isOff ? ';text-decoration:line-through' : '') + '">' + nm + '</text>';
+    return r + '</g>';
+  }
+  function strip(x, y, hi) {
+    const L = ['输入', '加工', '调控', '输出'];
+    let r = '';
+    L.forEach((n, i) => {
+      const cx = x + i * 62, on = hi.indexOf(i) >= 0;
+      r += '<rect x="' + cx + '" y="' + y + '" width="54" height="17" style="' + (on ? 'fill:var(--accfill);stroke:var(--accfill)' : 'fill:none;stroke:var(--rule)') + '"/>';
+      r += '<text x="' + (cx + 27) + '" y="' + (y + 12.5) + '" text-anchor="middle" style="font-size:11px;fill:var(' + (on ? '--accink' : '--mute') + ')">' + n + '</text>';
+      if (i < 3) r += '<text class="mono" x="' + (cx + 58) + '" y="' + (y + 12.5) + '" text-anchor="middle">·</text>';
+    });
+    return r + '<text class="mono" x="' + (x + 252) + '" y="' + (y + 12.5) + '">身体流水线 · 这页在加工到输出</text>';
+  }
+
+  function render() {
+    const E = evalPipe(off), st = E.st, sh = shares(t);
+    let s = strip(24, 8, [1, 3]);
+    s += tag(24, 56, view === 'a' ? '发电线' : '供能通道 · t = ' + fmtT(t));
+    const okC = 'var(--ink)', dimC = 'var(--faint)';
+    const flow = k => st[k] === 'ok' ? okC : dimC;
+    // 输入
+    s += '<text class="zh" x="' + (BX.glyc + 41) + '" y="' + (BY - 26) + '" text-anchor="middle">葡萄糖 <tspan class="mono">C6</tspan></text>' + arrowV(BX.glyc + 41, BY - 20, BY, okC);
+    s += '<text class="zh" x="' + (BETA.x + 41) + '" y="' + (BETA.y - 10) + '" text-anchor="middle">脂肪酸 <tspan class="mono">Cn</tspan></text>' + arrowV(BETA.x + 41, BETA.y - 6, BETA.y, okC);
+    s += '<text class="sym" x="' + (BX.etc + 66) + '" y="' + (BY - 24) + '" text-anchor="middle">O₂</text>' + arrowV(BX.etc + 66, BY - 19, BY, okC);
+    // 连线
+    s += arrowH(BX.glyc + BW, BX.pdh, BY + 20, flow('glyc'));
+    s += arrowH(BX.pdh + BW, BX.tca, BY + 20, flow('pdh'));
+    s += arrowV(BETA.x + 41, BETA.y + BETA.h, BY, flow('beta'));
+    s += '<text class="mono" x="' + (BETA.x + 47) + '" y="' + (BY - 8) + '">C2</text>';
+    s += '<text class="mono" x="' + (BX.pdh + BW + 1) + '" y="' + (BY + 12) + '">C2</text>';
+    s += arrowH(BX.tca + BW, BX.etc, BY + 20, flow('tca'));
+    s += arrowH(BX.etc + BW, BX.atps, BY + 20, flow('etc'));
+    // ATP 输出
+    const ax = BX.atps + 41;
+    s += arrowV(ax, BY, BY - 22, st.atps === 'ok' ? 'var(--acc)' : dimC);
+    s += '<text x="' + ax + '" y="' + (BY - 28) + '" text-anchor="middle" style="font:600 12px ui-monospace,Menlo,Consolas,monospace;fill:var(--acc)">ATP</text>';
+    if (view === 'a') s += '<text class="mono" x="' + ax + '" y="' + (BY - 43) + '" text-anchor="middle" style="fill:var(--ink)">' + (E.glucose === 31 ? '≈30–32' : E.glucose === 2 ? '≈2' : '0') + ' / 葡萄糖</text>';
+    // 步骤盒
+    const tint = k => view === 'b' ? (k === 'glyc' ? ['--hbd', 0.55 * sh.gly] : ['--hfl', 0.45 * sh.aer]) : null;
+    for (const k of ['glyc', 'pdh', 'tca', 'etc', 'atps']) s += box(k, BX[k], BY, BW, BH, view === 'a' ? st[k] : 'ok', tint(k));
+    s += box('beta', BETA.x, BETA.y, BETA.w, BETA.h, view === 'a' ? st.beta : 'ok', tint('beta'));
+
+    if (view === 'a') {
+      // β 氧化的接口挂在右边
+      const bp = STEPS.beta.pins;
+      bp.forEach((p, i) => {
+        const y = BETA.y + 6 + i * 13;
+        s += '<line x1="' + (BETA.x + BETA.w) + '" y1="' + y + '" x2="' + (BETA.x + BETA.w + 12) + '" y2="' + y + '" style="stroke:var(' + (off.has(p) ? '--hbd' : '--rule') + ');stroke-width:1' + (off.has(p) ? ';stroke-dasharray:2 2' : '') + '"/>';
+      });
+      bp.forEach((p, i) => { s += pin(p, BETA.x + BETA.w + 17, BETA.y + 6 + i * 13); });
+      // 主线每步的接口竖着挂在下面
+      for (const k of ['glyc', 'pdh', 'tca', 'etc', 'atps']) {
+        const x = BX[k] + 12, pins = STEPS[k].pins, yl = BY + BH + 18 + (pins.length - 1) * 17;
+        s += '<line x1="' + x + '" y1="' + (BY + BH) + '" x2="' + x + '" y2="' + yl + '" style="stroke:var(--rule);stroke-width:1"/>';
+        pins.forEach((p, i) => { s += pin(p, x, BY + BH + 18 + i * 17); });
+      }
+      // 分裂线
+      const DY = 312;
+      s += '<line x1="24" y1="' + (DY - 26) + '" x2="516" y2="' + (DY - 26) + '" style="stroke:var(--line);stroke-width:1;stroke-dasharray:2 3"/>';
+      s += '<text class="mono" x="24" y="' + (DY - 12) + '">分裂线 · S 期复制 DNA（要发电线产的 ATP、GTP）</text>';
+      const DX = { one: [24, 118], rnr: [230, 106], pol: [386, 76] };
+      for (const k in DX) {
+        const x = DX[k][0], w = DX[k][1], b = E.dv[k] === 'blocked';
+        s += '<rect x="' + x + '" y="' + DY + '" width="' + w + '" height="24" style="fill:var(--paper);stroke:var(' + (b ? '--hbd' : '--ink') + ');stroke-width:1.1' + (b ? ';stroke-dasharray:4 3' : '') + '"/>';
+        if (b) s += '<rect x="' + x + '" y="' + DY + '" width="' + w + '" height="24" style="fill:url(#f-energy-hatch)"/>';
+        s += '<text class="zh" x="' + (x + w / 2) + '" y="' + (DY + 16) + '" text-anchor="middle" style="font-size:11.5px;fill:var(' + (b ? '--mute' : '--ink') + ')">' + DIV[k].zh + '</text>';
+        DIV[k].pins.forEach((p, i) => {
+          const px = x + w + 12 + i * 40;
+          s += '<line x1="' + (x + w) + '" y1="' + (DY + 12) + '" x2="' + (px - 4) + '" y2="' + (DY + 12) + '" style="stroke:var(--rule);stroke-width:1"/>';
+          s += pin(p, px, DY + 12);
+        });
+      }
+    } else {
+      // 三条通道随时间的堆叠占比
+      const X0 = 60, X1 = 512, Y0 = 206, Y1 = 322, N = 90;
+      const X = tt => X0 + (X1 - X0) * tt / 180, Yv = f => Y1 - (Y1 - Y0) * f;
+      let pPC = '', pGL = '', pAE = '';
+      const top1 = [], top2 = [];
+      for (let i = 0; i <= N; i++) { const tt = 180 * i / N, q = shares(tt); top1.push([X(tt), Yv(q.pc)]); top2.push([X(tt), Yv(q.pc + q.gly)]); }
+      const poly = (a, b) => a.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') + ' ' + b.slice().reverse().map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+      const base = top1.map(p => [p[0], Y1]), roof = top1.map(p => [p[0], Y0]);
+      pPC = poly(base, top1); pGL = poly(top1, top2); pAE = poly(top2, roof);
+      s += '<polygon points="' + pPC + '" style="fill:var(--acc);fill-opacity:.42"/>';
+      s += '<polygon points="' + pGL + '" style="fill:var(--hbd);fill-opacity:.35"/>';
+      s += '<polygon points="' + pAE + '" style="fill:var(--hfl);fill-opacity:.32"/>';
+      s += '<rect x="' + X0 + '" y="' + Y0 + '" width="' + (X1 - X0) + '" height="' + (Y1 - Y0) + '" style="fill:none;stroke:var(--rule);stroke-width:1"/>';
+      // 刻度
+      [[0, '0'], [10, '10 s'], [60, '1 min'], [120, '2 min'], [180, '3 min']].forEach(a => {
+        s += '<line x1="' + X(a[0]) + '" y1="' + Y1 + '" x2="' + X(a[0]) + '" y2="' + (Y1 + 4) + '" style="stroke:var(--mute);stroke-width:1"/>';
+        s += '<text class="mono" x="' + X(a[0]) + '" y="' + (Y1 + 16) + '" text-anchor="' + (a[0] === 180 ? 'end' : a[0] === 0 ? 'start' : 'middle') + '">' + a[1] + '</text>';
+      });
+      [0, 50, 100].forEach(v => { s += '<text class="mono" x="' + (X0 - 6) + '" y="' + (Yv(v / 100) + 4) + '" text-anchor="end">' + v + '%</text>'; });
+      // 通道名
+      s += '<text class="zh" x="' + (X(1.5)) + '" y="' + (Y1 - 8) + '" style="fill:var(--ink);font-size:11px">磷酸肌酸</text>';
+      s += '<text class="zh" x="' + X(34) + '" y="' + Yv(0.42) + '" style="fill:var(--ink)">无氧糖酵解（产乳酸）</text>';
+      s += '<text class="zh" x="' + X(128) + '" y="' + Yv(0.55) + '" style="fill:var(--ink)">有氧线</text>';
+      // 时间光标
+      const cx = X(t);
+      s += '<line x1="' + cx + '" y1="' + Y0 + '" x2="' + cx + '" y2="' + Y1 + '" style="stroke:var(--acc);stroke-width:1.4"/>';
+      s += '<circle cx="' + cx + '" cy="' + Yv(sh.pc).toFixed(1) + '" r="3.5" style="fill:var(--acc)"/>';
+      s += '<circle cx="' + cx + '" cy="' + Yv(sh.pc + sh.gly).toFixed(1) + '" r="3.5" style="fill:var(--hbd)"/>';
+      s += '<text class="mono" x="' + (t > 150 ? cx - 5 : cx + 5) + '" y="' + (Y0 + 14) + '" text-anchor="' + (t > 150 ? 'end' : 'start') + '" style="fill:var(--ink)">' + fmtT(t) + '</text>';
+      s += '<text class="mono" x="24" y="' + (Y0 - 12) + '">上面一行：红 = 无氧糖酵解的份额，绿 = 有氧线的份额</text>';
+    }
+    G.innerHTML = s;
+    readout(E, sh);
+  }
+  const fmtT = tt => { const m = Math.floor(tt / 60), sec = Math.round(tt % 60); return m + ':' + (sec < 10 ? '0' : '') + sec; };
+  const pct = f => Math.round(f * 100) + '%';
+  const NAMEZH = k => STEPS[k].zh;
+  function readout(E, sh) {
+    const ro = $('ro');
+    if (view === 'b') {
+      const lead = sh.pc >= sh.gly && sh.pc >= sh.aer ? '磷酸肌酸' : sh.gly >= sh.aer ? '无氧糖酵解' : '有氧线';
+      ro.innerHTML = 't = ' + fmtT(t) + ' · 磷酸肌酸 ' + pct(sh.pc) + ' · 无氧糖酵解 ' + pct(sh.gly) + ' · 有氧 ' + pct(sh.aer) + ' · 现在主要靠' + lead +
+        '<span>磷酸肌酸约撑 10 秒，无氧糖酵解撑 1–2 分钟（产乳酸），之后主要靠有氧线（常见估值；占比曲线是示意）</span>' +
+        '<span>乳酸在糖酵解通量高时形成，可以被别的组织拿去用，不是"缺氧产生的废物"</span>';
+      return;
+    }
+    if (!off.size) {
+      ro.innerHTML = '全部插着 · 每个葡萄糖约得 30–32 ATP（常见估值）· 脂肪酸线可走' +
+        '<span>点一个参数接口把它拔掉，看哪几步被卡住；同一个接口挂在几步上就会出现几次</span>';
+      return;
+    }
+    const names = [...off].map(p => PIN[p][0]).join('、');
+    const blk = ORDER.filter(k => E.st[k] === 'blocked').map(NAMEZH), stv = ORDER.filter(k => E.st[k] === 'starved').map(NAMEZH);
+    const dvb = Object.keys(DIV).filter(k => E.dv[k] === 'blocked').map(k => DIV[k].zh);
+    let h = '拔掉：' + names + ' · 直接卡住：' + (blk.length ? blk.join('、') : '无') + (stv.length ? ' · 下游没料：' + stv.join('、') : '') + (dvb.length ? ' · 分裂线：' + dvb.join('、') : '');
+    h += '<span>葡萄糖：' + (E.glucose === 31 ? '全通，约 30–32 ATP' : E.glucose === 2 ? '只剩糖酵解的 2 ATP' : '糖酵解也停了，0') + ' · 脂肪酸：' + (E.fat ? '可走（三羧酸循环还能从 β 氧化进料）' : '断') + '（示意）</span>';
+    const roles = [...off].map(p => PIN[p][0] + '：' + PIN[p][1]);
+    h += '<span>' + roles.join('；') + '</span>';
+    if (off.has('Fe') || off.has('Mg')) h += '<span>铁、镁两条线都用：分裂所需的 ATP 和 GTP 就是发电线的产出，所以缺铁、缺镁可能同时表现为乏力和修复慢</span>';
+    ro.innerHTML = h;
+  }
+  function ui() {
+    $('va').classList.toggle('on', view === 'a'); $('vb').classList.toggle('on', view === 'b');
+    $('reset').disabled = view !== 'a';
+    $('play').textContent = playing ? '暂停' : (t >= 180 ? '重播：0 → 3 分钟' : '播放：0 → 3 分钟');
+    $('t').value = Math.round(t); $('t-v').textContent = fmtT(t);
+  }
+  function refresh() { ui(); render(); }
+
+  /* ---------- 操作 ---------- */
+  function frame(ts) {
+    if (!playing) return;
+    const dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts;
+    t = Math.min(180, t + dt * 20);            // 3 分钟用 9 秒播完
+    if (t >= 180) playing = false;
+    refresh();
+    if (playing) requestAnimationFrame(frame);
+  }
+  $('va').onclick = () => { view = 'a'; playing = false; refresh(); };
+  $('vb').onclick = () => { view = 'b'; refresh(); };
+  $('reset').onclick = () => { off.clear(); refresh(); };
+  $('play').onclick = () => {
+    if (playing) { playing = false; refresh(); return; }
+    view = 'b'; if (t >= 180) t = 0;
+    if (reduce) { t = Math.min(180, t + 30); refresh(); return; }   // 减少动态：每按一次前进 30 秒
+    playing = true; last = 0; refresh(); requestAnimationFrame(frame);
+  };
+  $('t').oninput = e => { t = +e.target.value; playing = false; view = 'b'; refresh(); };
+  svg.addEventListener('click', e => {
+    const g = e.target && e.target.closest ? e.target.closest('[data-k]') : null;
+    if (!g || view !== 'a') return;
+    const k = g.getAttribute('data-k');
+    if (off.has(k)) off.delete(k); else off.add(k);
+    refresh();
+  });
+  svg.addEventListener('mouseover', e => {
+    const g = e.target && e.target.closest ? e.target.closest('[data-k]') : null, k = g ? g.getAttribute('data-k') : null;
+    if (k !== hover && view === 'a') { hover = k; render(); }
+  });
+  svg.addEventListener('mouseleave', () => { if (hover) { hover = null; render(); } });
+
+  refresh();
+}
+</script>
+</figure>
+<h2 id="发电主线从食物到-atp">发电主线：从食物到 ATP</h2>
+<pre class="txt"><code>glycolysis(葡萄糖 C6)  -&gt; 2 丙酮酸 C3 + 2 ATP + 2 NADH       [胞质, 需 镁]
+PDH(丙酮酸)            -&gt; 乙酰CoA C2 + CO₂ + NADH              [需 B1, B2, B3, B5]
+beta_ox(脂肪酸 Cn)     -&gt; 每轮切下一个 乙酰CoA C2              [需 肉碱 运进线粒体, B2, B3]
+TCA(乙酰CoA)           -&gt; 2 CO₂ + 3 NADH + 1 FADH₂ + 1 GTP
+ETC(NADH, FADH₂, O₂)   -&gt; H₂O + 膜两侧质子浓度差               [需 铁(细胞色素/铁硫簇), 铜, CoQ10]
+ATP_synthase(质子回流) -&gt; ADP + Pi =&gt; ATP                      [ATP 实际以 Mg-ATP 形式工作]</code></pre>
+<p>PDH 是丙酮酸脱氢那一步，beta_ox 是脂肪酸的 β 氧化，TCA 是三羧酸循环，ETC 是电子传递链。“碳链”就在这条线上：葡萄糖和脂肪酸最终都被切成 2 个碳的乙酰CoA，进入三羧酸循环拆成 CO₂；剥下来的电子装进 NADH，交给氧气生成水，过程中泵出的质子回流推动 ATP 合酶转动造 ATP。一个葡萄糖约得 30–32 ATP（常见估值）。废物输出是 CO₂、H₂O 和热量。</p>
+<p>微量营养素的挂点：B1、B5 主要在丙酮酸脱氢那一步；B2 变成 FAD、B3 变成 NAD，整条线搬电子都要用；铁在细胞色素、铁硫簇里（也负责血红蛋白运氧）；铜在细胞色素c氧化酶；CoQ10 在电子传递链；肉碱负责把脂肪酸运进线粒体；镁让 ATP 以 Mg-ATP 形式工作；电子传递链会漏出少量自由基（ROS），硒（谷胱甘肽过氧化物酶）参与清理。</p>
+<p>原页这一节的三张图放在下面：发电流程图（左侧输入，右侧肌纤维内的处理步骤）；肌纤维 → 放大的线粒体（嵴上的 ATP 合酶）→ 放大的肌节；肱二头肌屈肘，放大镜里是肌原纤维之间的线粒体。都是示意，比例和数量不真实（真实肌纤维里的线粒体密得多）。</p>
+<figure class="orig"><img src="../orig/energy-power.svg" alt="发电流程图" loading="lazy"><figcaption>原图：发电流程图　·　来自「人体输入输出：肌肉供能与细胞分裂」</figcaption></figure>
+<figure class="orig"><img src="../orig/energy-fiber.svg" alt="肌纤维 → 线粒体 → 肌节" loading="lazy"><figcaption>原图：肌纤维 → 线粒体 → 肌节　·　来自「人体输入输出：肌肉供能与细胞分裂」</figcaption></figure>
+<figure class="orig"><img src="../orig/energy-biceps.svg" alt="肱二头肌与线粒体" loading="lazy"><figcaption>原图：肱二头肌与线粒体　·　来自「人体输入输出：肌肉供能与细胞分裂」</figcaption></figure>
+<p>糖酵解在细胞质里进行，丙酮酸进线粒体再氧化；脂肪酸和部分氨基酸也从不同入口进到这条线。高强度活动时糖酵解很快，乳酸就在糖酵解通量高的时候形成，它可以被别的组织拿去用或再转化，不是”缺氧产生的废物”。</p>
+<p>碳骨架不是随便互换的，记三句。偶数碳脂肪酸在人体里通常不能净生成葡萄糖，因为它们只切出乙酰CoA；甘油和奇数碳脂肪酸（经丙酰CoA）可以给糖异生提供碳。氨基酸脱氨后的碳骨架可以进糖异生、酮体生成或别的途径，看是哪种氨基酸、身体处在什么状态（多余氨基酸被分解当能量，走的就是这条路，见<a href="protein.html">蛋白质合成</a>）。丙二酰CoA 这类信号调节脂肪酸进线粒体，进食、运动、能量状态会让燃料比例动态变化，但不是”碳水一多，脂肪燃烧就在分子层面被锁死”那么绝对。</p>
+<h2 id="肌肉端收缩放松和三条供能通道">肌肉端：收缩、放松和三条供能通道</h2>
+<p>肌肉是 ATP 的最终用户。肌球蛋白头水解 ATP 拉动肌动蛋白做功，Ca²⁺ 触发收缩；放松也耗 ATP，因为钙泵要把 Ca²⁺ 收回。</p>
+<p>两种蛋白的结构：肌动蛋白的单体是球形的 G-actin，聚合成双螺旋的纤维状 F-actin，构成细肌丝；细肌丝上还有原肌球蛋白和肌钙蛋白复合物，负责盖住或露出结合位点。肌球蛋白两条重链缠成二聚体，整体共六条链（两条重链加四条轻链；原文写作”由两条重链和四条轻链构成的二聚体”，这里改正），组成粗肌丝；头部有 ATP 水解酶活性和肌动蛋白结合位点。</p>
+<p>肌丝滑行一次循环五步：</p>
+<pre class="txt"><code>1 钙离子结合：动作电位 → 肌质网放出 Ca²⁺ → Ca²⁺ 结合肌钙蛋白 C → 原肌球蛋白移位，露出肌动蛋白上的结合位点
+2 横桥结合：  头部带着 ADP + Pi，搭上肌动蛋白形成横桥
+3 摆动划水：  放出 Pi 和 ADP → 头部扭转（动力构象改变）→ 细肌丝被拉向肌节中心（Z 盘向内移）
+4 结合解离：  结合一个新 ATP → 头部从肌动蛋白上松开
+5 ATP 水解：  ATP → ADP + Pi，头部复位，回到第 2 步</code></pre>
+<p>所以 ATP 在第 4 步的作用是”松手”，不是”用力”；用力的那一下靠的是第 5 步预先存进头部的能量。这也解释了放松为什么要钱：没有 ATP，头部松不开，钙也泵不回去（补写）。</p>
+<p>肌肉有三个按时间尺度排开的供能通道：磷酸肌酸约撑 10 秒，无氧糖酵解撑 1–2 分钟（产乳酸），之后主要靠有氧线（这些秒数是常见估值）。</p>
+<p>红肌和白肌的比例是天生的底子。多数骨骼肌在数量上接近 I 型（红）与 II 型（白）各占一半，但个体差异极大：“同一个部位，有人天生 30% 红肌，有人天生 70%。这是基因定的底子，也是为什么有人天生适合长跑、有人天生适合短跑。”</p>
+<p>训练给的适应分两类：耐力训练促进线粒体相关的适应；抗阻训练主要是神经、肌肉和结缔组织的适应。具体怎么安排见<a href="training.html">训练与体测</a>。</p>
+<h2 id="分裂线原料瓶颈在-dna-复制">分裂线：原料瓶颈在 DNA 复制</h2>
+<p>成熟肌纤维是多核细胞，已永久退出细胞周期，不再分裂。肌肉修复和增粗靠贴在肌纤维表面的卫星细胞：平时休眠，被训练的机械张力和微损伤唤醒后分裂，一部分融合进肌纤维补充细胞核，一部分回到休眠作储备。肌纤维变粗主要靠塞进更多收缩蛋白，不是数量增加。</p>
+<pre class="txt"><code>G1 期长大     需要 氨基酸
+S 期复制 DNA  胸腺嘧啶 &lt;- 一碳单位        [叶酸, B12]
+              核糖核苷酸 -&gt; 脱氧核糖核苷酸 [铁：核糖核苷酸还原酶]
+              DNA 聚合酶                  [锌, 镁]；锌指转录因子 [锌]
+M 期分离      纺锤体微管反复组装、拆解      [耗 GTP]</code></pre>
+<p>分裂的瓶颈在 DNA 复制。叶酸和 B12 提供一碳单位，合成胸腺嘧啶要用，缺乏时分裂最快的细胞先出问题（如巨幼细胞性贫血）；铁是核糖核苷酸还原酶的辅因子，把造 RNA 的原料改成造 DNA 的原料；锌用于 DNA 聚合酶和大量锌指转录因子；镁是聚合酶辅因子；纺锤体微管反复组装、拆解要消耗 GTP；G1 期细胞长大需要氨基酸。</p>
+<p>原页这一节的两张图放在下面：分裂流程图（营养输入指向各自起作用的步骤）和 DNA 复制叉加分裂后期的细胞。图里把 S 期（DNA 复制）和 M 期（纺锤体分离）放在一起，只是为了一张图看全；时间上是先复制、后分离。</p>
+<figure class="orig"><img src="../orig/energy-division.svg" alt="分裂流程图" loading="lazy"><figcaption>原图：分裂流程图　·　来自「人体输入输出：肌肉供能与细胞分裂」</figcaption></figure>
+<figure class="orig"><img src="../orig/energy-dna.svg" alt="DNA 复制与有丝分裂" loading="lazy"><figcaption>原图：DNA 复制与有丝分裂　·　来自「人体输入输出：肌肉供能与细胞分裂」</figcaption></figure>
+<p>放大一点看：细胞是动植物结构和功能的基本单元，分化成组织，组织构成器官；但身体里还有细胞外基质这类非细胞成分，它也是组成部分。多数体细胞靠有丝分裂增殖，生殖细胞的形成靠减数分裂。不同组织更新快慢相差很大，复制、分离、分裂都受细胞周期检查点和一串蛋白信号管着。叶酸、B12、铁、锌各自在上面那张表里的位置起作用，这是”它在哪一步被用到”，不是”补了它就能清除突变或直接控制分裂”。</p>
+<h2 id="两条线的交叉与时间">两条线的交叉与时间</h2>
+<p>铁和镁两条线都要用；分裂所需的 ATP 和 GTP 就是发电线的产出。所以缺铁、缺镁可能同时表现为乏力和修复慢。</p>
+<p>在肌肉内部，运动和生长是错开的。运动时 ATP 大量消耗，能量传感器 AMPK 被激活并压住 mTOR（启动蛋白合成和细胞生长的总开关），“收缩的那段时间肌肉在花能量，不在造东西”。停下后 AMPK 回落、mTOR 抬头，蛋白质合成上升并持续一两天；卫星细胞增殖大约在训练后 1–3 天达到高峰（常见估值）。也就是”运动阶段负责发信号和消耗，恢复期负责施工”，氨基酸以及叶酸、锌、铁等分裂原料主要在这个窗口被用掉。</p>
+<pre class="txt"><code>训练中   AMPK ↑ → mTOR ↓   花 ATP、发信号，不造东西
+恢复期   AMPK ↓ → mTOR ↑   蛋白质合成升高，持续一两天
+1–3 天   卫星细胞增殖到高峰  吃掉氨基酸、叶酸、锌、铁</code></pre>
+<p>放到全身就是同时发生的：运动时骨髓仍在持续造红细胞，肠道上皮、皮肤基底层也在不断分裂；只是剧烈运动时血流和能量优先供给肌肉和心肺。</p>
+<h2 id="参数接口离子和维生素的化学身份证">参数接口：离子和维生素的化学身份证</h2>
+<p>上面挂在各步骤上的”参数”，按化学身份分两大类：无机离子，和维生素。</p>
+<p>无机离子（Na⁺、K⁺、Ca²⁺、Mg²⁺、Cl⁻）在水里完全解离，本质上是无机电解质；但在细胞里，同一个离子游离着和被配体抓住，是两种不同的东西。游离时它是水合离子，管的是物理化学环境：决定细胞内外渗透压和酸碱缓冲（HCO₃⁻/H₂CO₃），通过离子通道跨膜流动形成静息电位和动作电位，游离 Ca²⁺ 的浓度波动本身就是信号（第二信使，肌肉收缩的第 1 步就是它）。原文在动作电位后面括注”（Na⁺/K⁺ 泵）“，这里改正：动作电位靠的是离子通道的开关，钠钾泵负责平时把浓度梯度维持住。被抓住时它是配位中心，和蛋白质或卟啉环这类有机配体用配位键结合，不再自由解离：铁硫簇在呼吸链复合物里转移电子（就是 ETC 那一步的铁），锌指蛋白里 Zn²⁺ 和半胱氨酸、组氨酸配位、撑住蛋白的三维形状。原文把血红素里 Fe²⁺ 运氧也列在”催化活性中心”下面，这里改正：运氧是结合和运输，不是催化，它属于”配合物”这一类，但不算催化中心。总结原话：“游离的无机离子充当电解质，维持细胞的物理化学环境与电生理基础；而当这些离子与有机配体结合形成配合物时，其性质已由简单的导电离子转化为具备特殊生物催化与结构功能的分子机器成分。”一句话记：离子游离时是电解质，与配体结合后变成分子机器的零件。</p>
+<p>维生素按人体营养功能划分，不是一个化学结构家族；A、B、C、D、E、K 是历史命名，字母顺序不表示结构或作用相近。从有机化学看，它们跨了醇、醛、酸、固醇、醌好几种完全不同的官能团，维生素 C 是个小分子，B12 却含配位结合的钴。下面这张表只记”长什么样”和”挂在哪一步”，作用细节回到上面的流水线。</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>维生素</th>
+<th>化学身份</th>
+<th>分子式</th>
+<th>挂在哪一步</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A（视黄醇）</td>
+<td>不饱和一元醇：β-紫罗兰酮环 + 带四个双键的类异戊二烯侧链</td>
+<td>C₂₀H₃₀O</td>
+<td>不在供能线上；视黄醛才是视觉光转导里的光敏发色团</td>
+</tr>
+<tr class="even">
+<td>D3（胆钙化醇）</td>
+<td>开环类固醇，活性代谢物结合维生素D受体、调控基因表达</td>
+<td>C₂₇H₄₄O</td>
+<td>不在供能线上；镁参与维生素D代谢，光照那条线见<a href="rhythm.html">节律</a></td>
+</tr>
+<tr class="odd">
+<td>E（α-生育酚）</td>
+<td>酚类：苯并二氢吡喃环 + 饱和 16 碳侧链，环上酚羟基供氢抵御自由基</td>
+<td>C₂₉H₅₀O₂</td>
+<td>不挂在某一步上，守在细胞膜里，保护膜中的多不饱和脂肪酸</td>
+</tr>
+<tr class="even">
+<td>K1（叶绿醌）</td>
+<td>萘醌衍生物，K1、K2 共享萘醌核心、侧链不同</td>
+<td>C₃₁H₄₆O₂</td>
+<td>不在供能线上；参与若干蛋白质的羧化</td>
+</tr>
+<tr class="odd">
+<td>B1（硫胺素）</td>
+<td>嘧啶环 + 噻唑环</td>
+<td>—</td>
+<td>丙酮酸脱氢（PDH）</td>
+</tr>
+<tr class="even">
+<td>B2（核黄素）</td>
+<td>异咯嗪三环系统</td>
+<td>—</td>
+<td>变成 FAD：PDH、β 氧化、TCA、电子传递链，整条线搬电子</td>
+</tr>
+<tr class="odd">
+<td>B3（烟酸）</td>
+<td>吡啶衍生物（吡啶-3-羧酸）</td>
+<td>—</td>
+<td>变成 NAD：同上，整条线搬电子</td>
+</tr>
+<tr class="even">
+<td>B5</td>
+<td>（结构页没写）</td>
+<td>—</td>
+<td>丙酮酸脱氢（PDH）</td>
+</tr>
+<tr class="odd">
+<td>B12（钴胺素）</td>
+<td>咕啉环，中心结合钴离子</td>
+<td>—</td>
+<td>分裂线：一碳单位，合成胸腺嘧啶</td>
+</tr>
+<tr class="even">
+<td>叶酸</td>
+<td>（结构页没写）</td>
+<td>—</td>
+<td>分裂线：一碳单位，合成胸腺嘧啶</td>
+</tr>
+<tr class="odd">
+<td>C（抗坏血酸）</td>
+<td>己糖衍生物，类似葡萄糖的六碳结构，含烯二醇基团，可作还原剂</td>
+<td>C₆H₈O₆</td>
+<td>不在这两条线上；剂量和吸收见<a href="curve.html">效益曲线</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>B 族原文的评价是”极其杂乱的群体，结构差异巨大”，表里四种就够看出来。</p>
+<p>维生素 E 那一格，原来还有一句关于鸡蛋的说法。原文（原话已找不回，这是从改写版的否定句反推的大意）：鸡蛋含维生素E，蛋黄的脂质结构让其中的维生素E比片剂更易吸收。审核：鸡蛋确实含维生素E，但含量随饲料和产品变；脂溶性维生素和同餐脂肪一起吃吸收更好，这个方向是对的（补写），可”蛋黄里的 E 一定比片剂更易吸收”没有找到对应数据（待查）。</p>
+<p>类胡萝卜素那一格（β-胡萝卜素可以在体内转成维生素A）原来有一页叫”转运蛋白的特异性”。原文（同样是从现存版本反推的大意）：转运蛋白有特异性，人体只吸收固定的 6 至 7 种类胡萝卜素，其余排出。审核：“转运蛋白参与类胡萝卜素的摄取和运输”这个方向成立，但人体能从食物吸收的类胡萝卜素不止固定几种，吸收多少主要看食物基质、烹饪、同餐脂肪、肠道消化和个体差异，少数几种常见类胡萝卜素也不能说覆盖了全部需求。食物基质和烹饪怎么影响吸收，见<a href="plants.html">植物结构与加工</a>。</p>
+<p>几条证据边界，挂在参数接口上一起记。叶酸和 B12 参与一碳代谢和同型半胱氨酸代谢，缺乏时补上能改善相关生化指标，但营养充足的人额外补，不等于临床疾病风险一定降低。镁参与多种酶反应，也和维生素D代谢有关，但这不等于每个人额外补镁都会”激活”维生素D。维生素K参与骨骼和血管相关蛋白的羧化，但补 K2 不能简单说成把血钙”导入骨骼”、必然防止血管钙化。大蒜里有含硫化合物，研究中也有大蒜来源的硫胺素衍生物；“日常大蒜和 B1 同吃能显著提高利用度”要对应剂量和人体研究才能下结论（待查）。</p>
+<blockquote class="src"><p>原笔记（11 篇）：人体输入输出：肌肉供能与细胞分裂、线粒体、碳骨架互转、细胞分裂、肌动蛋白与肌球蛋白的收缩机制、快缩型肌纤维（原稿）、代谢辅助与酶激活类（原稿）、转运蛋白的特异性（原稿）、无机离子与电解质、维生素的结构、作用与证据边界、维生素E 这几篇改写前的原稿已找不回，按现在的版本写：线粒体、碳骨架互转、细胞分裂、维生素E（“代谢辅助与酶激活类”“转运蛋白的特异性”虽在归档原稿里，但 11-17 又改过，也已是改写后的句式，按其中的内容正面重写）</p>
+</blockquote>
+</article>
+<nav class="pn"><a href="protein.html"><span>← 06</span>蛋白质合成：按配方装配</a><a class="n" href="curve.html"><span>08 →</span>效益曲线：维生素C、草酸、尿酸与嘌呤</a></nav>
+</main>
+</body>
+</html>

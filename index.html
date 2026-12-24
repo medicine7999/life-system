@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生活系统尺度大图</title>
+<meta name="claude:search" content="纯黑底的生活系统大图：左边植物、右边人体，中间是加工和贴着身体的那一层，从上到下按分子、细胞器、细胞、组织、器官、整体排成六层。每个圆是一个分子或结构，分子下面写着化学式；点开看它的作用、原子组成和连着谁，拖动会带着相连的圆一起动。下面有光合作用与呼吸作用的镜像式、植物细胞与人体细胞的对照图和全部讲解页。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0a;--panel:#0e0e0d;--panel2:#181817;--line:#2a2a28;--ink:#e6dfcc;--mute:#8f8b80;--faint:#55534d;--acc:#b1a6ff;
+--mol:#e3b15f;--org:#6fc3d6;--cell:#93c47d;--tis:#e08a72;--sys:#b1a6ff;--all:#d9d2bf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","PingFang SC","Hiragino Sans",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1440px;margin:0 auto;padding:0 max(16px,2vw)}
+header{padding:48px 0 14px}
+h1{font:700 clamp(32px,5vw,50px)/1.05 "Noto Sans SC",sans-serif;margin:0 0 14px}
+h1 small{font:400 .4em Silkscreen,monospace;color:var(--mute);margin-left:12px;vertical-align:middle}
+.lead{color:var(--mute);margin:0;max-width:52em}
+.lead q{color:var(--ink)}
+.map{position:relative;background:var(--panel);border:1px solid var(--line);margin:20px 0 0;overflow-x:auto;user-select:none;-webkit-user-select:none}
+.map svg{display:block;width:100%;min-width:1100px;height:auto}
+.hint{font-size:13px;color:var(--faint);margin:8px 0 0}
+.bd{fill:var(--c);fill-opacity:.035}
+.bdl{font:600 15px "Noto Sans SC",sans-serif;fill:var(--c)}
+.ch{font:500 15px "Noto Sans SC",sans-serif;fill:var(--mute)}
+.lk{stroke:#34332f;stroke-width:1;fill:none;transition:stroke .15s,opacity .15s}
+.ll{font:11.5px "Noto Sans SC",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round;pointer-events:none;opacity:0}
+.nd{cursor:pointer;transition:opacity .15s}
+.nd.dr{cursor:grabbing}
+.nd circle{fill:var(--c);fill-opacity:.15;stroke:var(--c);stroke-width:1.5;transition:fill-opacity .15s,stroke-width .15s}
+.nd.g circle{stroke-dasharray:3 3}
+.nm{font:500 13px "Noto Sans SC",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.fm{font:11px "JetBrains Mono",monospace;fill:var(--c);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.nd:hover circle,.nd:focus-visible circle,.nd.me circle{fill-opacity:.4;stroke-width:2.6}
+.nd:focus{outline:none}
+svg.hov .nd,svg.hov .lk{opacity:.14}
+svg.hov .on{opacity:1!important}
+svg.hov .lk.on{stroke:var(--ink)}
+svg.hov .ll.on{opacity:1}
+section{border-top:1px solid var(--line);padding:40px 0}
+h2{margin:0 0 8px;font:700 clamp(22px,3vw,28px)/1.25 "Noto Sans SC",sans-serif}
+.sub{color:var(--mute);margin:0 0 20px;max-width:52em}
+.eq{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.eq div{background:var(--panel);border:1px solid var(--line);padding:18px 20px}
+.eq b{display:block;font:600 14px "Noto Sans SC",sans-serif;color:var(--c);margin-bottom:6px}
+.eq p{margin:0;font:600 clamp(17px,2.2vw,24px)/1.4 "JetBrains Mono",monospace;color:var(--ink);overflow-wrap:anywhere}
+.eq small{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px 22px;list-style:none;margin:0;padding:0}
+.pages li{border-bottom:1px solid var(--line);padding:10px 0}
+.pages a{text-decoration:none;font-size:16px}
+.pages a:hover{color:var(--acc)}
+.dots{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.dots i{font:normal 12px "Noto Sans SC",sans-serif;color:#0a0a0a;background:var(--c);padding:1px 7px;border-radius:9px}
+.qs{margin:0;padding-left:1.4em;line-height:1.9}
+.qs+p{color:var(--mute);font-size:14.5px}
+.foot{display:flex;flex-wrap:wrap;gap:10px 26px;color:var(--mute);font-size:14.5px;padding:26px 0 120px;border-top:1px solid var(--line)}
+.foot a{color:var(--ink)}
+#dw{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(760px,calc(100% - 24px));max-height:46vh;overflow:auto;background:#121211;border:1px solid var(--line);border-top:3px solid var(--c);padding:16px 20px 18px;box-shadow:0 10px 40px #000a;z-index:5}
+#dw[hidden]{display:none}
+#dw .tg{font-size:13px;color:var(--mute)}
+#dw h3{margin:2px 0 0;font:700 24px/1.3 "Noto Sans SC",sans-serif;padding-right:48px}
+#dw .f{font:600 18px "JetBrains Mono",monospace;color:var(--c);margin:2px 0 0;overflow-wrap:anywhere}
+#dw svg{display:block;margin:8px 0 2px;max-width:100%}
+#dw .el{font-size:13px;color:var(--mute);margin:0}
+#dw .core{margin:10px 0 8px}
+#dw .gx{font-size:13.5px;color:var(--mute);margin:0 0 8px}
+#dw .rel{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+#dw .rel button{font:14px "Noto Sans SC",sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);padding:6px 10px;min-height:36px;cursor:pointer}
+#dw .rel button span{color:var(--mute)}
+#dw .rel button:hover,#dw .rel button:focus-visible{border-color:var(--acc);outline:none}
+#dw .pg{font-size:14.5px;margin:0}
+#dw .pg a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--faint);margin-right:14px}
+#x{position:absolute;top:8px;right:8px;width:44px;height:44px;background:none;border:0;color:var(--mute);font-size:24px;cursor:pointer}
+#x:focus-visible,.nd:focus-visible circle{outline:2px solid var(--acc)}
+@media (max-width:700px){.eq{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>生活系统<small>SCALE MAP</small></h1>
+<p class="lead">你在"不同观测尺度下的材料理解"里写过：<q>生活用品与人体内的生物化学，看似对象不同，其实是从不同尺度理解物质</q>，两者共享"组成、结构、性质、功能"这条理解路径。这张图就照这句话排：左边植物，右边人体，中间是加工和贴着身体的那一层；从上到下是分子、细胞器、细胞、组织、器官、整体。</p>
+<div class="map" id="map"><svg id="g" viewBox="0 0 1400 810" role="img" aria-label="植物与人体按六个尺度排开的关系图，可以点开、拖动"></svg></div>
+<p class="hint">点一个圆看它是什么、由哪些原子组成、连着谁；拖动时连着的圆会被拉着走，松手回到原位。虚线圈是笔记里还没有专门写、这里补的通识。窄屏可以左右滑动图。</p>
+</header>
+
+<section id="mirror">
+<h2>同一条式子，正着走是植物，倒着走是身体</h2>
+<p class="sub">整张图最中间那个圆是葡萄糖：叶绿体用光把碳装进去，线粒体用氧把它拆开、把能量存进 ATP。植物细胞自己也有线粒体，造出的糖一样要烧。</p>
+<div class="eq">
+<div style="--c:var(--cell)"><b>叶绿体 · 光合作用</b><p>6CO₂ + 6H₂O + 光 → C₆H₁₂O₆ + 6O₂</p><small>中心是镁的卟啉环（叶绿素）吸光</small></div>
+<div style="--c:var(--tis)"><b>线粒体 · 呼吸作用</b><p>C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 约 30 ATP</p><small>中心是铁的卟啉环（血红素）运氧</small></div>
+</div>
+</section>
+
+<section id="cellsec">
+<h2>两个细胞放在一起看</h2>
+<p class="sub">植物细胞比人体细胞多出细胞壁、大液泡和叶绿体，这三样正好是吃植物时营养从哪来、加工在改什么的答案。点细胞器，和上面大图里同一个圆联动。</p>
+<style>
+#cells{margin:0}
+#cells svg{display:block;width:100%;height:auto;font-family:"Noto Sans SC","PingFang SC",sans-serif}
+#cells .ttl{font-size:16px;font-weight:500;fill:#e6dfcc}
+#cells .lb{font-size:14px;fill:#e6dfcc}
+#cells .sm{font-size:13px;fill:#8f8b80}
+#cells .ld{stroke:#8f8b80;stroke-width:1;fill:none}
+#cells .org{cursor:pointer;transition:opacity .15s,filter .15s}
+#cells .org .sh{transition:stroke-width .15s,fill-opacity .15s}
+#cells .org:hover .sh,#cells .org:focus-visible .sh,#cells .org.on .sh{stroke:#e6dfcc;stroke-width:2.4;fill-opacity:.85}
+#cells .org:hover .lb,#cells .org.on .lb{fill:#b1a6ff}
+#cells .org:focus{outline:none}
+#cells .org:focus-visible{outline:2px solid #b1a6ff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){#cells .org,#cells .org .sh{transition:none}}
+</style>
+<figure id="cells">
+<svg viewBox="0 0 1000 440" role="img" aria-label="植物细胞和人体细胞对照，细胞器可以点">
+<text class="ttl" x="40" y="34">植物细胞：有壁、有大液泡、有叶绿体</text>
+<text class="ttl" x="525" y="34">人体细胞：没有壁，靠膜上的门挑分子进出</text>
+
+<!-- 植物细胞 -->
+<g class="org" data-node="pwall" tabindex="0" role="button" aria-label="细胞壁">
+<rect class="sh" x="46" y="70" width="388" height="320" rx="22" fill="#7a9a4a" fill-opacity="0" stroke="#7a9a4a" stroke-width="12"/>
+<rect x="56" y="80" width="368" height="300" rx="14" fill="none" stroke="#4d6330" stroke-width="1.2"/>
+<path class="ld" d="M60 390 L60 418"/><text class="lb" x="66" y="424">细胞壁</text><text class="sm" x="120" y="424">纤维素砌的外框</text>
+</g>
+<g class="org" data-node="pvac" tabindex="0" role="button" aria-label="液泡">
+<rect class="sh" x="132" y="128" width="208" height="196" rx="64" fill="#6a6fa8" fill-opacity=".28" stroke="#8a8fd0" stroke-width="1.4"/>
+<text class="lb" x="236" y="222" text-anchor="middle">液泡</text>
+<text class="sm" x="236" y="242" text-anchor="middle">糖、钾、维C、草酸</text>
+</g>
+<g class="org" data-node="pchlo" tabindex="0" role="button" aria-label="叶绿体">
+<g class="sh" fill="#5e9a4c" fill-opacity=".55" stroke="#7fc06a" stroke-width="1.2">
+<ellipse cx="96" cy="128" rx="26" ry="14"/><ellipse cx="96" cy="300" rx="26" ry="14"/><ellipse cx="380" cy="116" rx="26" ry="14"/><ellipse cx="170" cy="104" rx="24" ry="13"/>
+</g>
+<g stroke="#bfe3a8" stroke-width="1" opacity=".8">
+<path d="M80 125h12M84 131h12M100 125h12M98 131h12"/><path d="M80 297h12M84 303h12M100 297h12M98 303h12"/><path d="M364 113h12M368 119h12M384 113h12M382 119h12"/><path d="M156 101h11M160 107h11M174 101h11M172 107h11"/>
+</g>
+<text class="lb" x="72" y="166">叶绿体</text>
+</g>
+<g class="org" data-node="pchro" tabindex="0" role="button" aria-label="有色体">
+<ellipse class="sh" cx="388" cy="330" rx="22" ry="13" fill="#e08a3c" fill-opacity=".6" stroke="#f0a35c" stroke-width="1.2"/>
+<text class="lb" x="366" y="362">有色体</text>
+</g>
+<g class="org" data-node="pamy" tabindex="0" role="button" aria-label="淀粉体">
+<ellipse class="sh" cx="286" cy="356" rx="26" ry="15" fill="#d8d2c2" fill-opacity=".18" stroke="#d8d2c2" stroke-width="1.2"/>
+<g fill="#f2eee4"><circle cx="276" cy="352" r="4"/><circle cx="288" cy="360" r="4.5"/><circle cx="298" cy="351" r="3.5"/><circle cx="280" cy="362" r="3"/></g>
+<text class="lb" x="236" y="374" text-anchor="end">淀粉体</text>
+</g>
+<g class="org" data-node="poil" tabindex="0" role="button" aria-label="油体与蛋白体">
+<g class="sh" fill="#e3d15f" fill-opacity=".6" stroke="#e3d15f" stroke-width="1">
+<circle cx="88" cy="214" r="6"/><circle cx="100" cy="224" r="5"/><circle cx="84" cy="230" r="5.5"/><circle cx="102" cy="208" r="4"/><circle cx="96" cy="240" r="4"/>
+</g>
+<text class="lb" x="70" y="264">油体与</text><text class="lb" x="70" y="282">蛋白体</text>
+</g>
+<g class="org" data-node="hnuc" tabindex="0" role="button" aria-label="细胞核">
+<circle class="sh" cx="388" cy="212" r="26" fill="#8f8b80" fill-opacity=".35" stroke="#b5b0a3" stroke-width="1.4"/>
+<circle cx="392" cy="208" r="7" fill="#8f8b80" fill-opacity=".8"/>
+<text class="lb" x="388" y="258" text-anchor="middle">细胞核</text>
+</g>
+<g class="org" data-node="hmito" tabindex="0" role="button" aria-label="线粒体">
+<g class="sh" fill="#c26a3c" fill-opacity=".5" stroke="#e08a5c" stroke-width="1.2">
+<ellipse cx="290" cy="100" rx="18" ry="9"/><ellipse cx="170" cy="352" rx="18" ry="9"/>
+</g>
+<path d="M276 100l4-5 4 10 4-10 4 10 4-10 4 5M156 352l4-5 4 10 4-10 4 10 4-10 4 5" stroke="#f2c0a0" stroke-width="1" fill="none"/>
+<path class="ld" d="M308 100 L330 100"/><text class="lb" x="334" y="96">线粒体</text><text class="sm" x="334" y="112">植物细胞也有</text>
+</g>
+
+<!-- 人体细胞 -->
+<ellipse cx="740" cy="230" rx="212" ry="158" fill="#e6dfcc" fill-opacity=".04" stroke="#e6dfcc" stroke-width="2"/>
+<text class="sm" x="545" y="92">细胞膜</text>
+<g class="org" data-node="htr" tabindex="0" role="button" aria-label="转运蛋白">
+<g class="sh" fill="#6fc3d6" fill-opacity=".55" stroke="#8fd6e6" stroke-width="1.2">
+<rect x="522" y="214" width="16" height="30" rx="3"/>
+<rect x="732" y="58" width="16" height="30" rx="3" transform="rotate(0 740 73)"/>
+<rect x="902" y="104" width="16" height="30" rx="3" transform="rotate(48 910 119)"/>
+<rect x="732" y="374" width="16" height="30" rx="3"/>
+</g>
+<g stroke="#0a0a0a" stroke-width="2"><path d="M530 218v22M740 62v22M740 378v22"/><path d="M904 110l12 18"/></g>
+<path class="ld" d="M522 229 L498 229"/><text class="lb" x="494" y="225" text-anchor="end">转运</text><text class="lb" x="494" y="243" text-anchor="end">蛋白</text>
+</g>
+<g class="org" data-node="hnuc" tabindex="0" role="button" aria-label="细胞核">
+<circle class="sh" cx="720" cy="232" r="54" fill="#8f8b80" fill-opacity=".3" stroke="#b5b0a3" stroke-width="1.4"/>
+<circle cx="732" cy="222" r="14" fill="#8f8b80" fill-opacity=".8"/>
+<text class="lb" x="720" y="272" text-anchor="middle">细胞核</text>
+</g>
+<g class="org" data-node="hmito" tabindex="0" role="button" aria-label="线粒体">
+<g class="sh" fill="#c26a3c" fill-opacity=".5" stroke="#e08a5c" stroke-width="1.2">
+<ellipse cx="608" cy="160" rx="28" ry="13"/><ellipse cx="616" cy="318" rx="28" ry="13"/><ellipse cx="856" cy="168" rx="28" ry="13"/><ellipse cx="848" cy="290" rx="28" ry="13"/>
+</g>
+<path d="M586 160l5-7 6 14 6-14 6 14 6-14 6 14 5-7M594 318l5-7 6 14 6-14 6 14 6-14 6 14 5-7M834 168l5-7 6 14 6-14 6 14 6-14 6 14 5-7M826 290l5-7 6 14 6-14 6 14 6-14 6 14 5-7" stroke="#f2c0a0" stroke-width="1" fill="none"/>
+<text class="lb" x="836" y="146">线粒体</text>
+</g>
+<g class="org" data-node="hribo" tabindex="0" role="button" aria-label="核糖体">
+<g class="sh" fill="#e6dfcc" fill-opacity=".55" stroke="#e6dfcc" stroke-width=".6">
+<circle cx="660" cy="130" r="3.5"/><circle cx="676" cy="122" r="3.5"/><circle cx="690" cy="134" r="3.5"/><circle cx="790" cy="140" r="3.5"/><circle cx="804" cy="128" r="3.5"/><circle cx="790" cy="320" r="3.5"/><circle cx="806" cy="330" r="3.5"/><circle cx="660" cy="350" r="3.5"/><circle cx="644" cy="236" r="3.5"/><circle cx="800" cy="232" r="3.5"/><circle cx="814" cy="244" r="3.5"/>
+</g>
+<path class="ld" d="M680 118 L680 100"/><text class="lb" x="672" y="94" text-anchor="middle">核糖体</text>
+</g>
+<g class="org" data-node="hsarc" tabindex="0" role="button" aria-label="肌节">
+<rect class="sh" x="858" y="368" width="132" height="34" rx="3" fill="#e08a72" fill-opacity=".12" stroke="#e08a72" stroke-width="1.2"/>
+<g stroke="#e08a72" stroke-width="1.6"><path d="M866 370v30M982 370v30"/></g>
+<g stroke="#e6dfcc" stroke-width="1" opacity=".75"><path d="M866 376h44M866 385h44M866 394h44M938 376h44M938 385h44M938 394h44"/></g>
+<g stroke="#c26a3c" stroke-width="3"><path d="M894 380h48M894 390h48"/></g>
+<text class="lb" x="990" y="424" text-anchor="end">肌节（肌细胞才有）</text>
+</g>
+</svg>
+</figure>
+
+</section>
+
+<section id="pages">
+<h2>讲解页</h2>
+<p class="sub">原来的 14 篇讲解页都在这里，内容没动；后面的色块是它在大图里落到了哪几层。</p>
+<ul class="pages" id="pl"></ul>
+</section>
+
+
+<div class="foot"></div>
+</div>
+
+<div id="dw" hidden role="dialog" aria-label="详情"><button id="x" aria-label="关闭">×</button><div id="dc"></div></div>
+
+<script src="data.js"></script>
+<script>
+{
+const D=window.LB,NS='http://www.w3.org/2000/svg',svg=document.getElementById('g');
+const BANDC={mol:'var(--mol)',org:'var(--org)',cell:'var(--cell)',tis:'var(--tis)',sys:'var(--sys)',all:'var(--all)'};
+const BANDN={};D.BANDS.forEach(b=>BANDN[b.k]=b.n);
+const SIDE={p:'植物',b:'加工与进入',h:'人体'};
+const sub=s=>String(s).replace(/(\)|[A-Za-z])(\d+)/g,(m,a,d)=>a+[...d].map(c=>'₀₁₂₃₄₅₆₇₈₉'[c]).join(''));
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+// 节点
+const N=[],by={};
+const rowY={'mol-a':92,'mol-b':192,org:305,cell:415,tis:525,sys:635,all:745};
+for(const rk in D.ROWS){const band=rk.startsWith('mol')?'mol':rk;
+ for(const s of ['p','b','h']){const arr=D.ROWS[rk][s]||[],[x0,x1]=D.COLS[s];
+  arr.forEach((r,i)=>{const n={id:r[0],n:r[1],f:r[2],c:r[3],pg:r[4]||[],g:r[5],fs:r[6],s,band,mol:band==='mol',alt:band==='mol'&&i%2===1,
+   hx:x0+(i+.5)*(x1-x0)/arr.length,hy:rowY[rk],vx:0,vy:0};n.x=n.hx;n.y=n.hy;n.r=n.mol?12:16;N.push(n);by[n.id]=n})}}
+const L=D.EDGES.filter(e=>by[e[0]]&&by[e[1]]).map(e=>{const a=by[e[0]],b=by[e[1]];return{a,b,L:Math.hypot(a.hx-b.hx,a.hy-b.hy),t:e[2]}});
+// 背景层带和列名
+const gb=mk('g',{},svg);
+D.BANDS.forEach(b=>{const g=mk('g',{style:'--c:'+BANDC[b.k]},gb);mk('rect',{class:'bd',x:0,y:b.y0,width:1400,height:b.y1-b.y0},g);mk('line',{x1:0,x2:1400,y1:b.y0,y2:b.y0,stroke:'#1f1f1d'},g);
+ const t=mk('text',{class:'bdl',x:16,y:b.y0+24},g);t.textContent=b.n});
+[['p','植物'],['b','加工与进入'],['h','人体']].forEach(([s,t])=>{const[x0,x1]=D.COLS[s];const e=mk('text',{class:'ch','text-anchor':'middle',x:(x0+x1)/2,y:26},gb);e.textContent=t});
+mk('line',{x1:520,x2:520,y1:40,y2:800,stroke:'#22221f','stroke-dasharray':'2 6'},gb);mk('line',{x1:825,x2:825,y1:40,y2:800,stroke:'#22221f','stroke-dasharray':'2 6'},gb);
+const gl=mk('g',{},svg),gt=mk('g',{},svg),gn=mk('g',{},svg);
+L.forEach(l=>{l.el=mk('path',{class:'lk'},gl);l.tx=mk('text',{class:'ll','text-anchor':'middle'},gt);l.tx.textContent=l.t});
+N.forEach(n=>{const a=mk('g',{class:'nd'+(n.g?' g':''),style:'--c:'+BANDC[n.band],tabindex:0,role:'button','aria-label':n.n},gn);n.el=a;mk('circle',{r:n.r},a);
+ const show=n.fs||(n.f?sub(n.f):'');const up=n.alt;
+ const nm=mk('text',{class:'nm','text-anchor':'middle',y:up?(show?-n.r-20:-n.r-7):n.r+16},a);nm.textContent=n.n;
+ if(n.mol&&show){const fm=mk('text',{class:'fm','text-anchor':'middle',y:up?-n.r-6:n.r+30},a);fm.textContent=n.fs?sub(n.fs):show}});
+const nb=new Map(N.map(n=>[n,new Set([n])]));L.forEach(l=>{nb.get(l.a).add(l.b);nb.get(l.b).add(l.a)});
+function draw(){L.forEach(l=>{const mx=(l.a.x+l.b.x)/2,my=(l.a.y+l.b.y)/2,dx=l.b.x-l.a.x,dy=l.b.y-l.a.y,k=Math.min(.12,40/(Math.hypot(dx,dy)||1));
+ const cx=mx-dy*k,cy=my+dx*k;l.el.setAttribute('d',`M${l.a.x.toFixed(1)} ${l.a.y.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${l.b.x.toFixed(1)} ${l.b.y.toFixed(1)}`);
+ l.tx.setAttribute('x',((mx+cx)/2).toFixed(1));l.tx.setAttribute('y',((my+cy)/2+4).toFixed(1))});
+ N.forEach(n=>n.el.setAttribute('transform',`translate(${n.x.toFixed(1)} ${n.y.toFixed(1)})`))}
+let drag=null,run=false,sel=null;
+function tick(){let e=0;
+ L.forEach(l=>{if(l.a!==drag&&l.b!==drag)return;const dx=l.b.x-l.a.x,dy=l.b.y-l.a.y,d=Math.hypot(dx,dy)||1,f=(d-l.L)/d*.04;l.a.vx+=dx*f;l.a.vy+=dy*f;l.b.vx-=dx*f;l.b.vy-=dy*f});
+ N.forEach(n=>{if(n===drag){n.vx=n.vy=0;return}n.vx+=(n.hx-n.x)*.03;n.vy+=(n.hy-n.y)*.03;n.vx*=.78;n.vy*=.78;n.x+=n.vx;n.y+=n.vy;e+=Math.abs(n.vx)+Math.abs(n.vy)+Math.abs(n.x-n.hx)+Math.abs(n.y-n.hy)});return e}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop(){const e=tick();draw();if(drag||e>.3)requestAnimationFrame(loop);else{N.forEach(n=>{n.x=n.hx;n.y=n.hy});draw();run=false}}
+const go=()=>{if(!run&&!still){run=true;requestAnimationFrame(loop)}};
+draw();
+const pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+let down=null,moved=false;
+svg.addEventListener('pointerdown',e=>{const a=e.target.closest('.nd');if(!a||e.pointerType==='touch')return;e.preventDefault();drag=N.find(n=>n.el===a);const p=pt(e);down=[p.x,p.y,drag.x,drag.y];moved=false;a.classList.add('dr');svg.setPointerCapture(e.pointerId);hl(drag)});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e);if(Math.hypot(p.x-down[0],p.y-down[1])>4){moved=true;go()}drag.x=down[2]+p.x-down[0];drag.y=down[3]+p.y-down[1];if(still)draw()});
+const up=()=>{if(drag){const d=drag;d.el.classList.remove('dr');drag=null;if(still){N.forEach(n=>{n.x=n.hx;n.y=n.hy});draw()}hl(sel);go();if(!moved)open(d.id)}};
+svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+svg.addEventListener('click',e=>{const a=e.target.closest('.nd');if(a&&!down)open(N.find(n=>n.el===a).id);down=null});
+const hl=n=>{svg.classList.toggle('hov',!!n);const s=n?nb.get(n):null;N.forEach(p=>{p.el.classList.toggle('on',!!s&&s.has(p));p.el.classList.toggle('me',p===n)});L.forEach(l=>{const on=!!n&&(l.a===n||l.b===n);l.el.classList.toggle('on',on);l.tx.classList.toggle('on',on)})};
+N.forEach(n=>{n.el.addEventListener('pointerenter',()=>{if(!drag)hl(n)});n.el.addEventListener('pointerleave',()=>{if(!drag)hl(sel)});
+ n.el.addEventListener('focus',()=>hl(n));n.el.addEventListener('blur',()=>hl(sel));n.el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(n.id)}})});
+// 原子组成
+const EC={C:'#9a9a92',H:'#e6dfcc',O:'#e0705a',N:'#6f9fe6',P:'#e3a24f',S:'#e3d15f',Fe:'#c26a3c',Mg:'#7fbf7a',Ca:'#c9a0dc'};
+const ENM={C:'碳',H:'氢',O:'氧',N:'氮',P:'磷',S:'硫',Fe:'铁',Mg:'镁',Ca:'钙'};
+function parse(f){let i=0,poly=false;if(/\)n$/.test(f)){poly=true;f=f.slice(1,-2)}
+ const grp=()=>{const c={};while(i<f.length&&f[i]!==')'){if(f[i]==='('){i++;const s=grp();i++;const k=num();for(const e in s)c[e]=(c[e]||0)+s[e]*k}else{const m=/^[A-Z][a-z]?/.exec(f.slice(i));if(!m){i++;continue}i+=m[0].length;const k=num();c[m[0]]=(c[m[0]]||0)+k}}return c};
+ const num=()=>{const m=/^\d+/.exec(f.slice(i));if(!m)return 1;i+=m[0].length;return+m[0]};
+ return{c:grp(),poly}}
+function dots(f){const{c,poly}=parse(f),ks=Object.keys(c);if(!ks.length)return'';const tot=ks.reduce((s,k)=>s+c[k],0),per=Math.min(30,Math.max(10,Math.ceil(tot/3))),r=4.2,gap=11;
+ let x=0,y=0,i=0,o='';for(const k of ks)for(let j=0;j<c[k];j++){x=(i%per)*gap+r+1;y=Math.floor(i/per)*gap+r+1;o+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${EC[k]||'#888'}"/>`;i++}
+ const h=Math.ceil(tot/per)*gap+2,w=Math.min(tot,per)*gap+2;
+ return`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${o}</svg><p class="el">${ks.map(k=>`<span style="color:${EC[k]}">●</span> ${ENM[k]||k} ${c[k]}`).join('　')}　共 ${tot} 个原子${poly?'（一个重复单元，× n）':''}</p>`}
+// 详情抽屉
+const dw=document.getElementById('dw'),dc=document.getElementById('dc');
+function open(id){const n=by[id];if(!n)return;sel=n;hl(n);
+ const rel=L.filter(l=>l.a===n||l.b===n).map(l=>{const o=l.a===n?l.b:l.a;return`<button data-go="${o.id}">${esc(o.n)} <span>${esc(l.t)}</span></button>`}).join('');
+ const show=n.fs?sub(n.fs):(n.f?sub(n.f):'');
+ dw.style.setProperty('--c',BANDC[n.band]);
+ dc.innerHTML=`<div class="tg">${SIDE[n.s]} · ${BANDN[n.band]}</div><h3>${esc(n.n)}</h3>${show?`<p class="f">${esc(show)}</p>`:''}${n.f?dots(n.f):''}
+ <p class="core">${esc(n.c)}</p>${n.g?'<p class="gx">笔记里还没有专门写这一格，这里补的是通识。</p>':''}
+ ${rel?`<div class="rel">${rel}</div>`:''}${n.pg.length?`<p class="pg">讲解页：${n.pg.map(p=>`<a href="notes/${p}.html">${esc(D.PAGES[p])}</a>`).join('')}</p>`:''}`;
+ dw.hidden=false;document.querySelectorAll('#cells .org').forEach(o=>o.classList.toggle('on',o.dataset.node===id))}
+dc.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)open(b.dataset.go)});
+document.getElementById('x').addEventListener('click',()=>{dw.hidden=true;sel=null;hl(null);document.querySelectorAll('#cells .org.on').forEach(o=>o.classList.remove('on'))});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!dw.hidden)document.getElementById('x').click()});
+document.querySelectorAll('#cells .org').forEach(o=>{const f=()=>open(o.dataset.node);o.addEventListener('click',f);o.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
+// 讲解页列表
+const order=['mol','org','cell','tis','sys','all'];
+document.getElementById('pl').innerHTML=Object.keys(D.PAGES).map(p=>{const bs=order.filter(b=>N.some(n=>n.band===b&&n.pg.includes(p)));
+ return`<li><a href="notes/${p}.html">${esc(D.PAGES[p])}</a><div class="dots">${bs.map(b=>`<i style="--c:${BANDC[b]}">${BANDN[b]}</i>`).join('')}</div></li>`}).join('');
+}
+</script>
+</body>
+</html>

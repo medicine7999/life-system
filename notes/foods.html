@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>食材：鱼罐头、可可、咖啡、豆乳与肉 · 生活系统笔记</title>
+<meta name="claude:search" content="生活系统笔记的一篇讲解页，暗底紫色技术笔记风格，把身体看成输入、加工、调控、输出，带可操作的小图和原笔记里的原图。">
+<style>
+:root{color-scheme:dark;
+--paper:#0c0b12;--ink:#e9e8f1;--mute:#9a97ad;--faint:#625f75;
+--rule:rgba(233,232,241,.18);--line:rgba(233,232,241,.08);--plane:rgba(255,255,255,.035);
+--g1:rgba(255,255,255,.035);--acc:#b1a6ff;--accfill:#6f5ce8;--accink:#fff;
+--hov:rgba(177,166,255,.10);--glow:rgba(177,166,255,.45);--link:#c3baff;--hin:#7fa8e6;--hbd:#e06d7b;--hfl:#86c9a0}
+:root[data-gn=light]{color-scheme:light;
+--paper:#f6f5f9;--ink:#17151f;--mute:#5f5c6f;--faint:#a19eb0;
+--rule:rgba(23,21,31,.22);--line:rgba(23,21,31,.09);--plane:rgba(23,21,31,.035);
+--g1:rgba(40,30,90,.06);--acc:#5a48d8;--accfill:#6a58e6;
+--hov:rgba(106,88,230,.09);--glow:transparent;--link:#4a3ac9;--hin:#2f6fc0;--hbd:#c0303f;--hfl:#2f8a55}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);scroll-padding-top:60px}
+html body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+code{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:.86em;background:var(--plane);padding:.1em .3em;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--plane);padding:14px 16px;line-height:1.55;border-left:1px solid var(--rule)}
+pre code{background:none;padding:0;font-size:13.5px;overflow-wrap:normal}
+mark{background:none;color:var(--acc);font-weight:600;text-shadow:0 0 14px var(--glow)}
+.mono{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace}
+.lbl{font:500 11px/1.4 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;align-items:center;gap:18px;padding:12px 0;font-size:14px}
+.bar a{color:var(--ink);text-decoration:none}
+.bar a:hover{color:var(--acc)}
+.bar .sp{flex:1}
+.bar .dim{color:var(--mute)}
+.thm{font:11px ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.12em;padding:4px 9px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer}
+.thm:hover{color:var(--acc);border-color:var(--acc)}
+/* 四角折线 */
+.box{position:relative;padding:20px 22px}
+.box::before,.box::after{content:"";position:absolute;inset:0;pointer-events:none;background-repeat:no-repeat;
+--c:var(--rule)}
+.box::before{background:linear-gradient(var(--c),var(--c)) top left/12px 1px,linear-gradient(var(--c),var(--c)) top left/1px 12px,
+linear-gradient(var(--c),var(--c)) top right/12px 1px,linear-gradient(var(--c),var(--c)) top right/1px 12px;background-repeat:no-repeat}
+.box::after{background:linear-gradient(var(--c),var(--c)) bottom left/12px 1px,linear-gradient(var(--c),var(--c)) bottom left/1px 12px,
+linear-gradient(var(--c),var(--c)) bottom right/12px 1px,linear-gradient(var(--c),var(--c)) bottom right/1px 12px;background-repeat:no-repeat}
+.tag{position:absolute;top:-9px;left:20px;background:var(--accfill);color:var(--accink);padding:0 6px;font:600 10.5px/18px ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.14em}
+
+.col{max-width:720px;margin:0 auto;padding:0 22px}
+.top{padding:64px 0 8px}
+.top .lbl b{color:var(--acc);font-weight:600;text-shadow:0 0 12px var(--glow)}
+h1{font-size:clamp(28px,4.6vw,40px);line-height:1.2;margin:14px 0 0;font-weight:700;letter-spacing:-.005em}
+article{padding:4px 0 32px}
+article>p:first-child{font-size:18.5px;line-height:1.75;margin:30px 0 12px;padding:2px 0 2px 18px;border-left:1px solid var(--acc)}
+h2{font-size:21px;line-height:1.35;margin:2.6em 0 .7em;padding-top:18px;border-top:1px solid var(--line);position:relative}
+h2::before{content:"";position:absolute;top:-1px;left:0;width:28px;height:1px;background:var(--acc);box-shadow:0 0 8px var(--glow)}
+h3{font-size:17.5px;margin:1.8em 0 .5em}
+table{border-collapse:collapse;font-size:14.5px;line-height:1.55;width:100%}
+.tw{overflow-x:auto;margin:1.4em 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;text-align:start;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px;border-bottom:1px solid var(--rule)}
+blockquote{margin:1.4em 0;padding:0 0 0 16px;border-left:1px solid var(--rule);color:var(--mute)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:28px 0 72px;border-top:1px solid var(--line);font-size:15px}
+.pn a{color:var(--ink);text-decoration:none;display:block}
+.pn a:hover{color:var(--acc)}
+.pn span{display:block;font:11px/1.8 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.14em;color:var(--mute)}
+.pn .n{text-align:end}
+figure{margin:2.2em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute);margin-top:10px}figcaption a{color:var(--acc)}.src{font-size:13.5px;color:var(--mute);border-left:1px solid var(--acc)}figure.orig img{display:block;width:100%;height:auto;background:#fff;border-radius:4px}figure.orig iframe{display:block;width:100%;border:1px solid var(--line);border-radius:4px;background:#fff}.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}.gal img{flex:0 0 88%;scroll-snap-align:start;border:1px solid var(--line)}
+</style>
+<script>try{const s=localStorage.getItem("gn-mode");if(s)document.documentElement.dataset.gn=s}catch(e){}</script>
+</head>
+<body>
+<nav class="bar"><div class="col in"><a href="../index.html">生活系统笔记</a><span class="sp"></span><a href="map.html" aria-label="上一篇">←</a><span class="dim mono">02 / 14</span><a href="plants.html" aria-label="下一篇">→</a><button class="thm" type="button" onclick="const r=document.documentElement,n=r.dataset.gn==='light'?'dark':'light';r.dataset.gn=n;try{localStorage.setItem('gn-mode',n)}catch(e){}">亮 / 暗</button></div></nav>
+<main class="col">
+<div class="top"><div class="lbl"><b>02</b>　输入·食物　·　融合 13 篇原笔记</div><h1>食材：鱼罐头、可可、咖啡、豆乳与肉</h1></div>
+<article>
+<p>这页是输入层里”食物”那一格的几样常吃食材：鱼罐头当核心动物蛋白，可可补的是矿物质而不是维生素，咖啡和抹茶真正的区别在咖啡因而不在”抗氧化”，豆乳和牛奶各管一件事，肉和海鲜的营养差异可以从肌纤维、代谢方式和生活环境倒推出来。每一样都先说它在流水线里补什么，再说怎么吃才不白吃。</p>
+<pre class="txt"><code>foods(day):
+    protein_core = 鱼罐头(每周 2～4 餐) + 牛奶 + 豆腐 + 青豌豆 + 坚果     # 蛋白质合成的原料
+    minerals    += 可可粉(铜, 锰, 镁)                                   # 挂在加工步骤上的参数接口
+    vitamins    += 蔬菜(维C, 维K, 叶酸, 胡萝卜素)                        # 可可几乎不补
+    caffeine     = 咖啡 或 抹茶                                         # 看剂量、茶氨酸、自己的睡眠反应
+    cook(鱼罐头) = 倒掉汤汁 → 番茄或味噌同煮 → 出锅淋柠檬汁和生橄榄油      # 不煎、不烤焦
+    constraint   = 不放刺激性调味料</code></pre>
+<h2 id="先说约束肠胃容易受刺激">先说约束：肠胃容易受刺激</h2>
+<p>这一条是整页所有做法的前提，原话照录：“我的胃肠对刺激性食物比较敏感，吃了某些辛辣、刺激性调味料容易不舒服。为了减少不适，我选择避开它们，不勉强自己吃。”“我不吃黑胡椒、白胡椒、辣椒、辣椒粉、花椒，以及其他会让我不舒服的刺激性调味料。”</p>
+<p>它们主要用于调味，不是人体必需的营养来源，不吃不会造成营养缺乏、免疫力下降或身体变差，也不必为了所谓的营养或免疫好处勉强吃。一句话：“我的肠胃容易受刺激，这些刺激性调味料不吃也没有损失。”所以下面去腥的做法里，原来推荐的黑胡椒、花椒粉、七味唐辛子、豆瓣酱、韩式辣酱都去掉了。另一条硬约束来自 <a href="cooking.html">高温烹饪与油脂</a>：不产生油烟，也不把食物烤焦，所以原来”煎出焦边”的步骤也改了。</p>
+<h2 id="鱼罐头选购与成分">鱼罐头：选购与成分</h2>
+<p>无油版（オイル不使用）不含大豆油，但为了补口感会加增稠或胶凝成分。by Amazon 无油鲣鱼的配料是鲣鱼、食盐、寒天、蔬菜提取物／调味剂（氨基酸等）、增粘剂（加工淀粉）；by Amazon 油泡鲣鱼／黄鳍金枪鱼是鱼肉、大豆油、食盐、（蔬菜提取物）／调味剂（氨基酸等），记下来的这个版本没有增稠剂和加工淀粉。</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>项目（每罐约 70 g）</th>
+<th>油泡鲣鱼（シーチキンマイルド フレーク）</th>
+<th>无油鲣鱼（オイル不使用 シーチキンマイルド）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>热量</td>
+<td>约 191–202 kcal（含液汁）</td>
+<td>约 52–54 kcal</td>
+</tr>
+<tr class="even">
+<td>蛋白质</td>
+<td>约 12.0–12.6 g</td>
+<td>约 12.0–12.1 g</td>
+</tr>
+<tr class="odd">
+<td>脂肪</td>
+<td>约 15.8–16.8 g</td>
+<td>约 0.3–0.5 g</td>
+</tr>
+</tbody>
+</table></div>
+<p>两者的蛋白质几乎一样，差别全在油。油泡版的脂肪里约 15.3–16.3 g 是加进去的大豆油，鱼自己的脂肪不到 1 g；沥掉多余的油后，残留脂肪约 4–6 g，热量约 95–110 kcal，具体看产品和沥得多干净。也就是说沥油这一步就把热量砍掉一半左右，留下的油正好让鱼肉不干。口感上，油泡鲣鱼开罐即食、肉质滑润；无油鲣鱼直接吃偏干，往往要另加橄榄油或酱料，而且含加工淀粉和寒天。</p>
+<p>鱼种上，鲣鱼（マイルド系列）是红肉鱼，铁和维生素 B12 较丰富，口味可能略带酸味和鱼腥味；记录里写它”甲基汞蓄积较低”，这是和大型金枪鱼比的相对说法（待查）。黄鳍金枪鱼（Lフレーク／L 片状）肉质细腻、风味清淡，单罐蛋白质约 13.5 g，记下的是油泡版，脂肪约 16.9 g。</p>
+<p>价格（2026-11 记录，会过期）：7-Eleven 联名 3 罐装油泡鲣鱼税前 448 日元、含税 483 日元，约 161 日元／罐；by Amazon 12 罐装常见约 2,239–2,246 日元（约 187 日元／罐），定期购 9 折后约 168 日元／罐，促销时约 1,357–1,800 日元（约 113–150 日元／罐）；L 片状油泡黄鳍金枪鱼和油泡鲣鱼价格接近。</p>
+<figure class="f-foods box"><span class="tag">图 · 鱼罐头沥油</span>
+<style>
+.f-foods{margin:2.2em 0;padding:34px 20px 18px}
+.f-foods svg{width:100%;height:auto;display:block;background-image:linear-gradient(var(--g1) 1px,transparent 1px),linear-gradient(90deg,var(--g1) 1px,transparent 1px);background-size:20px 20px}
+.f-foods .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.f-foods button{font:12px ui-monospace,Menlo,Consolas,monospace;padding:7px 11px;min-height:36px;border:1px solid var(--rule);background:none;color:var(--ink);cursor:pointer}
+.f-foods button:hover{border-color:var(--acc);color:var(--acc)}
+.f-foods button.main,.f-foods button.on{background:var(--accfill);border-color:var(--accfill);color:var(--accink)}
+.f-foods input[type=range]{accent-color:var(--acc);width:140px}
+.f-foods label{display:inline-flex;align-items:center;gap:6px;font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--mute);min-height:36px}
+.f-foods label b{font-weight:400;color:var(--ink);min-width:3em}
+.f-foods .ro{margin:12px 0 0;font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+.f-foods .ro span{display:block;color:var(--mute)}
+.f-foods .mono{font:11px ui-monospace,Menlo,Consolas,monospace;fill:var(--mute)}
+.f-foods .num{font:11px ui-monospace,Menlo,Consolas,monospace;fill:var(--ink)}
+.f-foods .zh{font-size:12px;fill:var(--mute)}
+.f-foods .tg rect{fill:var(--accfill)}
+.f-foods .tg text{font:600 10px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;fill:var(--accink)}
+</style>
+<svg viewBox="0 0 540 300" role="img" aria-label="三种鱼罐头每罐约 70 g 的热量、蛋白质、脂肪对比条；沥油开关让油泡版的脂肪和热量条缩短">
+<defs>
+<pattern id="f-foods-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--acc);stroke-width:1.4"/></pattern>
+</defs>
+<g id="f-foods-g"></g>
+</svg>
+<div class="ctl">
+<button id="f-foods-drain" class="main">沥油</button>
+<label>沥油程度 <input type="range" id="f-foods-t" min="0" max="100" step="1" value="0"><b id="f-foods-tv">0%</b></label>
+</div>
+<p class="ro" id="f-foods-ro"></p>
+<figcaption>三行是三种罐头（每罐约 70 g），三栏是热量、蛋白质、脂肪，数字取选购页；条形实心部分到范围下限，浅色延伸到上限。脂肪条里实心紫是鱼自己的脂肪（不到 1 g），斜线是加进去的大豆油。按"沥油"或拖滑块，油泡版的大豆油被倒掉，脂肪从 15.8–16.8 g 降到约 4–6 g，热量从 191–202 降到约 95–110 kcal，虚框留着沥油前的长度；蛋白质那栏不动。黄鳍金枪鱼的热量和沥油后数值选购页没记，标"估"的是按每克蛋白质 4 kcal、脂肪 9 kcal 和鲣鱼的沥油结果推的，示意。</figcaption>
+<script>
+{
+  const F = document.querySelector('.f-foods');
+  const $ = id => F.querySelector('#f-foods-' + id);
+  const G = $('g');
+  const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tw = s => { let w = 0; for (const ch of s) w += /[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 10.5 : 6.4; return w; };
+  const tag = (x, y, s) => '<g class="tg"><rect x="' + x.toFixed(1) + '" y="' + (y - 11) + '" width="' + (tw(s) + 12).toFixed(1) + '" height="16"/><text x="' + (x + 6).toFixed(1) + '" y="' + (y + 1) + '">' + s + '</text></g>';
+
+  /* ---------- 数值部分（选购页，每罐约 70 g） ---------- */
+  const CANS = [
+    { n: '油泡鲣鱼', sub: 'シーチキンマイルド', kcal: [191, 202], kcalD: [95, 110], pro: [12.0, 12.6], own: 0.5, fat: [15.8, 16.8], fatD: [4, 6], oil: true },
+    { n: '无油鲣鱼', sub: 'オイル不使用', kcal: [52, 54], kcalD: [52, 54], pro: [12.0, 12.1], own: 0, fat: [0.3, 0.5], fatD: [0.3, 0.5], oil: false },
+    { n: '油泡黄鳍金枪鱼', sub: 'Lフレーク', kcal: [206, 206], kcalD: [90, 108], pro: [13.5, 13.5], own: 0, fat: [16.9, 16.9], fatD: [4, 6], oil: true, est: true }
+  ];
+  const lerp = (a, b, t) => a + (b - a) * t;
+  function state(c, t) {                          // t = 沥油程度 0..1
+    return {
+      kcal: [lerp(c.kcal[0], c.kcalD[0], t), lerp(c.kcal[1], c.kcalD[1], t)],
+      fat: [lerp(c.fat[0], c.fatD[0], t), lerp(c.fat[1], c.fatD[1], t)],
+      pro: c.pro
+    };
+  }
+  const r1 = v => (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, '');
+  const rg = (a, b, f) => { const x = f(a), y = f(b); return x === y ? x : x + '–' + y; };
+  const k0 = v => String(Math.round(v));
+
+  /* ---------- 版面 ---------- */
+  const P = [                                     // 三栏：热量、蛋白质、脂肪
+    { x: 150, w: 121, max: 220, ticks: [0, 100, 200], h: '热量', u: 'kcal' },
+    { x: 292, w: 100, max: 20, ticks: [0, 10, 20], h: '蛋白质', u: 'g' },
+    { x: 414, w: 100, max: 20, ticks: [0, 10, 20], h: '脂肪', u: 'g' }
+  ];
+  const RY = [104, 160, 216], BH = 14, AXY = 238;
+  const X = (p, v) => p.x + Math.min(v, p.max) / p.max * p.w;
+  let t = 0, raf = 0;
+
+  function bar(p, y, lo, hi, style, ghost) {
+    let s = '';
+    if (ghost) s += '<rect x="' + p.x + '" y="' + (y - BH / 2) + '" width="' + (X(p, ghost) - p.x).toFixed(1) + '" height="' + BH + '" style="fill:none;stroke:var(--mute);stroke-width:.8;stroke-dasharray:3 2"/>';
+    s += '<rect x="' + p.x + '" y="' + (y - BH / 2) + '" width="' + (X(p, lo) - p.x).toFixed(1) + '" height="' + BH + '" style="' + style + '"/>';
+    if (hi > lo + 1e-6) s += '<rect x="' + X(p, lo).toFixed(1) + '" y="' + (y - BH / 2) + '" width="' + (X(p, hi) - X(p, lo)).toFixed(1) + '" height="' + BH + '" style="' + style + ';opacity:.4"/>';
+    return s;
+  }
+
+  function draw() {
+    let s = '';
+    // 身体流水线条（不可点）：这页在输入
+    s += '<text class="mono" x="60" y="22">身体流水线</text>';
+    ['输入', '加工', '调控', '输出'].forEach((q, n) => {
+      const x = 172 + n * 76, on = n === 0;
+      s += '<rect x="' + x + '" y="8" width="70" height="20" style="fill:' + (on ? 'var(--accfill)' : 'none') + ';stroke:' + (on ? 'var(--accfill)' : 'var(--rule)') + '"/>';
+      s += '<text x="' + (x + 35) + '" y="22" text-anchor="middle" style="font-size:12px;fill:' + (on ? 'var(--accink)' : 'var(--mute)') + '">' + q + '</text>';
+    });
+    // 栏头、刻度
+    P.forEach(p => {
+      s += '<text x="' + p.x + '" y="68" style="font-size:12px;fill:var(--ink)">' + p.h + '</text><text class="mono" x="' + (p.x + tw(p.h) + 5) + '" y="68">' + p.u + '</text>';
+      s += '<line x1="' + p.x + '" y1="76" x2="' + p.x + '" y2="' + AXY + '" style="stroke:var(--rule)"/>';
+      s += '<line x1="' + p.x + '" y1="' + AXY + '" x2="' + (p.x + p.w) + '" y2="' + AXY + '" style="stroke:var(--rule)"/>';
+      p.ticks.forEach(v => {
+        const x = X(p, v);
+        if (v) s += '<line x1="' + x + '" y1="80" x2="' + x + '" y2="' + AXY + '" style="stroke:var(--line);stroke-dasharray:2 3"/>';
+        s += '<line x1="' + x + '" y1="' + AXY + '" x2="' + x + '" y2="' + (AXY + 4) + '" style="stroke:var(--rule)"/><text class="mono" x="' + x + '" y="' + (AXY + 16) + '" text-anchor="middle">' + v + '</text>';
+      });
+    });
+    // 三行罐头
+    CANS.forEach((c, i) => {
+      const y = RY[i], st = state(c, t), e = c.est ? ' 估' : '';
+      s += '<circle cx="24" cy="' + (y - 4) + '" r="3.5" style="fill:' + (c.oil ? 'var(--acc)' : 'none') + ';stroke:var(--acc)"/>';
+      s += '<text x="34" y="' + y + '" style="font-size:12px;fill:var(--ink)">' + c.n + '</text>';
+      s += '<text class="mono" x="34" y="' + (y + 15) + '">' + c.sub + '</text>';
+      // 热量
+      const pk = P[0];
+      s += bar(pk, y, st.kcal[0], st.kcal[1], 'fill:var(--acc);fill-opacity:.75', c.oil && t > 0.01 ? c.kcal[1] : 0);
+      s += '<text class="num" x="' + pk.x + '" y="' + (y - 11) + '">' + rg(st.kcal[0], st.kcal[1], k0) + (c.est ? e : '') + '</text>';
+      // 蛋白质（沥油不动）
+      const pp = P[1];
+      s += bar(pp, y, c.pro[0], c.pro[1], 'fill:var(--hfl);fill-opacity:.8', 0);
+      s += '<text class="num" x="' + pp.x + '" y="' + (y - 11) + '">' + rg(c.pro[0], c.pro[1], r1) + '</text>';
+      // 脂肪：鱼自己的脂肪 + 大豆油
+      const pf = P[2];
+      if (c.oil && t > 0.01) s += '<rect x="' + pf.x + '" y="' + (y - BH / 2) + '" width="' + (X(pf, c.fat[1]) - pf.x).toFixed(1) + '" height="' + BH + '" style="fill:none;stroke:var(--mute);stroke-width:.8;stroke-dasharray:3 2"/>';
+      if (c.oil) {
+        const o0 = X(pf, c.own), lo = X(pf, st.fat[0]), hi = X(pf, st.fat[1]);
+        s += '<rect x="' + o0.toFixed(1) + '" y="' + (y - BH / 2) + '" width="' + (lo - o0).toFixed(1) + '" height="' + BH + '" style="fill:url(#f-foods-hatch);stroke:var(--acc);stroke-width:.8"/>';
+        if (hi > lo + 0.5) s += '<rect x="' + lo.toFixed(1) + '" y="' + (y - BH / 2) + '" width="' + (hi - lo).toFixed(1) + '" height="' + BH + '" style="fill:url(#f-foods-hatch);opacity:.4"/>';
+        if (c.own) s += '<rect x="' + pf.x + '" y="' + (y - BH / 2) + '" width="' + (o0 - pf.x).toFixed(1) + '" height="' + BH + '" style="fill:var(--acc)"/>';
+      } else {
+        s += bar(pf, y, st.fat[0], st.fat[1], 'fill:var(--acc)', 0);
+      }
+      const fe = c.est && t > 0.01 ? e : '';
+      s += '<text class="num" x="' + pf.x + '" y="' + (y - 11) + '">' + rg(st.fat[0], st.fat[1], r1) + fe + '</text>';
+    });
+    // 标注：大豆油 / 沥掉
+    const pf = P[2], st0 = state(CANS[0], t);
+    if (t < 0.5) {
+      const ax = X(pf, 9);
+      s += '<line x1="' + ax + '" y1="' + (RY[0] + BH / 2) + '" x2="' + ax + '" y2="' + (RY[0] + 19) + '" style="stroke:var(--acc);stroke-width:.8"/>';
+      s += tag(ax - 30, RY[0] + 30, '大豆油');
+    } else {
+      const ax = (X(pf, st0.fat[1]) + X(pf, CANS[0].fat[1])) / 2;
+      s += '<line x1="' + ax.toFixed(1) + '" y1="' + (RY[0] + BH / 2) + '" x2="' + ax.toFixed(1) + '" y2="' + (RY[0] + 19) + '" style="stroke:var(--acc);stroke-width:.8"/>';
+      s += tag(Math.min(ax - 24, 474), RY[0] + 30, '沥掉');
+    }
+    // 图例
+    const ly = 280;
+    s += '<rect x="34" y="' + (ly - 9) + '" width="12" height="10" style="fill:var(--acc)"/><text class="zh" x="52" y="' + ly + '">鱼自己的脂肪</text>';
+    s += '<rect x="150" y="' + (ly - 9) + '" width="12" height="10" style="fill:url(#f-foods-hatch);stroke:var(--acc);stroke-width:.8"/><text class="zh" x="168" y="' + ly + '">加的大豆油</text>';
+    s += '<rect x="256" y="' + (ly - 9) + '" width="12" height="10" style="fill:none;stroke:var(--mute);stroke-dasharray:3 2"/><text class="zh" x="274" y="' + ly + '">沥油前</text>';
+    s += '<circle cx="356" cy="' + (ly - 4) + '" r="3.5" style="fill:var(--acc)"/><text class="zh" x="366" y="' + ly + '">油泡</text>';
+    s += '<circle cx="410" cy="' + (ly - 4) + '" r="3.5" style="fill:none;stroke:var(--acc)"/><text class="zh" x="420" y="' + ly + '">无油</text>';
+    G.innerHTML = s;
+    readout();
+  }
+
+  function readout() {
+    const a = CANS[0], s = state(a, t), b = CANS[1], pct = Math.round(t * 100);
+    const dF = [a.fat[1] - s.fat[1], a.fat[0] - s.fat[0]], dK = [a.kcal[1] - s.kcal[1], a.kcal[0] - s.kcal[0]];
+    const keep = Math.round((s.kcal[0] + s.kcal[1]) / (a.kcal[0] + a.kcal[1]) * 100);
+    const per = (g, v) => (g / v * 100).toFixed(1);
+    let h = '沥油 ' + pct + '%：油泡鲣鱼 脂肪 ' + rg(s.fat[0], s.fat[1], r1) + ' g';
+    if (pct > 0) h += '（少约 ' + rg(dF[0], dF[1], r1) + ' g），热量 ' + rg(s.kcal[0], s.kcal[1], k0) + ' kcal（少约 ' + rg(dK[0], dK[1], k0) + '，剩原来的 ' + keep + '%）';
+    else h += '，其中约 15.3–16.3 g 是加的大豆油；热量 191–202 kcal';
+    h += '；蛋白质 12.0–12.6 g 不变';
+    h += '<span>每 100 kcal 的蛋白质：油泡鲣鱼现在约 ' + per(12.3, (s.kcal[0] + s.kcal[1]) / 2) + ' g，无油鲣鱼约 ' + per(12.05, 53) + ' g。</span>';
+    h += '<span>和无油鲣鱼比，油泡版现在多 ' + rg(s.kcal[0] - b.kcal[1], s.kcal[1] - b.kcal[0], k0) + ' kcal；' + (pct >= 100 ? '沥油后留下的油正好让鱼肉不干，无油版直接吃偏干，还含加工淀粉和寒天。' : '差别全在油，蛋白质几乎一样。') + '</span>';
+    $('ro').innerHTML = h;
+    $('tv').textContent = pct + '%';
+    $('t').value = pct;
+    $('drain').classList.toggle('on', t > 0.5);
+    $('drain').classList.toggle('main', t <= 0.5);
+    $('drain').textContent = t > 0.5 ? '还原（不沥油）' : '沥油';
+  }
+
+  function animateTo(target) {
+    cancelAnimationFrame(raf);
+    if (RM) { t = target; draw(); return; }
+    const a = t, t0 = performance.now();
+    const step = now => {
+      const k = Math.min(1, (now - t0) / 700), e = k * k * (3 - 2 * k);
+      t = a + (target - a) * e; draw();
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
+  $('drain').addEventListener('click', () => animateTo(t > 0.5 ? 0 : 1));
+  $('t').addEventListener('input', e => { cancelAnimationFrame(raf); t = (+e.target.value || 0) / 100; draw(); });
+
+  draw();
+}
+</script>
+</figure>
+<h2 id="鱼罐头去腥与做法">鱼罐头：去腥与做法</h2>
+<p>青花鱼（鲭鱼）是油脂丰富的青皮鱼，腥味主要来自不饱和脂肪酸的氧化产物和三甲胺。只用蒜和橄榄油容易压不住。原来的思路这句是对的：“重点不是单纯掩盖鱼味，而是结合酸度、脂溶性香料和发酵鲜味。”</p>
+<p>酸这一路：做意面或冷荞麦面时出锅前挤半个柠檬，或淋日式柚子醋（ポン酢）；番茄富含谷氨酸又带果酸，用番茄膏或碎番茄罐头和青花鱼同煮，就是一锅海鲜红酱，番茄的鲜味和鱼的鲜味叠在一起；吃荞麦面时把 1–2 颗梅干（梅干し）捏碎拌进鱼肉。香料这一路：鱼油能把脂溶性香气带出来，姜黄粉和鱼一起煮能形成底味；咖喱粉多数配方里有辣椒和胡椒，要按配料表挑不含这些的，挑不到就只用姜黄（补写）；干迷迭香、百里香可以留，原来和它们搭配的现磨黑胡椒去掉。发酵这一路：水煮青花鱼罐头煮面汤时加一小勺味噌，或者直接选味噌煮青花鱼罐头；管装生姜泥（おろし生姜）和酱油调匀淋在鱼肉上。原稿里的豆瓣酱、韩式辣酱、七味唐辛子、花椒粉按肠胃约束删掉。</p>
+<p>处理上，对腥味敏感就倒掉罐头汤汁只取鱼肉，必要时用厨房纸吸干表面水分。原来的”先把橄榄油烧热、放入鱼肉中小火煎 1–2 分钟至表面微微焦褐”不再用，改成不煎的版本，最省事的公式是：</p>
+<pre class="txt"><code>倒掉罐头汤汁 + 番茄或味噌同煮 + 出锅淋柠檬汁和生橄榄油
+（原为：倒掉汤汁 + 橄榄油煎出焦边 + 咖喱粉或柠檬汁 / 番茄）</code></pre>
+<p>戒除油烟是硬规则，所以不煎。橄榄油出锅后再淋，既不冒烟，脂溶性的香气和营养也一样靠同一餐的油带走。</p>
+<h2 id="鱼罐头长期储备里怎么用">鱼罐头：长期储备里怎么用</h2>
+<p>原来那篇讲的是冷冻条件和保存周期有限时，用耐储存食材替代新鲜牛肉、鸡肉：动物性核心是国产味噌煮青花鱼罐头、盐姜水煮沙丁鱼罐头和常温牛奶，植物性蛋白和碳水是意大利面、青豌豆、豆腐，微量元素和脂肪来自混合坚果、70% 以上可可黑巧克力和植物油，维生素和纤维基底是冷冻菠菜、冷冻西兰花、冷冻蓝莓和 100% 野菜汁。</p>
+<p>站得住的执行部分：鱼罐头当核心动物蛋白，控制在每周 2～4 餐，其余餐次由豆腐、牛奶、青豌豆和坚果提供蛋白，这样不会长期单一吃海鱼。味噌煮青花鱼罐头已经用盐曲和味噌调过味，钠很足，配意面或冷冻蔬菜时不用再加盐；和清淡的水煮沙丁鱼罐头交替吃，可以平衡全天的热量和钠。连骨装罐的沙丁鱼还能补钙。鱼罐头在维生素 B12、维生素 D 和 EPA、DHA 上明显比牛肉、鸡肉好；B12 植物性食物普遍缺乏，靠鱼罐头和牛奶来补。青豌豆、豆腐和谷物意面的氨基酸能互补，怎么算短板见 <a href="protein.html">蛋白质合成：按配方装配</a>。</p>
+<p>原文 / 审核：原文说鱼的”必需氨基酸比例与生物利用度与牛肉鸡肉完全一致”、每日蛋白和氨基酸谱”完全达标”、B 族”完全覆盖”，坚果和可可是”植物界锌密度最高”、鱼和奶的氨基酸能”抵消植酸影响”、青花鱼沙丁鱼”牛磺酸含量极高”。审核：这几句都说过头，已删。南瓜子、火麻仁的锌比腰果杏仁核桃更高；植酸的影响没法用一个固定比例抵消；“达标”要按实际份量算。原文的单罐约 492 kcal、约 391 kcal 和保质期 2～3 年要照罐头标签重抄（待查）。原文没提的两点补上：沙丁鱼是高嘌呤食物，每周几餐要和 <a href="curve.html">效益曲线</a> 那页的嘌呤一起看；金枪鱼类要注意汞，不当唯一固定的鱼。</p>
+<h2 id="可可补矿物质不补维生素">可可：补矿物质，不补维生素</h2>
+<p>可可能补一些，但主要是矿物质（镁、铜、锰、铁、锌），维生素几乎没有。蔬菜正好相反，矿物质密度不一定更高，但维生素（C、K、叶酸、胡萝卜素）和膳食纤维多得多，热量却低很多。</p>
+<div class="tw"><table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>每 100 g（USDA，约数）</th>
+<th>无糖可可粉</th>
+<th>70–85% 黑巧</th>
+<th>牛奶巧克力</th>
+<th>菠菜（生）</th>
+<th>西兰花（生）</th>
+<th>成人每日需要</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>热量 kcal</td>
+<td>230</td>
+<td>~600</td>
+<td>~535</td>
+<td>23</td>
+<td>34</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>镁 mg</td>
+<td>~500</td>
+<td>~230</td>
+<td>~63</td>
+<td>79</td>
+<td>21</td>
+<td>310–420</td>
+</tr>
+<tr class="odd">
+<td>铁 mg</td>
+<td>~14</td>
+<td>~12</td>
+<td>~2.4</td>
+<td>2.7</td>
+<td>0.7</td>
+<td>男 8 / 女 18</td>
+</tr>
+<tr class="even">
+<td>铜 mg</td>
+<td>~3.8</td>
+<td>~1.8</td>
+<td>~0.5</td>
+<td>0.13</td>
+<td>0.05</td>
+<td>0.9</td>
+</tr>
+<tr class="odd">
+<td>锰 mg</td>
+<td>~3.8</td>
+<td>~1.9</td>
+<td>~0.5</td>
+<td>0.9</td>
+<td>0.2</td>
+<td>1.8–2.3</td>
+</tr>
+<tr class="even">
+<td>锌 mg</td>
+<td>~6.8</td>
+<td>~3.3</td>
+<td>~2.3</td>
+<td>0.5</td>
+<td>0.4</td>
+<td>8–11</td>
+</tr>
+<tr class="odd">
+<td>钾 mg</td>
+<td>~1500</td>
+<td>~700</td>
+<td>~370</td>
+<td>560</td>
+<td>320</td>
+<td>~3000+</td>
+</tr>
+<tr class="even">
+<td>维生素C / K / 叶酸</td>
+<td>≈0</td>
+<td>≈0</td>
+<td>≈0</td>
+<td>很高</td>
+<td>很高</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>原话：“铜和锰是可可真正突出的地方，一份就能补到可观比例，蔬菜基本比不上。镁方面，纯可可和深绿叶菜大致是一个量级。铁的数字看起来很高，但它是非血红素铁，而且可可里的多酚和草酸会抑制吸收，实际吸收率很低，别指望靠它补铁。”</p>
+<p>成分参考（原摘要，待查）：可可脂占生可可豆干重约 50%–55%，压榨后可可粉约 10%–24% 脂肪，脂肪酸约 60% 饱和（硬脂酸约 33%–35%、棕榈酸约 25%–26%）、40% 不饱和（油酸约 33%–35%、亚油酸约 2%–3%）；膳食纤维生豆约 15%–18%、脱脂可可粉约 30%–35%；植物蛋白生豆约 11%–14%、纯可可粉约 20%–25%；碳水生豆干重约 8%–10%；多酚约 6%–8%、可可碱 1.8%–2.5%、咖啡因 0.1%–0.3%。这些范围随样品和测量方法变，原页的 HTML 附件 cocoa-interactive-traced-contours.html 在原 Notion 页里。</p>
+<p>加工上分四种。碱化可可粉用碱处理降低酸涩、调整颜色和分散性，原摘要说 pH 从约 5.2–5.6 升到 7.0–8.2、黄烷醇损失约 60%–90%（待查，工艺差别很大）；矿物质比多酚耐加工。天然非碱化可可粉保留酸味和烘焙香气，但发酵、烘焙本身也会改变多酚。“生可可”的”生”没有统一温度标准，保留了什么要看检测。预调可可饮品粉常加糖、植脂末、乳化剂、香料，看配料顺序，别和无糖纯可可粉混为一谈。</p>
+<p>原页附的可可果剖面互动图放在这里，点豆仁和可可脂看营养说明；外果皮、果肉不进可可粉，没设选区。</p>
+<figure class="orig"><iframe src="../orig/foods-cocoa.html" title="可可果剖面" loading="lazy" style="height:720px"></iframe><figcaption>原互动图：可可果剖面　·　来自「可可粉与巧克力：营养与注意事项」　·　<a href="../orig/foods-cocoa.html">单独打开</a></figcaption></figure>
+<h2 id="可可怎么冲才没有渣">可可：怎么冲才没有渣</h2>
+<p>你自己的两段解释，原样：</p>
+<p>“可可粉不溶于水，只是悬浮；颗粒外裹着可可脂，冷液体浸不透。粉倒进冷奶里，外层一湿就把里面的干粉包成小团，搅拌机只能把大团打成小团，所以喝起来有渣感。”</p>
+<p>“先用热液体把每个颗粒浸透、把可可脂化开，后面加冷奶就能均匀分散。”</p>
+<p>水温是取舍：60–70°C 足够把粉调开，也更照顾黄烷醇；80–90°C 分散更容易、香味出来更足，但多酚损失可能更多。60–70°C 这个数原摘要也说不是精确的临界温度。牛奶可可的做法：纯可可粉分次加进少量约 40°C 温水里，边加边搅成顺滑的可可浆，再兑牛奶，牛奶不用加热。</p>
+<h2 id="可可多酚值不值得追">可可：多酚值不值得追</h2>
+<p>这一节来自膳食植物化学物与运动那篇，它的实际结论就是”可可选哪种”。框架是”运动是主引擎，饮食端保留十字花科和常规蔬果，可可按口感选”。可可里的表儿茶素、原花青素这类多酚，在体内是低剂量的异源性化学信号分子，不是直接清除自由基的试剂：它们轻微刺激 Keap1，温和激活 Nrf2（上调自身的抗氧化酶）和 AMPK / PGC-1α（线粒体生物合成），并经内皮型一氧化氮合酶释放一氧化氮，带来几小时的温和血管舒张。规律运动走的是同一批通路，而且还有心输出量带来的血流剪切力、血管结构重塑和毛细血管增生，所以在规律运动的前提下，多酚这部分增益相对小。</p>
+<p>横向比：可可（黄烷-3-醇、原花青素）和蓝莓（花青素）同属类黄酮，基础的心血管和抗炎作用高度重叠，日常有浆果或绿茶就能替代可可多酚；蓝莓在血脑屏障穿透和视网膜微循环上的研究略多。西兰花的萝卜硫素是异硫氰酸盐，不走血管多酚路线，是较强的膳食 Nrf2 激活物，强项是上调肝脏和细胞的 II 相解毒酶系，和可可不重叠，有独立的保留价值（细胞层面的来源见 <a href="plants.html">植物结构与加工</a>）。</p>
+<p>决策：直接选溶解度好、口感顺滑的碱化可可粉，当风味剂和膳食纤维来源，不为保留多酚而妥协口感；放弃对单一多酚补充剂的执念。另有一句：可可里同时有可可碱，可能干扰深度睡眠（原文写半衰期 6–10 小时，待查）。</p>
+<p>原文 / 审核：原文说运动激活这些通路的强度”是膳食多酚的数十倍”、多酚增益”基本被运动效应完全覆盖”“可忽略不计”、睡眠和寿命上”运动占绝对主导”、寿命获益”仅在老年或蔬果匮乏人群中体现”、非碱化可可”保留了 60%–90% 以上的黄烷醇”、萝卜硫素是”自然界已知最强的膳食 Nrf2 激活剂之一”。审核：倍数和”完全覆盖”没有定量来源，删掉，结论方向（运动为主、多酚为辅）保留；寿命那句没出处，删；60%–90% 两页都出现、都没出处（待查）；萝卜硫素改成”较强的膳食 Nrf2 激活物”。</p>
+<h2 id="咖啡与抹茶">咖啡与抹茶</h2>
+<p>这部分的逐条审核是全库”原文 / 审核”写法的范例，完整版放在 <a href="evidence.html">证据与方法</a>，这里只留结论。抹茶和咖啡的多酚大致同一量级（15 g 手冲约 150–300 mg 多酚，2 g 抹茶的儿茶素产品间差异极大），两者”抗氧化”的卖点都主要停在体外和机制层面。真正能区分两者的是咖啡因剂量（一份抹茶通常比一杯滴滤咖啡少）、抹茶里的 L-茶氨酸，以及你自己的耐受和睡眠反应。喝抹茶或绿茶时挤点柠檬汁，能减少儿茶素在偏碱性的肠道环境里被降解，代价几乎为零；不另外吃高剂量 EGCG 胶囊（与肝损伤病例有关）。</p>
+<p>咖啡这边：观察性研究里的健康关联不等于因果；2023 年一项 100 名成人的随机交叉试验比较了喝含咖啡因咖啡的日子和不喝的日子，看室性早搏、步数和睡眠时间，它小型、短期，推不出长期心血管风险。未过滤咖啡里的咖啡醇可能影响血脂；咖啡因影响血压、睡眠和焦虑感，因人而异。“护肝”“预防帕金森”这类说法要先说清是什么研究、什么人群。</p>
+<p>咖啡豆的三种烘焙状态（生豆、浅／中烘、深烘）原来做成了互动图，原样放在这一段下面（指到或点豆子看成分变化），成分按整颗种仁说明、趋势定性不报数。要点：生豆里的代表成分是绿原酸类、咖啡因、葫芦巴碱，以及细胞壁多糖、脂质、蛋白质和蔗糖；绿原酸类随烘焙加深总体减少，烘焙程度对它的影响通常大于阿拉比卡和罗布斯塔的品种差异；葫芦巴碱持续下降；咖啡因相对耐热，但不是完全不变。来源是 From Plantation to Cup: Changes in Bioactive Compounds during Coffee Processing（Foods，2021）和 Acids in coffee: A review of sensory measurements and meta-analysis of chemical composition（2022）。</p>
+<figure class="orig"><iframe src="../orig/foods-coffee.html" title="咖啡豆三种烘焙状态" loading="lazy" style="height:700px"></iframe><figcaption>原互动图：咖啡豆三种烘焙状态　·　来自「咖啡豆｜三种烘焙状态互动图」　·　<a href="../orig/foods-coffee.html">单独打开</a></figcaption></figure>
+<h2 id="豆乳与牛奶各管一件事">豆乳与牛奶：各管一件事</h2>
+<p>分工按现在的早餐改了：早餐奶昔的基底是无调整豆乳约 400 ml（你定的，图方便）；可可牛奶还是用牛奶，按胃肠耐受选普通或无乳糖牛奶。牛奶管的是钙、维生素 B12 和乳蛋白；无调整豆乳管的是大豆蛋白、不饱和脂肪酸、大豆异黄酮和卵磷脂，豆乳不含乳糖，但没强化的产品钙和 B12 通常低于牛奶，大豆脂质有助于脂溶性营养吸收。原页这句写的是”无调整豆乳 → 早餐果蔬奶昔”（Marusan 有机无调整豆乳约 400 mL，200 mL 两盒），现在就按这个来。豆乳的钙和 B12 偏低，靠牛奶、鱼罐头和别的餐补上。若反复腹泻要就医，不能只凭症状认定乳糖不耐受。</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Marusan 的大豆加工技术</th>
+<th>原理与作用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>脱皮与去胚轴</td>
+<td>减轻苦涩味，也可能损失部分植物化学成分</td>
+</tr>
+<tr class="even">
+<td>两阶段精细研磨</td>
+<td>减小颗粒，改善细腻度</td>
+</tr>
+<tr class="odd">
+<td>氮气隔氧</td>
+<td>降低氧浓度，抑制酶促脂质氧化</td>
+</tr>
+<tr class="even">
+<td>加热与酶失活</td>
+<td>抑制脂氧合酶活性</td>
+</tr>
+<tr class="odd">
+<td>真空脱臭</td>
+<td>去除部分挥发性异味</td>
+</tr>
+<tr class="even">
+<td>双重高压均质</td>
+<td>改善颗粒分散性与物理稳定性</td>
+</tr>
+<tr class="odd">
+<td>UHT 杀菌</td>
+<td>保障微生物安全</td>
+</tr>
+<tr class="even">
+<td>无菌灌装</td>
+<td>支持未开封常温保存</td>
+</tr>
+</tbody>
+</table></div>
+<p>豆腥味的来路：大豆一破碎，脂氧合酶、氧气和不饱和脂质碰到一起，生成氧化产物和豆腥味；氮气置换和加热就是在这一步把链条掐断，实际营养保留率要检测。研磨和均质改善的是物理稳定性，合规的食品添加剂不因此就有害。</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>技术</th>
+<th>Marusan</th>
+<th>Kikkoman</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>原料筛选</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr class="even">
+<td>原料温度管理</td>
+<td>未详细公开</td>
+<td>有公开资料</td>
+</tr>
+<tr class="odd">
+<td>脱皮</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr class="even">
+<td>去胚轴</td>
+<td>有相关资料</td>
+<td>未明确</td>
+</tr>
+<tr class="odd">
+<td>两阶段研磨</td>
+<td>有相关资料</td>
+<td>未详细公开</td>
+</tr>
+<tr class="even">
+<td>氮气隔氧</td>
+<td>有相关资料</td>
+<td>未详细公开</td>
+</tr>
+<tr class="odd">
+<td>真空脱臭</td>
+<td>有相关资料</td>
+<td>有相关技术</td>
+</tr>
+<tr class="even">
+<td>双重均质</td>
+<td>有相关资料</td>
+<td>未详细公开</td>
+</tr>
+<tr class="odd">
+<td>高温杀菌与无菌灌装</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr class="even">
+<td>高浓度豆乳</td>
+<td>有</td>
+<td>有</td>
+</tr>
+</tbody>
+</table></div>
+<p>Marusan 公开资料侧重氧化控制、风味和均质，Kikkoman 体现原料管理、规模化生产和加工积累。未公开不代表没有采用，没有独立对照实验，判断不了两家营养保留率谁高。</p>
+<p>豆腐和豆乳共用前半段：大豆筛选 → 预处理 → 研磨与蛋白质抽提 → 加热 → 豆渣分离 → 豆乳；豆腐再往下走：豆乳 → 加凝固剂 → 蛋白质凝胶化 → 成型 → 包装，品质取决于蛋白质浓度、凝固条件、持水性和凝胶结构。Marusan 饮用豆乳的工艺不能直接当成它的豆腐工艺（待查）。包装上，200 mL 小盒现开现用、少一道开封后储存；1 L 装单位成本和包装消耗低，开封后冷藏尽快喝完。工业隔氧管的是生产阶段，不是开封后永久隔氧，目前没有定量证据说小包装营养保留明显好于正确冷藏的大包装。厂商资料是此前讨论时记的入口（Marusan 工厂介绍、豆乳工艺、有机无调整豆乳，Kikkoman 豆乳生产工艺、豆乳一丁），保存时没逐页重新核对。</p>
+<h2 id="肉类与海鲜从肌纤维倒推营养">肉类与海鲜：从肌纤维倒推营养</h2>
+<p>不同动物性食物的营养差异，可以从肌肉干什么活、物种怎么代谢、生活在什么环境、吃什么来理解。</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>特征</th>
+<th>红肌（I 型慢肌）</th>
+<th>白肌（快肌）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>主要供能</td>
+<td>有氧氧化</td>
+<td>无氧糖酵解、磷酸原系统</td>
+</tr>
+<tr class="even">
+<td>线粒体</td>
+<td>较多</td>
+<td>较少</td>
+</tr>
+<tr class="odd">
+<td>肌红蛋白</td>
+<td>丰富，肉色较深</td>
+<td>较少，肉色较浅</td>
+</tr>
+<tr class="even">
+<td>毛细血管</td>
+<td>较密</td>
+<td>较疏</td>
+</tr>
+<tr class="odd">
+<td>特点</td>
+<td>持久、抗疲劳</td>
+<td>爆发力强、易疲劳</td>
+</tr>
+</tbody>
+</table></div>
+<p>肌红蛋白是含铁蛋白，所以肉色深浅和铁含量是一起走的。牛后腿承担支撑、行走这类持续活动，通常偏红；鸡胸肌偏白；里脊（腰内肌）活动少，较嫩、脂肪低。肌纤维比例随部位和个体变，人体骨骼肌也不是 I 型、II 型各占一半。肌酸在快肌里可能更高，因为快肌要快速供能；所以”运动量大的部位肌酸高”不准，准确的说法是”需要爆发发力的肌肉更依赖磷酸原系统”，牛后腿兼有持续支撑和蹬踢。</p>
+<p>猪肉的维生素 B1 有部位差异：里脊（ヒレ）约 1.32 mg、腿肉约 0.90 mg、肩肉约 0.66 mg、五花约 0.51 mg（出处应是日本食品标准成分表，待查测定口径）。猪肉 B1 通常高于牛肉；B1 的活性形式 TPP 参与丙酮酸脱氢酶这类步骤。“猪因骨骼肌糖酵解通量高而储存更多 B1”这个机制还没有可靠来源（待查）。B12 主要由微生物合成：反刍动物的瘤胃微生物用饲料里的钴合成 B12，猪、鸡这类单胃动物更多靠饲料；反刍动物瘤胃能合成 B1，也不等于”随用随有”。</p>
+<p>冷水环境会影响细胞膜的脂肪酸组成，低温适应时增加不饱和脂肪酸来维持膜的流动性；鱼的 EPA、DHA 还来自食物链（藻类、浮游生物、小鱼）。只凭脂肪酸组成分不出冷水鱼和热带鱼，三文鱼也不宜概括成”抗炎脂肪包”。生蚝这类滤食性贝类从食物和水体里积累矿物质，含量随物种、环境和生长条件变；消化腺是内脏组织的一部分，颜色本身判断不了它是营养仓库还是排泄物。总的做法是轮换不同的鱼和肉，具体数字再对照可靠的成分数据。</p>
+<h2 id="便利店为什么基础菜便宜">便利店为什么基础菜便宜</h2>
+<p>原话开头：“这就是为什么便利店能把秋葵、菠菜、鸡蛋、牛奶的价格压得便宜的原因。”这套做法叫引流商品（Loss Leader）：挑高频、刚需、对价格敏感的基础商品，靠大规模包销压低供应链成本，零售价压到微利甚至平本。旁边紧挨着摆低频、非刚需、冲动消费的嗜好品，毛利定高，用来回收利润、摊掉冷柜和货架的坪效成本。</p>
+<p>逻辑是两步：低价刚需品把有明确采购计划的人吸进店，平价标签让人觉得”这家店整体便宜”，对周边商品的价格不再警惕；买刚需品时顺手拿的高毛利商品和配菜，才把客单价和利润拉上去。对买菜的人来说，便宜的那几样可以放心买，顺手拿的东西才值得看一眼价格（补写）。</p>
+<h2 id="这组食材成分图的规矩">这组食材成分图的规矩</h2>
+<p>上面咖啡和可可那两张互动图，是一组”食材图谱”里先做出来的。原页定的规矩：一次只做一个对象，不并行、不把几种食材塞进一张总图；动手前先定具体品种、部位、产品形态和图的重点，品种或部位会改变成分数据时，不能拿一种样本代表全部；结构要忠实，简化画法注明”示意图／非比例”，不确定处宁可留白；数值注明来源、单位和计量基准（每 100 g、可食部或干重），没有可靠来源不写精确比例；分开标示测得的成分、已知的生化作用和仍不确定的健康推论，不把体外机制画成确定的人体获益；每张图一个主视觉、少量标注加必要的局部放大窗；交付前逐项复核结构、标签、数值、单位、来源和可读性，修好当前这张再做下一张。</p>
+<p>分批计划：第一批是咖啡豆（已完成）、鱼肉剖面加肌动蛋白／肌球蛋白小窗（先定鱼种和部位）、橄榄果（果实结构、油脂来源，带出初榨和精炼的差别）；第二批蔬菜：西兰花、胡萝卜、番茄；第三批大豆、纳豆、豆腐，分别制图，不把原料、发酵品和豆制品的成分混在一起；第四批坚果：核桃、杏仁、腰果、夏威夷果，每种单独画、同一基准比较；第五批水果：蓝莓、芒果。可可那张不在清单里，是另外做的。原页状态是”待补充”。</p>
+<blockquote class="src"><p>原笔记（13 篇）：鱼罐头选购与成分对比：Hagoromo ／ by Amazon ／ 7-Eleven、青花鱼罐头去腥与风味搭配、长周期储备体系中深海鱼罐头与植物食材对传统肉类的营养替代逻辑、可可粉与巧克力：营养与注意事项、膳食植物化学物与运动的生理权重评估笔记、抹茶和咖啡豆（审核版）、药理学拆解咖啡夸大功效的逻辑、咖啡豆｜三种烘焙状态互动图、豆乳与牛奶的营养分工及食品加工技术、肉类与海鲜营养差异：肌纤维、代谢与环境、肠胃容易受刺激：不吃刺激性调味料、Loss Leader引流商品 ／ 亏损或微利商品、食材图谱系列｜制作约束与分批计划 这几篇改写前的原稿已找不回，按现在的版本写：药理学拆解咖啡夸大功效的逻辑、肉类与海鲜营养差异：肌纤维、代谢与环境</p>
+</blockquote>
+</article>
+<nav class="pn"><a href="map.html"><span>← 01</span>总纲：身体作为输入与输出</a><a class="n" href="plants.html"><span>03 →</span>植物结构与加工</a></nav>
+</main>
+</body>
+</html>

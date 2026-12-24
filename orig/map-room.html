@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>生活系统｜Functional Medicine</title>
+<style>
+:root{color-scheme:light;--page:#f5f3ed;--paper:#fbfaf6;--wall:#f1eee5;--wall-side:#ebe7dc;--floor:#e6e1d5;--ink:#30352f;--muted:#666b62;--line:#b8b6aa;--soft-line:#d8d5ca;--accent:#a75038;--accent-soft:#f2e3dc;--leaf:#dfe6d8;--tomato:#ead9cf;--gold:#e9e1ca;--blue:#dce5e3;--text:#30352f;--shadow:0 1px 2px rgba(40,38,32,.045)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--page);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif;font-size:16px;line-height:1.55}.shell{max-width:1440px;margin:auto;padding:28px 36px 38px}.masthead{display:flex;justify-content:space-between;gap:24px;align-items:end;padding:4px 0 22px;border-bottom:1px solid var(--line)}.kicker,.meta,.detail-label,.source-title{font-size:13px;letter-spacing:.08em;color:var(--muted)}.kicker{font-weight:600}.masthead h1{font-size:36px;line-height:1.16;letter-spacing:.015em;margin:7px 0 5px;font-weight:620}.intro{margin:0;color:var(--muted);max-width:620px}.stamp{text-align:right;color:var(--muted);font-size:14px;line-height:1.55}.stamp strong{display:block;color:var(--ink);font-size:14px;font-weight:600;letter-spacing:.08em}.category-nav{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin:16px 0 14px;border-bottom:1px solid var(--soft-line)}.category-nav button{font:inherit;font-size:14px;color:var(--muted);background:transparent;border:0;border-bottom:2px solid transparent;padding:9px 2px 11px;min-height:44px;cursor:pointer}.category-nav button:hover,.category-nav button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--accent)}button:focus-visible,a:focus-visible,.obj:focus-visible{outline:3px solid #a75038;outline-offset:3px}.instruction{display:flex;justify-content:space-between;gap:14px;align-items:center;margin:0 0 12px;color:var(--muted);font-size:14px}.instruction .key{font-size:13px;white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(310px,.78fr);gap:28px;align-items:stretch}.scene-panel{min-width:0}.scene-wrap{background:var(--paper);border:1px solid var(--soft-line);box-shadow:var(--shadow);overflow:hidden}.scene{display:block;width:100%;height:auto;min-height:410px}.detail-panel{background:var(--paper);border:1px solid var(--soft-line);padding:23px 24px 18px;display:flex;flex-direction:column;min-height:500px;box-shadow:var(--shadow)}.detail-top{display:flex;justify-content:space-between;gap:12px;padding-bottom:11px;border-bottom:1px solid var(--soft-line);color:var(--muted);font-size:13px}.detail-code{letter-spacing:.08em}.detail-panel h2{font-size:28px;line-height:1.2;font-weight:630;margin:18px 0 8px}.summary{color:var(--muted);margin:0 0 17px}.detail-section{padding:13px 0 12px;border-top:1px solid var(--soft-line)}.detail-section h3{margin:0 0 6px;font-size:14px;letter-spacing:.06em;font-weight:650}.detail-section p{margin:0}.detail-section ul{padding-left:20px;margin:5px 0 0}.detail-section li{margin:0 0 7px}.boundary{margin-top:13px;padding:9px 0 9px 12px;border-left:2px solid var(--accent);color:var(--muted)}.boundary strong{display:block;color:var(--ink);font-size:13px;letter-spacing:.06em;margin-bottom:2px}.sources{margin-top:auto;padding-top:15px}.source-title{margin-bottom:7px}.sources a{display:block;padding:8px 0;border-top:1px solid var(--soft-line);color:var(--ink);text-decoration:none;font-size:14px}.sources a:hover{text-decoration:underline;text-underline-offset:3px;color:var(--accent)}.directory{margin-top:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.directory summary{cursor:pointer;list-style:none;padding:12px 0;min-height:48px;color:var(--muted);font-size:14px;letter-spacing:.07em}.directory summary::-webkit-details-marker{display:none}.directory summary::after{content:"＋";float:right;color:var(--ink)}.directory[open] summary::after{content:"－"}.directory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:2px 0 18px}.directory-group h3{margin:0 0 5px;font-size:14px;color:var(--muted);font-weight:550}.directory-group button{display:block;width:100%;min-height:44px;padding:8px 0;border:0;border-top:1px solid var(--soft-line);background:transparent;text-align:left;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}.directory-group button:hover,.directory-group button[aria-pressed="true"]{color:var(--accent)}.footer{display:flex;justify-content:space-between;gap:20px;margin-top:15px;color:var(--muted);font-size:13px}.footer a{color:inherit;text-underline-offset:3px}
+/* The drawing is deliberately open and continuous: no grid, circular hotspots, or photo backdrop. */
+.scene .wall{fill:var(--wall);stroke:var(--ink);stroke-width:2.1;stroke-linejoin:round}.scene .side{fill:var(--wall-side);stroke:var(--ink);stroke-width:2.1;stroke-linejoin:round}.scene .floor{fill:var(--floor);stroke:var(--ink);stroke-width:2.1;stroke-linejoin:round}.scene .room-line{fill:none;stroke:var(--line);stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}.scene .ink{fill:none;stroke:var(--ink);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.scene .thin{fill:none;stroke:var(--ink);stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}.scene .soft-fill{fill:var(--paper);stroke:var(--ink);stroke-width:2.1;stroke-linejoin:round}.scene .leaf-fill{fill:var(--leaf);stroke:var(--ink);stroke-width:2.1;stroke-linejoin:round}.scene .warm-fill{fill:var(--tomato);stroke:var(--ink);stroke-width:2.1;stroke-linejoin:round}.scene .gold-fill{fill:var(--gold);stroke:var(--ink);stroke-width:2.1;stroke-linejoin:round}.scene .blue-fill{fill:var(--blue);stroke:var(--ink);stroke-width:2.1;stroke-linejoin:round}.scene .scene-heading{fill:var(--muted);font-size:14px;letter-spacing:.13em}.scene .object-label{fill:var(--ink);font-size:16px;font-weight:560}.scene .small-label{fill:var(--muted);font-size:14px}.obj{cursor:pointer;outline:none}.obj .stroke{transition:stroke .16s ease,fill .16s ease}.obj:hover .stroke,.obj:focus-visible .stroke,.obj.is-selected .stroke{stroke:var(--accent);stroke-width:2.8}.obj.is-selected .accent-fill{fill:var(--accent-soft)}.obj:hover text,.obj:focus-visible text,.obj.is-selected text{fill:var(--accent)}.obj:focus-visible .stroke{stroke-width:3.2}.scene .water{stroke:#6d9291;fill:none;stroke-width:1.8;stroke-linecap:round}.scene .fabric{fill:#e5ded0;stroke:var(--ink);stroke-width:2.1;stroke-linejoin:round}.scene .wood{fill:#e4d6c2;stroke:var(--ink);stroke-width:2.1;stroke-linejoin:round}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#1a1d1a;--paper:#222622;--wall:#292e29;--wall-side:#242924;--floor:#30322c;--ink:#e4e5dc;--muted:#b1b5aa;--line:#74796e;--soft-line:#444940;--accent:#e19678;--accent-soft:#4b342d;--leaf:#39463a;--tomato:#503a32;--gold:#4b4532;--blue:#354544;--text:#e4e5dc;--shadow:none}.scene .water{stroke:#9bbdbc}}
+@media(max-width:1000px){.shell{padding:24px}.layout{grid-template-columns:minmax(0,1.45fr) minmax(280px,.8fr);gap:18px}.detail-panel{padding:20px;min-height:unset}.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.scene{min-height:360px}}
+@media(max-width:720px){.shell{padding:18px 16px 26px}.masthead{align-items:flex-start;flex-direction:column;padding-bottom:17px;gap:8px}.masthead h1{font-size:30px}.stamp{text-align:left}.category-nav{gap:17px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.category-nav::-webkit-scrollbar{display:none}.category-nav button{white-space:nowrap}.instruction{align-items:flex-start;flex-direction:column;gap:1px}.layout{grid-template-columns:1fr;gap:14px}.scene-wrap{border-left:0;border-right:0}.scene{min-height:unset}.scene[data-zone="bath"] .obj:not([data-zone="bath"]),.scene[data-zone="food"] .obj:not([data-zone="food"]),.scene[data-zone="movement"] .obj:not([data-zone="movement"]),.scene[data-zone="sleep"] .obj:not([data-zone="sleep"]){display:none}.detail-panel{padding:18px 18px 16px;min-height:unset}.detail-panel h2{font-size:25px}.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.footer{display:block}.footer span{display:block;margin-bottom:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="masthead">
+  <div><div class="kicker">FUNCTIONAL MEDICINE / PERSONAL FIELD MAP</div><h1>生活系统</h1><p class="intro">从日常物件进入它背后的组成、机制与边界。</p></div>
+  <div class="stamp"><strong>生活 · 运动 · 营养</strong>一张房间里的可点击地图</div>
+</header>
+<nav class="category-nav" aria-label="生活系统区域">
+  <button type="button" data-category="bath" aria-pressed="false">清洁与用水</button>
+  <button type="button" data-category="food" aria-pressed="true">食物与营养</button>
+  <button type="button" data-category="movement" aria-pressed="false">运动与恢复</button>
+  <button type="button" data-category="sleep" aria-pressed="false">睡眠与衣物</button>
+</nav>
+<p class="instruction"><span>直接点击房间里的物件，查看相关笔记。</span><span class="key">可用 Tab 聚焦 · Enter 打开</span></p>
+<section class="layout">
+  <div class="scene-panel">
+    <div class="scene-wrap">
+      <svg class="scene" id="scene" viewBox="0 0 1200 680" role="group" aria-label="一间简化的房间，包含清洁、食物、运动和睡眠物件。每个物件都可点击。" xmlns="http://www.w3.org/2000/svg">
+        <title>生活系统房间地图</title>
+        <desc>简单线描的开放式房间空间。浴室、食物、运动和睡眠物件分布在同一空间中，可直接点击物件查看相关笔记。</desc>
+        <!-- Open-front house: a single continuous room, with a clear wall and floor plane. -->
+        <path class="side" d="M90 235L166 212V430L90 456Z"/>
+        <path class="wall" d="M166 212L600 88L1034 212V430H166Z"/>
+        <path class="side" d="M1034 212L1110 235V456L1034 430Z"/>
+        <path class="floor" d="M90 456L166 430H1034L1110 456L600 625Z"/>
+        <path class="ink" d="M90 235L600 88L1110 235M90 235V456L600 625L1110 456V235"/>
+        <path class="room-line" d="M166 430L600 575L1034 430"/>
+        <!-- a single quiet window gives the room a back wall without turning it into a grid -->
+        <g aria-hidden="true">
+          <path class="room-line" d="M522 212H678V280H522Z"/>
+          <path class="room-line" d="M600 212V280M522 246H678"/>
+        </g>
+        <text class="scene-heading" x="190" y="254">清洁</text>
+        <text class="scene-heading" x="403" y="306">食物</text>
+        <text class="scene-heading" x="681" y="308">运动</text>
+        <text class="scene-heading" x="893" y="270">睡眠</text>
+        <!-- Bath: shower and shampoo bottle -->
+        <g class="obj" data-id="shower" role="button" tabindex="0" aria-label="花洒与皮肤清洁">
+          <path class="stroke ink" d="M180 279V314H224V329"/>
+          <path class="stroke soft-fill" d="M211 325L240 325L250 337L245 347H219L210 339Z"/>
+          <path class="water" d="M218 354L213 369M229 354L229 376M240 354L246 369"/>
+          <text class="object-label" x="177" y="398">花洒</text>
+        </g>
+        <g class="obj" data-id="shampoo" role="button" tabindex="0" aria-label="洗发水；暂无具体商品成分记录">
+          <path class="stroke soft-fill" d="M270 348H306V359L315 367V411Q315 418 307 418H269Q261 418 261 410V367L270 359Z"/>
+          <path class="stroke thin" d="M271 348V337H296V348M296 337H308V343H296M267 379H309M278 389H298"/>
+          <text class="object-label" x="259" y="445">洗发水</text>
+        </g>
+        <!-- Water filtration unit, placed by the shared wash / prep area -->
+        <g class="obj" data-id="purifier" role="button" tabindex="0" aria-label="净水器">
+          <path class="stroke soft-fill" d="M319 381H353V393L360 400V438H312V400L319 393Z"/>
+          <path class="stroke thin" d="M319 381V370H350V381M312 412H360M326 397H347V427H326Z"/>
+          <path class="stroke water" d="M336 364V376"/>
+          <text class="object-label" x="307" y="465">净水</text>
+        </g>
+        <!-- Dining table and food -->
+        <path class="wood" d="M379 420L615 420L655 437L418 437Z" aria-hidden="true"/>
+        <path class="room-line" d="M410 438V492M594 438V487" aria-hidden="true"/>
+        <g class="obj" data-id="greens" role="button" tabindex="0" aria-label="绿叶菜，查看植物细胞与营养来源">
+          <!-- Three distinct spinach-like blades, petioles and branching veins. -->
+          <path class="stroke leaf-fill" d="M432 379C418 371 409 356 414 343C418 333 428 335 432 345C436 333 446 334 449 345C452 359 442 372 432 379Z"/>
+          <path class="stroke leaf-fill" d="M434 378C430 360 435 343 446 331C454 323 463 328 460 340C470 333 478 340 473 351C466 365 450 375 434 378Z"/>
+          <path class="stroke leaf-fill" d="M435 378C444 364 457 355 469 356C480 357 481 367 473 375C464 383 449 384 435 378Z"/>
+          <path class="stroke thin" d="M432 379C428 363 425 350 425 339M432 365L418 351M434 354L446 339M435 372L462 361M440 366L458 350M435 379L430 391M435 379L442 391M435 379L451 389"/>
+          <text class="object-label" x="397" y="410">绿叶菜</text>
+        </g>
+        <g class="obj" data-id="tomato" transform="translate(-7 0)" role="button" tabindex="0" aria-label="番茄，查看类胡萝卜素与加工机制">
+          <!-- Lobed tomato body with stem and five-point calyx. -->
+          <path class="stroke warm-fill" d="M522 342C527 334 536 335 541 340C550 334 559 341 560 350C568 357 563 372 555 378C550 387 538 390 529 386C518 390 506 383 504 372C496 364 500 350 510 345C514 342 518 341 522 342Z"/>
+          <path class="stroke thin" d="M533 344C531 336 532 331 536 326M533 344L522 337L527 347L514 350L529 353L525 363L535 354L544 361L541 350L553 348L538 345L545 337Z"/>
+          <path class="stroke thin" d="M534 348C530 358 529 370 532 383M519 351C524 355 527 359 529 364M548 351C542 356 538 360 536 365"/>
+          <text class="object-label" x="490" y="410">番茄</text>
+        </g>
+        <g class="obj" data-id="carrot" transform="translate(-8 0)" role="button" tabindex="0" aria-label="胡萝卜，查看类胡萝卜素与加工机制">
+          <!-- Tapered root, crown, fine root ridges and fern-like leaves. -->
+          <path class="stroke leaf-fill" d="M580 344C575 334 569 326 566 317M581 344C584 333 588 322 586 313M582 344C592 335 599 327 603 319M575 333L565 331M573 328L570 322M585 332L595 329M587 325L584 319M592 336L602 335"/>
+          <path class="stroke gold-fill" d="M565 342C574 337 591 338 601 344C596 359 588 383 582 399C580 404 577 404 575 399C570 383 563 358 559 346Z"/>
+          <path class="stroke thin" d="M564 353L592 358M568 367L588 372M572 382L584 386M580 398L580 405"/>
+          <text class="object-label" x="552" y="420">胡萝卜</text>
+        </g>
+        <g class="obj" data-id="fruit" role="button" tabindex="0" aria-label="香蕉与蓝莓">
+          <!-- Curved banana plus a recognizable cluster of crowned blueberries. -->
+          <path class="stroke gold-fill" d="M600 368C610 379 624 378 637 367C633 382 622 391 610 388C602 386 597 378 600 368Z"/>
+          <path class="stroke thin" d="M600 368L597 365M637 367L641 364M607 372C615 379 625 378 632 372"/>
+          <path class="stroke blue-fill" d="M638 371C640 363 650 362 655 369C661 377 657 386 650 389C642 391 636 382 638 371Z"/>
+          <path class="stroke blue-fill" d="M655 378C658 369 668 369 673 376C678 384 673 393 666 395C658 396 653 387 655 378Z"/>
+          <path class="stroke blue-fill" d="M646 359C650 351 660 352 664 359C668 367 663 375 656 376C648 376 643 368 646 359Z"/>
+          <path class="stroke thin" d="M644 370L647 367L650 370L653 367L656 370M661 378L664 375L667 378L670 376M651 360L654 357L657 360L660 358"/>
+          <text class="object-label" x="620" y="412">香蕉与蓝莓</text>
+        </g>
+        <g class="obj" data-id="pantry" role="button" tabindex="0" aria-label="鱼罐头，圆柱罐身、卷边罐口和易拉环">
+          <!-- Cylindrical tin: rolled rim, recessed lid, pull tab and fish label. -->
+          <path class="stroke soft-fill" d="M423 451C423 445 478 445 478 451V482C478 489 423 489 423 482Z"/>
+          <path class="stroke thin" d="M423 451C423 457 478 457 478 451M423 482C423 489 478 489 478 482M428 453V480M473 453V480"/>
+          <path class="stroke soft-fill" d="M427 450C427 445 474 445 474 450C474 455 427 455 427 450Z"/>
+          <path class="stroke thin" d="M447 449C447 446 454 446 454 449L453 452C452 454 449 454 448 452Z"/>
+          <path class="stroke thin" d="M434 468C441 460 454 460 462 468C454 476 441 476 434 468ZM461 468L470 462V474Z"/>
+          <path class="stroke thin" d="M440 466L443 464L446 466"/>
+          <text class="object-label" x="422" y="514">鱼罐头</text>
+        </g>
+        <!-- Movement equipment: a seated chest-press machine plus a separate dumbbell. -->
+        <g class="obj" data-id="training" role="button" tabindex="0" aria-label="坐姿胸推机：座椅、靠背、推臂、手柄和配重">
+          <!-- Seated chest-press machine, shown as a simple structural line drawing. -->
+          <path class="stroke ink" d="M681 468H824M691 468V355M803 468V355M691 453H803"/>
+          <path class="stroke soft-fill" d="M665 388H687V442H665Z"/>
+          <path class="stroke thin" d="M665 398H687M665 408H687M665 418H687M665 428H687M676 388V378L691 366"/>
+          <path class="stroke ink" d="M691 355H803M702 363L728 388M792 363L766 388"/>
+          <circle class="stroke soft-fill" cx="702" cy="363" r="4.5"/>
+          <circle class="stroke soft-fill" cx="792" cy="363" r="4.5"/>
+          <path class="stroke soft-fill" d="M724 388H732V407H724ZM762 388H770V407H762Z"/>
+          <path class="stroke soft-fill" d="M730 370H764V420H730Z"/>
+          <path class="stroke thin" d="M736 376V414M758 376V414"/>
+          <path class="stroke soft-fill" d="M710 420H784V433H710Z"/>
+          <path class="stroke thin" d="M710 426H784M747 433V453M738 453H756"/>
+          <path class="stroke ink" d="M681 468V475M824 468V475"/>
+          <text class="object-label" x="698" y="503">胸推机</text>
+        </g>
+        <g class="obj" data-id="dumbbell" role="button" tabindex="0" aria-label="哑铃与抗阻训练">
+          <!-- Transparent hit area keeps the small implement clickable above the floor plane. -->
+          <rect x="596" y="445" width="70" height="54" fill="transparent" pointer-events="all" aria-hidden="true"/>
+          <!-- One dumbbell with two weighted heads and a short knurled handle. -->
+          <path class="stroke soft-fill" d="M601 455L609 450L617 454V469L609 473L601 468Z"/>
+          <path class="stroke thin" d="M605 453V470M610 452V471M617 461H646"/>
+          <path class="stroke soft-fill" d="M646 454L654 450L662 455V468L654 473L646 469Z"/>
+          <path class="stroke thin" d="M650 452V471M655 452V471"/>
+          <text class="object-label" x="607" y="495">哑铃</text>
+        </g>
+        <!-- Rest: a bed with visible layers and a hanging shirt -->
+        <g class="obj" data-id="clothes" role="button" tabindex="0" aria-label="中空纤维衣物：截留静止空气的保暖机制">
+          <!-- Hanger plus a properly shaped short-sleeve shirt: neckline, shoulders, sleeves, seams and hem. -->
+          <path class="stroke ink" d="M961 303C955 298 958 292 963 293C968 294 968 299 964 302L938 318H986L961 303Z"/>
+          <path class="stroke fabric" d="M948 321L958 314H964L975 321L991 328L1004 348L988 357L981 345V386H941V345L934 357L917 348L930 328Z"/>
+          <path class="stroke thin" d="M952 319C954 330 968 330 970 319M930 329L938 347M991 329L983 347M941 347V379M981 347V379M941 379H981M960 333V374"/>
+          <text class="object-label" x="898" y="408">中空纤维衣物</text>
+        </g>
+        <g class="obj" data-id="mattress" role="button" tabindex="0" aria-label="软弹簧床垫：软层、弹簧芯和支撑底层">
+          <!-- More complete cutaway: quilted comfort surface, pocketed coil core and support base. -->
+          <path class="stroke soft-fill" d="M852 424L1009 424L1060 442L902 442Z"/>
+          <path class="stroke thin" d="M874 424L924 442M914 424L964 442M954 424L1004 442M994 424L1044 442"/>
+          <path class="stroke fabric" d="M902 442H1060V449H902Z"/>
+          <path class="stroke soft-fill" d="M902 449H1060V470H902Z"/>
+          <path class="stroke fabric" d="M902 470H1060V478H902Z"/>
+          <path class="stroke soft-fill" d="M852 424V448L902 470V442Z"/>
+          <path class="stroke thin" d="M866 430L903 443M902 449H1060M902 470H1060M929 450V469M958 450V469M987 450V469M1016 450V469M1045 450V469M914 451C908 453 908 456 914 458C920 460 920 463 914 468M943 451C937 453 937 456 943 458C949 460 949 463 943 468M972 451C966 453 966 456 972 458C978 460 978 463 972 468M1001 451C995 453 995 456 1001 458C1007 460 1007 463 1001 468M1030 451C1024 453 1024 456 1030 458C1036 460 1036 463 1030 468"/>
+          <path class="stroke ink" d="M864 478V489M1048 478V489M858 489H1053"/>
+          <path class="stroke fabric" d="M873 407L918 397L947 408L901 419Z"/>
+          <path class="stroke thin" d="M882 412L918 404"/>
+          <text class="object-label" x="881" y="519">软弹簧床垫</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <aside class="detail-panel" id="detail" aria-live="polite" aria-atomic="true"></aside>
+</section>
+<details class="directory">
+  <summary>物件索引 / COMPONENT INDEX</summary>
+  <div class="directory-grid" id="directory"></div>
+</details>
+<footer class="footer"><span>内容来自你的 Functional Medicine 笔记；没有记录的单品成分或功效会明确留白。</span><span><a href="https://app.notion.com/p/41a3d285472681df9972fcb0379fb69a" target="_blank" rel="noopener">打开 Functional Medicine ↗</a></span></footer>
+</main>
+<script>
+const sources={
+  clean:"https://app.notion.com/p/2683d285472683a299c081615ae48a17",
+  purifier:"https://app.notion.com/p/41a3d285472681919456ea1ca0c3568e",
+  plant:"https://app.notion.com/p/41f3d2854726816cae5de18b842c8b31",
+  process:"https://app.notion.com/p/1e73d2854726826f8ba8015e60274fcb",
+  diet:"https://app.notion.com/p/41a3d285472681cda574eb24319af056",
+  fish:"https://app.notion.com/p/9513d2854726825886ec81679873e214",
+  training:"https://app.notion.com/p/41a3d2854726813b8e6df7cb58b285b6",
+  mattress:"https://app.notion.com/p/41a3d2854726810d8127e044a1ad18c1",
+  textiles:"https://app.notion.com/p/41a3d285472681b8a33bc6fe27fce220",
+  springStudy:"http://nldxb.njfu.edu.cn/CN/10.3969/j.jssn.1000-2006.2012.06.022",
+  hollowTextile:"https://www.sciencedirect.com/science/article/pii/S1359835X24002781"
+};
+const items=[
+ {id:"shower",name:"花洒与皮肤清洁",category:"清洁与用水",zone:"bath",structure:"清洁面对的是汗液、皮脂、环境污物和可见残留；角质层与表面脂质共同参与皮肤屏障。",mechanism:["水可以带走部分水溶性物质和松散颗粒；表面活性剂帮助油脂分散，再随水冲洗。","清洁效果和刺激性取决于完整配方、用量、接触方式、摩擦以及个人皮肤状态。"],boundary:"不以灭菌或彻底去油为目标；洗浴频率、水温与时长要结合活动量、气候和耐受调整。",sourceNames:[["皮肤清洁与洗浴",sources.clean]]},
+ {id:"shampoo",name:"洗发水",category:"清洁与用水",zone:"bath",structure:"当前笔记讨论了通用清洁机制，没有具体洗发水品牌或成分表。",mechanism:["清洁产品的作用与完整配方、使用量、接触方式和个人头皮耐受有关。","如果头皮持续不适，先减少可疑刺激与摩擦；反复发作可寻求专业评估。"],boundary:"缺少单品成分、浓度和产品功效记录；这里不推测洗发水的具体成分或效果。",sourceNames:[["皮肤清洁与洗浴",sources.clean]]},
+ {id:"purifier",name:"净水器",category:"清洁与用水",zone:"bath",structure:"中空纤维膜由带微孔的细管状纤维构成，水在压力作用下穿过膜壁。",mechanism:["符合截留条件的悬浮颗粒更容易被拦截，可降低浑浊度。","实际过滤效果受颗粒尺寸、孔径分布、滤芯完整性、流量和使用状态影响。"],boundary:"物理截留不能说明可以去除溶解物、离子或所有化学污染物；按产品说明维护更换。",sourceNames:[["净水器",sources.purifier]]},
+ {id:"greens",name:"绿叶菜",category:"食物与营养",zone:"food",structure:"绿叶菜主要吃到叶绿体与细胞液。叶绿体相关成分包括维生素 K1、E、β-胡萝卜素、叶黄素、叶绿素（中心含镁），也有维生素 C 和叶酸。",mechanism:["植物细胞壁提供膳食纤维；水溶性维生素可能随切割、烹煮和汤汁处理而变化。","菠菜的草酸位于细胞液中，可能影响钙吸收；焯水会降低部分草酸，也可能带走一些水溶性营养素。"],boundary:"具体营养量取决于品种、份量、储存和做法，不能只凭“吃了绿叶菜”判断营养是否充足。",sourceNames:[["植物细胞结构与营养来源",sources.plant],["蔬菜加工与营养变化",sources.process]]},
+ {id:"tomato",name:"番茄",category:"食物与营养",zone:"food",structure:"番茄的有色体含番茄红素等类胡萝卜素；这些成分位于植物细胞结构之中。",mechanism:["切碎或加热会改变食物基质；同餐脂肪也会影响类胡萝卜素的生物利用度。","番茄酱和熟番茄可作为与生番茄不同的加工形态来理解。"],boundary:"效果受品种、加工和整餐影响，不用一个固定倍数代表所有番茄制品。",sourceNames:[["植物细胞结构与营养来源",sources.plant],["蔬菜加工与营养变化",sources.process]]},
+ {id:"carrot",name:"胡萝卜",category:"食物与营养",zone:"food",structure:"胡萝卜等植物的有色体含 β-胡萝卜素等类胡萝卜素。",mechanism:["细胞结构、切碎或加热会改变食物基质；与含脂肪食物同餐也会影响吸收条件。"],boundary:"笔记没有给出适用于所有胡萝卜做法的固定吸收率或单品营养数字。",sourceNames:[["植物细胞结构与营养来源",sources.plant],["蔬菜加工与营养变化",sources.process]]},
+ {id:"fruit",name:"香蕉与蓝莓",category:"食物与营养",zone:"food",structure:"日常食材清单里记录了蓝莓、香蕉等水果；一般而言，水果的细胞液包含水、糖、有机酸等成分。",mechanism:["水果种类、品种、份量与加工方式都会影响实际营养构成。","冷冻、榨汁或加热对不同食材和营养素的影响并不相同。"],boundary:"当前笔记没有列出蓝莓或香蕉的具体产品成分表，也不能用通用细胞机制代替单品数据。",sourceNames:[["日常食材清单与饮食调整原则",sources.diet],["植物细胞结构与营养来源",sources.plant],["蔬菜加工与营养变化",sources.process]]},
+ {id:"pantry",name:"鱼罐头与日常食材",category:"食物与营养",zone:"food",structure:"日常食材清单包含鱼类罐头、蔬菜、蓝莓、意大利面、坚果、鸡蛋、奶类和纳豆。",mechanism:["食物份量可结合食欲、体重趋势、活动量和健康目标调整。","罐头、发酵食品和其他加工食品的钠含量因产品而异，适合看具体标签。"],boundary:"食材名称本身不能证明能量、蛋白质或微量营养素一定充足；鱼罐头的具体营养与钠含量要看产品标签。",sourceNames:[["日常食材清单与饮食调整原则",sources.diet],["青花鱼罐头去腥与风味搭配",sources.fish]]},
+ {id:"training",name:"胸推机与抗阻训练",category:"运动与恢复",zone:"movement",structure:"通用坐姿胸推机由座椅、靠背、推臂、握把和阻力机构组成；不同型号的配重与连杆结构会不同。",mechanism:["推握把时，推臂把外部阻力传到手部，动作主要由肩关节水平内收与肘关节伸展完成。","胸推机是实现抗阻训练的一种工具；训练安排仍需结合动作技术、负荷、睡眠、恢复和既往伤病。"],boundary:"Functional Medicine 笔记讨论的是有氧与抗阻训练原则，不是胸推机型号说明或个人训练处方；图中是通用结构示意。",sourceNames:[["健身策略调整",sources.training]]},
+ {id:"dumbbell",name:"哑铃与抗阻训练",category:"运动与恢复",zone:"movement",structure:"哑铃是一种可用于抗阻训练的工具，工具本身不决定训练效果。",mechanism:["抗阻运动可用于维持肌力并给骨骼适当负荷。","动作、负荷、训练计划、技术和恢复共同影响训练体验；逐步增加负荷比追求固定数字更稳妥。"],boundary:"不同人没有一个统一的理想哑铃重量；已有伤病或健康问题应结合专业建议。",sourceNames:[["健身策略调整",sources.training]]},
+ {id:"mattress",name:"软弹簧床垫",category:"睡眠与衣物",zone:"sleep",structure:"弹簧床芯 + 表层舒适层 + 底部支撑层。弹簧的形状、尺寸、排列与连接方式决定床芯受压和回弹的分布。",mechanism:["受压时弹簧发生形变并储存弹性势能；卸载后回弹，形成弹性承托。","弹簧单元的形状、尺寸及排列会改变局部硬度与弹性梯度；表层决定肩髋的贴合空间，底层支撑限制骨盆过度下陷。"],experience:"柔软不等于支撑更好。一项弹簧床芯研究发现，测试中的圆柱袋装弹簧床芯过软时较容易出现臀部下陷，影响脊柱支撑；这不能直接代表所有弹簧床垫。",boundary:"当前 Functional Medicine 笔记没有记录具体软弹簧型号、结构参数或实测睡感；这里是弹簧床芯的一般机制，不是对某个产品的适配结论。",sourceNames:[["床垫材质、身体需求与睡感",sources.mattress],["弹簧床芯对床垫性能及卧姿舒适性的影响",sources.springStudy]]},
+ {id:"clothes",name:"中空纤维衣物",category:"睡眠与衣物",zone:"sleep",structure:"中空纤维（常见中空聚酯纤维）截面有空腔；纤维组成纱线和织物后，空腔与织物孔隙共同形成空气层。",mechanism:["纤维与织物结构把较少流动的空气留在身体附近；静止空气降低热传递，因此有轻量保暖的潜力。","纺织加工或穿着受压会压扁中空结构、减少被困空气，保暖表现可能下降；中空并不自动等于高保暖。","透气与透湿取决于织物孔隙、织法、混纺、层数和整衣结构，不能只凭纤维名称判断。"],experience:"中空结构的目标是用较轻的材料留住空气；穿着时的暖、闷、排汗感仍由纤维、织物和整衣结构共同决定。",boundary:"现有笔记描述的是中空聚酯纤维作为被芯填充，不是具体衣服；此处把同一材料机制作为衣物索引，具体成分和性能需看衣物标签与产品测试。",sourceNames:[["衣服与被子的保暖、透气和材质",sources.textiles],["中空纱线织物的保温与传热机制研究",sources.hollowTextile]]}
+];
+const categories=[{id:"bath",name:"清洁与用水"},{id:"food",name:"食物与营养"},{id:"movement",name:"运动与恢复"},{id:"sleep",name:"睡眠与衣物"}];
+const mobileViews={bath:"72 165 360 410",food:"350 310 380 350",movement:"585 260 355 360",sleep:"825 220 350 390"};
+let selectedId="greens";
+const scene=document.getElementById("scene");
+const detail=document.getElementById("detail");
+function esc(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function currentItem(){return items.find(x=>x.id===selectedId)||items[0]}
+function updateView(){const item=currentItem();scene.dataset.zone=item.zone;document.querySelectorAll(".obj").forEach(el=>{const object=items.find(x=>x.id===el.dataset.id);if(object)el.dataset.zone=object.zone});if(window.matchMedia("(max-width: 720px)").matches){scene.setAttribute("viewBox",mobileViews[item.zone]||"0 0 1200 680")}else{scene.setAttribute("viewBox","0 0 1200 680")}}
+function selectItem(id){const item=items.find(x=>x.id===id);if(!item)return;selectedId=id;
+ document.querySelectorAll(".obj").forEach(el=>el.classList.toggle("is-selected",el.dataset.id===id));
+ document.querySelectorAll(".directory-group button").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.id===id)));
+ document.querySelectorAll(".category-nav button").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.category===item.zone)));
+ const sourceLinks=item.sourceNames.map(([name,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)} ↗</a>`).join("");
+ const mechanism=item.mechanism.map(text=>`<li>${esc(text)}</li>`).join("");
+ const experience=item.experience?`<section class="detail-section"><h3>使用表现</h3><p>${esc(item.experience)}</p></section>`:"";
+ detail.innerHTML=`<div class="detail-top"><span>${esc(item.category)}</span><span class="detail-code">${String(items.indexOf(item)+1).padStart(2,"0")} / ${String(items.length).padStart(2,"0")}</span></div><h2>${esc(item.name)}</h2><section class="detail-section"><h3>材料 / 结构</h3><p>${esc(item.structure)}</p></section><section class="detail-section"><h3>作用机制</h3><ul>${mechanism}</ul></section>${experience}${item.boundary?`<div class="boundary"><strong>资料边界</strong>${esc(item.boundary)}</div>`:""}<div class="sources"><div class="source-title">相关笔记与研究</div>${sourceLinks}</div>`;
+ updateView();
+}
+const directory=document.getElementById("directory");
+for(const category of categories){const group=document.createElement("section");group.className="directory-group";group.innerHTML=`<h3>${esc(category.name)}</h3>`;for(const item of items.filter(x=>x.zone===category.id)){const button=document.createElement("button");button.type="button";button.dataset.id=item.id;button.setAttribute("aria-pressed",String(item.id===selectedId));button.textContent=item.name;button.addEventListener("click",()=>selectItem(item.id));group.appendChild(button)}directory.appendChild(group)}
+document.querySelectorAll(".obj").forEach(el=>{el.addEventListener("click",()=>selectItem(el.dataset.id));el.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();selectItem(el.dataset.id)}})});
+document.querySelectorAll(".category-nav button").forEach(button=>button.addEventListener("click",()=>{const next=items.find(x=>x.zone===button.dataset.category);if(next)selectItem(next.id)}));
+window.addEventListener("resize",updateView,{passive:true});selectItem(selectedId);
+</script>
+</body>
+</html>

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光照、氨基酸、压力与节律 · 生活系统笔记</title>
+<meta name="claude:search" content="生活系统笔记的一篇讲解页，暗底紫色技术笔记风格，把身体看成输入、加工、调控、输出，带可操作的小图和原笔记里的原图。">
+<style>
+:root{color-scheme:dark;
+--paper:#0c0b12;--ink:#e9e8f1;--mute:#9a97ad;--faint:#625f75;
+--rule:rgba(233,232,241,.18);--line:rgba(233,232,241,.08);--plane:rgba(255,255,255,.035);
+--g1:rgba(255,255,255,.035);--acc:#b1a6ff;--accfill:#6f5ce8;--accink:#fff;
+--hov:rgba(177,166,255,.10);--glow:rgba(177,166,255,.45);--link:#c3baff;--hin:#7fa8e6;--hbd:#e06d7b;--hfl:#86c9a0}
+:root[data-gn=light]{color-scheme:light;
+--paper:#f6f5f9;--ink:#17151f;--mute:#5f5c6f;--faint:#a19eb0;
+--rule:rgba(23,21,31,.22);--line:rgba(23,21,31,.09);--plane:rgba(23,21,31,.035);
+--g1:rgba(40,30,90,.06);--acc:#5a48d8;--accfill:#6a58e6;
+--hov:rgba(106,88,230,.09);--glow:transparent;--link:#4a3ac9;--hin:#2f6fc0;--hbd:#c0303f;--hfl:#2f8a55}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);scroll-padding-top:60px}
+html body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+code{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;font-size:.86em;background:var(--plane);padding:.1em .3em;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--plane);padding:14px 16px;line-height:1.55;border-left:1px solid var(--rule)}
+pre code{background:none;padding:0;font-size:13.5px;overflow-wrap:normal}
+mark{background:none;color:var(--acc);font-weight:600;text-shadow:0 0 14px var(--glow)}
+.mono{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace}
+.lbl{font:500 11px/1.4 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;align-items:center;gap:18px;padding:12px 0;font-size:14px}
+.bar a{color:var(--ink);text-decoration:none}
+.bar a:hover{color:var(--acc)}
+.bar .sp{flex:1}
+.bar .dim{color:var(--mute)}
+.thm{font:11px ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.12em;padding:4px 9px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer}
+.thm:hover{color:var(--acc);border-color:var(--acc)}
+/* 四角折线 */
+.box{position:relative;padding:20px 22px}
+.box::before,.box::after{content:"";position:absolute;inset:0;pointer-events:none;background-repeat:no-repeat;
+--c:var(--rule)}
+.box::before{background:linear-gradient(var(--c),var(--c)) top left/12px 1px,linear-gradient(var(--c),var(--c)) top left/1px 12px,
+linear-gradient(var(--c),var(--c)) top right/12px 1px,linear-gradient(var(--c),var(--c)) top right/1px 12px;background-repeat:no-repeat}
+.box::after{background:linear-gradient(var(--c),var(--c)) bottom left/12px 1px,linear-gradient(var(--c),var(--c)) bottom left/1px 12px,
+linear-gradient(var(--c),var(--c)) bottom right/12px 1px,linear-gradient(var(--c),var(--c)) bottom right/1px 12px;background-repeat:no-repeat}
+.tag{position:absolute;top:-9px;left:20px;background:var(--accfill);color:var(--accink);padding:0 6px;font:600 10.5px/18px ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.14em}
+
+.col{max-width:720px;margin:0 auto;padding:0 22px}
+.top{padding:64px 0 8px}
+.top .lbl b{color:var(--acc);font-weight:600;text-shadow:0 0 12px var(--glow)}
+h1{font-size:clamp(28px,4.6vw,40px);line-height:1.2;margin:14px 0 0;font-weight:700;letter-spacing:-.005em}
+article{padding:4px 0 32px}
+article>p:first-child{font-size:18.5px;line-height:1.75;margin:30px 0 12px;padding:2px 0 2px 18px;border-left:1px solid var(--acc)}
+h2{font-size:21px;line-height:1.35;margin:2.6em 0 .7em;padding-top:18px;border-top:1px solid var(--line);position:relative}
+h2::before{content:"";position:absolute;top:-1px;left:0;width:28px;height:1px;background:var(--acc);box-shadow:0 0 8px var(--glow)}
+h3{font-size:17.5px;margin:1.8em 0 .5em}
+table{border-collapse:collapse;font-size:14.5px;line-height:1.55;width:100%}
+.tw{overflow-x:auto;margin:1.4em 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;text-align:start;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px;border-bottom:1px solid var(--rule)}
+blockquote{margin:1.4em 0;padding:0 0 0 16px;border-left:1px solid var(--rule);color:var(--mute)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:28px 0 72px;border-top:1px solid var(--line);font-size:15px}
+.pn a{color:var(--ink);text-decoration:none;display:block}
+.pn a:hover{color:var(--acc)}
+.pn span{display:block;font:11px/1.8 ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;letter-spacing:.14em;color:var(--mute)}
+.pn .n{text-align:end}
+figure{margin:2.2em 0}figcaption{font-size:14px;line-height:1.7;color:var(--mute);margin-top:10px}figcaption a{color:var(--acc)}.src{font-size:13.5px;color:var(--mute);border-left:1px solid var(--acc)}figure.orig img{display:block;width:100%;height:auto;background:#fff;border-radius:4px}figure.orig iframe{display:block;width:100%;border:1px solid var(--line);border-radius:4px;background:#fff}.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}.gal img{flex:0 0 88%;scroll-snap-align:start;border:1px solid var(--line)}
+</style>
+<script>try{const s=localStorage.getItem("gn-mode");if(s)document.documentElement.dataset.gn=s}catch(e){}</script>
+</head>
+<body>
+<nav class="bar"><div class="col in"><a href="../index.html">生活系统笔记</a><span class="sp"></span><a href="curve.html" aria-label="上一篇">←</a><span class="dim mono">09 / 14</span><a href="training.html" aria-label="下一篇">→</a><button class="thm" type="button" onclick="const r=document.documentElement,n=r.dataset.gn==='light'?'dark':'light';r.dataset.gn=n;try{localStorage.setItem('gn-mode',n)}catch(e){}">亮 / 暗</button></div></nav>
+<main class="col">
+<div class="top"><div class="lbl"><b>09</b>　调控　·　融合 10 篇原笔记</div><h1>光照、氨基酸、压力与节律</h1></div>
+<article>
+<p>调控层管的是”什么时候做什么”：光照从眼睛进来给视交叉上核对表，决定夜里松果体什么时候放褪黑素；色氨酸是血清素唯一的原料，但吃进去的绝大部分在肝脏走了犬尿氨酸途径，只有约 1%–2% 进脑；压力分快慢两条轴，慢的那条出皮质醇，而皮质醇本身也有昼夜节律。同一个日光输入还走另一条和节律无关的通路：皮肤在 UVB 下合成维生素D。</p>
+<p>这一页是骨架里”输入·光照”和”调控”两格的全部内容（入口见<a href="map.html">总纲</a>）。现版本的主页”氨基酸、压力与昼夜节律”是 11 月改写后的样子，句式几乎全是”不能据此推断……“；原来的思路在血清素与色氨酸、褪黑素、皮质醇对色氨酸的截流效应、皮质醇与压力轴这四篇原稿里，下面以原稿为准写，改写版里站得住的更正用”原文 / 审核”附在后面。</p>
+<pre class="txt"><code>light(白天)       -&gt; 视网膜 -&gt; 视交叉上核(SCN)：对表           # 节律通路
+light.UVB         -&gt; 皮肤 -&gt; 维生素D                           # 另一条通路，和节律无关
+trp = 食物蛋白里的色氨酸                                       # 必需氨基酸，只能吃进来
+trp -&gt; 肝脏 犬尿氨酸途径                         (&gt; 90%)       [色氨酸2,3-双加氧酶 TDO；皮质醇可诱导它]
+trp -&gt; 血脑屏障(大分子中性氨基酸载体, 与别的氨基酸竞争)
+    -&gt; 脑内 血清素                               (约 1%–2%)    [需 B6]
+5-HT(肠道嗜铬细胞) -&gt; 血液 -&gt; 血小板储存                       # 全身 90% 以上的血清素，不进脑
+松果体(夜里, SCN 放行): 血清素 -&gt; 褪黑素                       # 夜里见强光会被压下去
+stress -&gt; SAM 轴 (秒级)          -&gt; 肾上腺素、去甲肾上腺素
+       -&gt; HPA 轴 (分钟到小时级)  -&gt; 皮质醇                     # 清晨最高，入睡前最低
+苯丙氨酸 -&gt; 酪氨酸 -&gt; 多巴胺 -&gt; 去甲肾上腺素 -&gt; 肾上腺素</code></pre>
+<figure class="f-rhythm box"><span class="tag">图 · 色氨酸的分流与 24 小时节律</span>
+<style>
+.f-rhythm{margin:2.2em 0;padding:34px 20px 18px}
+.f-rhythm svg{width:100%;height:auto;display:block;background-image:linear-gradient(var(--g1) 1px,transparent 1px),linear-gradient(90deg,var(--g1) 1px,transparent 1px);background-size:20px 20px;user-select:none;-webkit-user-select:none}
+.f-rhythm .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.f-rhythm button{font:12px ui-monospace,Menlo,Consolas,monospace;padding:7px 11px;min-height:36px;border:1px solid var(--rule);background:none;color:var(--ink);cursor:pointer}
+.f-rhythm button:hover{border-color:var(--acc);color:var(--acc)}
+.f-rhythm button.main,.f-rhythm button.on{background:var(--accfill);border-color:var(--accfill);color:var(--accink)}
+.f-rhythm input[type=range]{accent-color:var(--acc);width:110px}
+.f-rhythm label{display:inline-flex;align-items:center;gap:6px;font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--mute);min-height:36px}
+.f-rhythm label b{font-weight:400;color:var(--ink);min-width:4.6em}
+.f-rhythm .ro{margin:12px 0 0;font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+.f-rhythm .ro span{display:block;color:var(--mute)}
+.f-rhythm .ro span.cur{color:var(--ink)}
+.f-rhythm .mono{font:11px ui-monospace,Menlo,Consolas,monospace;fill:var(--mute)}
+.f-rhythm .zh{font-size:11.5px;fill:var(--mute)}
+.f-rhythm .zi{font-size:12px;fill:var(--ink)}
+.f-rhythm .sym{font:italic 13px Georgia,serif;fill:var(--ink)}
+.f-rhythm .tg rect{fill:var(--accfill)}
+.f-rhythm .tg text{font:600 10px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;fill:var(--accink)}
+</style>
+<svg viewBox="0 0 540 440" role="img" aria-label="色氨酸分流图：色氨酸池分成肝脏犬尿氨酸途径、脑内血清素和其他三路，压力调分流阀，光照接到血清素或视交叉上核；下方是皮质醇和褪黑素的 24 小时曲线">
+<defs>
+<pattern id="f-rhythm-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--acc);stroke-width:1"/></pattern>
+<marker id="f-rhythm-ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--mute)"/></marker>
+<marker id="f-rhythm-ara" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--acc)"/></marker>
+</defs>
+<g id="f-rhythm-g"></g>
+</svg>
+<div class="ctl">
+<button id="f-rhythm-m-o" class="on">原稿的说法</button>
+<button id="f-rhythm-m-r">审核后的说法</button>
+<button id="f-rhythm-nl">夜里开强光：关</button>
+<button id="f-rhythm-play" class="main">播放：走一天</button>
+</div>
+<div class="ctl">
+<label>压力 <input type="range" id="f-rhythm-s" min="0" max="100" step="1" value="30"><b id="f-rhythm-s-v"></b></label>
+<label>白天光照 <input type="range" id="f-rhythm-l" min="0" max="1" step="0.01" value="0.62"><b id="f-rhythm-l-v"></b></label>
+</div>
+<p class="ro" id="f-rhythm-ro"></p>
+<figcaption>上半是吃进去的色氨酸怎么分：绝大部分在肝脏走犬尿氨酸途径，进脑做血清素的只有约 1%–2%（这一路放大 20 倍画），皮质醇作用在肝脏那个分流阀上。拖压力滑块看阀门开大，拖光照滑块看光照接到哪里；两个按钮切换原稿和审核后的读法：原稿里光照是"白天攒血清素"，审核后光照接到视交叉上核去对表。下半是皮质醇早高、褪黑素夜高的 24 小时节律，可以打开"夜里开强光"，或点曲线区域把时刻游标移过去。分流比例和曲线形状都是示意，数值不对应个人情况。</figcaption>
+<script>
+{
+  const F = document.querySelector('.f-rhythm');
+  const $ = id => F.querySelector('#f-rhythm-' + id);
+  const svg = F.querySelector('svg'), G = $('g');
+  const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const tw = s => { let w = 0; for (const ch of s) w += /[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 10.5 : 6.4; return w; };
+  const tag = (x, y, s) => '<g class="tg"><rect x="' + x + '" y="' + (y - 11) + '" width="' + (tw(s) + 12).toFixed(1) + '" height="16"/><text x="' + (x + 6) + '" y="' + (y + 1) + '">' + s + '</text></g>';
+  const clamp = (a, lo, hi) => Math.max(lo, Math.min(hi, a));
+
+  /* ---------- 玩具模型（示意） ---------- */
+  const st = { mode: 'o', s: 30, l: 0.62, nl: false, t: 7.75 };
+  const lux = v => 300 * Math.pow(100000 / 300, v);                       // 滑块 0..1 → 300..100,000 lux
+  const lightF = v => clamp(Math.log10(lux(v) / 300) / Math.log10(10000 / 300), 0, 1.25) / 1.25;   // 0..1，10,000 lux 时约 0.8
+  function split(s) {                                                        // 色氨酸去向：分流阀开度随皮质醇变大
+    const v = 1 + 1.5 * s / 100;
+    const wk = 0.92 * v, wb = 0.015, wo = 0.065, T = wk + wb + wo;
+    return { kyn: wk / T, brain: wb / T, other: wo / T, valve: v };
+  }
+  function store(m, s, l) {                                                  // 原稿：白天"血清素储备"随光照涨；审核：光照不改储备
+    const b = split(s).brain / 0.015;
+    return m === 'o' ? b * (0.35 + 0.65 * lightF(l)) : 1;
+  }
+  const hrs = t => ((t % 24) + 24) % 24;
+  function cortisol(t, s, l) {                                               // 清晨最高、入睡前最低；压力让晚上降不下去
+    const h = hrs(t - 6), a = 0.6 + 0.4 * lightF(l);
+    let c = h < 1.75 ? 0.18 + 0.72 * a * Math.pow(h / 1.75, 1.5) : 0.12 + 0.78 * a * Math.exp(-(h - 1.75) / 4.5);
+    if (h >= 1.75) c += 0.32 * (s / 100) * (1 - Math.exp(-(h - 1.75) / 4));
+    return clamp(c, 0, 1);
+  }
+  function melatonin(t, m, s, l, nl) {                                       // 入夜开始升、后半夜高峰、天亮消失
+    const on = 21 + (nl ? 1.5 : 0), u = hrs(t - on);
+    let amp;
+    if (m === 'o') amp = clamp(0.25 + 0.75 * store('o', s, l), 0, 1) * (1 - 0.45 * s / 100);   // 原稿：储备越多越顺；皮质醇不降则升不上来
+    else amp = 0.55 + 0.45 * lightF(l);                                      // 审核：白天光照把表对准，夜间信号更分明
+    let v = u < 10 ? amp * Math.pow(Math.sin(Math.PI * u / 10), 1.4) : 0;
+    const tt = hrs(t);
+    if (nl && tt >= 21 && tt < 23.5) v *= 0.25;                              // 夜里见强光被压下去
+    return v;
+  }
+
+  /* ---------- 画面 ---------- */
+  const PX0 = 44, PX1 = 520, PY0 = 312, PY1 = 412;
+  const tx = t => PX0 + (PX1 - PX0) * t / 24, ty = v => PY1 - (PY1 - PY0) * v;
+  function strip() {
+    const L = ['输入', '加工', '调控', '输出'];
+    let s = '';
+    L.forEach((n, i) => {
+      const x = 150 + i * 96, on = i === 2;
+      s += '<rect x="' + x + '" y="8" width="86" height="20" style="fill:' + (on ? 'var(--accfill)' : 'none') + ';stroke:' + (on ? 'var(--accfill)' : 'var(--rule)') + '"/>';
+      s += '<text x="' + (x + 43) + '" y="22" text-anchor="middle" style="font:600 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;fill:' + (on ? 'var(--accink)' : 'var(--mute)') + '">' + n + '</text>';
+      if (i < 3) s += '<text class="mono" x="' + (x + 91) + '" y="22" text-anchor="middle">·</text>';
+    });
+    s += '<text class="mono" x="20" y="22">身体流水线</text>';
+    return s;
+  }
+  function node(x, y, w, h, t1, t2, hi, dim) {
+    let s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" style="fill:' + (hi ? 'var(--hov)' : 'var(--paper)') + ';stroke:' + (hi ? 'var(--acc)' : 'var(--rule)') + ';stroke-width:1;opacity:' + (dim ? 0.35 : 1) + '"/>';
+    s += '<text class="zi" x="' + (x + 7) + '" y="' + (y + 15) + '" style="opacity:' + (dim ? 0.4 : 1) + '">' + t1 + '</text>';
+    if (t2) s += '<text class="zh" x="' + (x + 7) + '" y="' + (y + 29) + '" style="opacity:' + (dim ? 0.4 : 1) + '">' + t2 + '</text>';
+    return s;
+  }
+  const pct = x => (x * 100).toFixed(x < 0.1 ? 2 : 1) + '%';
+  function render() {
+    const m = st.mode, sp = split(st.s), o = m === 'o';
+    let s = strip();
+    s += tag(20, 52, '色氨酸的分流');
+    // 色氨酸池
+    const cx = 74, cy = 176;
+    s += '<line x1="8" y1="' + cy + '" x2="' + (cx - 40) + '" y2="' + cy + '" style="stroke:var(--mute);stroke-width:1" marker-end="url(#f-rhythm-ar)"/>';
+    s += '<text class="zh" x="8" y="' + (cy - 8) + '">食物蛋白</text>';
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="36" style="fill:var(--plane);stroke:var(--acc);stroke-width:1.2"/>';
+    s += '<text class="zi" x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle">色氨酸</text><text class="zh" x="' + cx + '" y="' + (cy + 14) + '" text-anchor="middle">必需氨基酸</text>';
+    // 三条流：总宽 56 对应 100%
+    const W = 56, yk = 120, yb = 196, yo = 252, xE = 376;
+    const band = (y, th, sty) => '<path d="M' + (cx + 34) + ',' + cy + ' C' + (cx + 80) + ',' + cy + ' ' + (cx + 70) + ',' + y + ' ' + (cx + 120) + ',' + y + ' L' + xE + ',' + y + '" style="fill:none;stroke-width:' + th.toFixed(2) + ';' + sty + '"/>';
+    s += band(yk, Math.max(1, W * sp.kyn), 'stroke:var(--acc);stroke-opacity:.42');
+    s += band(yo, Math.max(1, W * sp.other), 'stroke:var(--mute);stroke-opacity:.5');
+    const thB = W * sp.brain * 20;                                          // 放大 20 倍
+    s += band(yb, thB, 'stroke:var(--hin);stroke-opacity:.55');
+    s += '<text class="mono" x="' + (cx + 128) + '" y="' + (yb + thB / 2 + 13) + '">×20 放大</text>';
+    // 血脑屏障
+    s += '<line x1="232" y1="' + (yb - 22) + '" x2="232" y2="' + (yb + 22) + '" style="stroke:var(--ink);stroke-width:1.4;stroke-dasharray:3 3"/>';
+    s += '<text class="zh" x="232" y="' + (yb - 26) + '" text-anchor="middle">血脑屏障</text>';
+    // 分流阀
+    const vx = 232, ang = clamp((sp.valve - 1) / 1.5, 0, 1) * 70;
+    s += '<circle cx="' + vx + '" cy="' + yk + '" r="11" style="fill:var(--paper);stroke:var(--acc);stroke-width:1.4"/>';
+    s += '<line x1="' + vx + '" y1="' + (yk - 9) + '" x2="' + vx + '" y2="' + (yk + 9) + '" transform="rotate(' + (90 - ang).toFixed(1) + ' ' + vx + ' ' + yk + ')" style="stroke:var(--acc);stroke-width:2.2"/>';
+    s += '<text class="sym" x="' + (vx + 15) + '" y="' + (yk + 22) + '">TDO</text><text class="zh" x="' + (vx + 48) + '" y="' + (yk + 22) + '">分流阀 · 开度 ×' + sp.valve.toFixed(2) + '</text>';
+    // 皮质醇节点 → 阀门
+    s += node(196, 58, 74, 22, '皮质醇', '', st.s > 50, false);
+    s += '<text class="zh" x="196" y="51">压力 →</text>';
+    s += '<line x1="' + vx + '" y1="80" x2="' + vx + '" y2="' + (yk - 13) + '" style="stroke:var(--acc);stroke-width:' + (0.8 + 1.6 * st.s / 100).toFixed(2) + ';stroke-dasharray:3 2" marker-end="url(#f-rhythm-ara)"/>';
+    // 终点节点
+    s += node(xE, yk - 16, 144, 34, '肝脏 · 犬尿氨酸途径', pct(sp.kyn), false, false);
+    s += node(272, yb - 17, 86, 34, '脑内血清素', pct(sp.brain), o, false);
+    s += node(xE + 22, yb - 17, 122, 34, '松果体 · 褪黑素', '夜里才开工', !o, false);
+    s += '<line x1="358" y1="' + yb + '" x2="' + (xE + 20) + '" y2="' + yb + '" style="stroke:var(--mute);stroke-width:1" marker-end="url(#f-rhythm-ar)"/>';
+    s += node(xE, yo - 16, 144, 30, '其他（蛋白质合成等）', '', false, false);
+    s += '<text class="mono" x="' + (xE + 112) + '" y="' + (yo + 3) + '">' + pct(sp.other) + '</text>';
+    // 光照
+    const sx = 318, sy = 70, lf = lightF(st.l);
+    s += '<circle cx="' + sx + '" cy="' + sy + '" r="' + (6 + 6 * lf).toFixed(1) + '" style="fill:var(--acc);fill-opacity:' + (0.25 + 0.6 * lf).toFixed(2) + ';stroke:var(--acc)"/>';
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, r0 = 15 + 4 * lf, r1 = r0 + 4 + 5 * lf; s += '<line x1="' + (sx + r0 * Math.cos(a)).toFixed(1) + '" y1="' + (sy + r0 * Math.sin(a)).toFixed(1) + '" x2="' + (sx + r1 * Math.cos(a)).toFixed(1) + '" y2="' + (sy + r1 * Math.sin(a)).toFixed(1) + '" style="stroke:var(--acc);stroke-width:1"/>'; }
+    s += '<text class="zh" x="' + (sx - 18) + '" y="' + (sy - 24) + '" text-anchor="end">白天光照</text>';
+    s += '<text class="mono" x="' + (sx + 30) + '" y="' + (sy - 24) + '">' + Math.round(lux(st.l)).toLocaleString('en-US') + ' lux</text>';
+    s += node(404, 54, 116, 32, '视交叉上核', '对表', !o, o);
+    if (o) {
+      s += '<line x1="' + (sx - 4) + '" y1="' + (sy + 20) + '" x2="' + 308 + '" y2="' + (yb - 19) + '" style="stroke:var(--acc);stroke-width:1.4" marker-end="url(#f-rhythm-ara)"/>';
+      s += '<text class="zh" x="300" y="' + (yb - 52) + '" text-anchor="end" style="fill:var(--acc)">攒血清素</text>';
+      s += '<path d="M230,70 C270,70 284,140 296,' + (yb - 19) + '" style="fill:none;stroke:var(--hbd);stroke-width:1;stroke-dasharray:3 3" marker-end="url(#f-rhythm-ar)"/>';
+      s += '<text class="zh" x="262" y="146" style="fill:var(--hbd)">受体↓</text>';
+      s += '<line x1="358" y1="' + (yb + 8) + '" x2="' + (xE + 20) + '" y2="' + (yb + 8) + '" style="stroke:var(--acc);stroke-width:' + (0.6 + 1.6 * clamp(store('o', st.s, st.l), 0, 1.2)).toFixed(2) + '"/>';
+      s += '<text class="zh" x="360" y="' + (yb + 22) + '" style="fill:var(--acc)">储备越多越顺</text>';
+    } else {
+      s += '<line x1="' + (sx + 20) + '" y1="' + sy + '" x2="402" y2="' + sy + '" style="stroke:var(--acc);stroke-width:1.4" marker-end="url(#f-rhythm-ara)"/>';
+      s += '<line x1="462" y1="86" x2="462" y2="' + (yb - 19) + '" style="stroke:var(--acc);stroke-width:1.2;stroke-dasharray:4 3" marker-end="url(#f-rhythm-ara)"/>';
+      s += '<text class="zh" x="468" y="' + (yb - 52) + '" style="fill:var(--acc)">夜里放行</text>';
+      s += '<rect x="244" y="' + (yb - 12) + '" width="24" height="24" style="fill:url(#f-rhythm-hatch);opacity:' + (0.25 + 0.6 * st.s / 100).toFixed(2) + '"/>';
+      s += '<text class="sym" x="256" y="' + (yb + 36) + '" text-anchor="middle" style="fill:var(--acc)">?</text>';
+      s += '<text class="zh" x="266" y="' + (yb + 36) + '">降多少，人体里没有数</text>';
+    }
+    // ---------- 24 小时 ----------
+    s += tag(20, 290, '24 小时节律 · 示意');
+    for (let h = 0; h <= 24; h += 3) {
+      s += '<line x1="' + tx(h) + '" y1="' + PY1 + '" x2="' + tx(h) + '" y2="' + (PY1 + 4) + '" style="stroke:var(--rule)"/>';
+      s += '<text class="mono" x="' + tx(h) + '" y="' + (PY1 + 16) + '" text-anchor="middle">' + h + '</text>';
+    }
+    s += '<text class="mono" x="' + (PX1 + 2) + '" y="' + (PY1 + 28) + '" text-anchor="end">时</text>';
+    s += '<rect x="' + tx(6) + '" y="' + PY0 + '" width="' + (tx(18) - tx(6)) + '" height="' + (PY1 - PY0) + '" style="fill:var(--acc);fill-opacity:' + (0.03 + 0.12 * lf).toFixed(3) + '"/>';
+    s += '<text class="zh" x="' + tx(12) + '" y="' + (PY0 - 6) + '" text-anchor="middle">白天</text>';
+    s += '<rect x="' + tx(23) + '" y="' + (PY1 - 6) + '" width="' + (tx(24) - tx(23)) + '" height="6" style="fill:var(--mute);opacity:.5"/><rect x="' + tx(0) + '" y="' + (PY1 - 6) + '" width="' + (tx(7) - tx(0)) + '" height="6" style="fill:var(--mute);opacity:.5"/>';
+    s += '<text class="zh" x="' + tx(3.5) + '" y="' + (PY1 - 10) + '" text-anchor="middle">睡眠 23–7</text>';
+    if (st.nl) s += '<rect x="' + tx(21) + '" y="' + PY0 + '" width="' + (tx(23.5) - tx(21)) + '" height="' + (PY1 - PY0) + '" style="fill:url(#f-rhythm-hatch);opacity:.35"/><text class="zh" x="' + tx(22.25) + '" y="' + (PY0 - 6) + '" text-anchor="middle" style="fill:var(--acc)">夜里强光</text>';
+    s += '<line x1="' + PX0 + '" y1="' + PY1 + '" x2="' + PX1 + '" y2="' + PY1 + '" style="stroke:var(--rule)"/>';
+    let pc = '', pm = '';
+    for (let k = 0; k <= 192; k++) {
+      const t = 24 * k / 192;
+      pc += (k ? 'L' : 'M') + tx(t).toFixed(1) + ',' + ty(cortisol(t, st.s, st.l)).toFixed(1);
+      pm += (k ? 'L' : 'M') + tx(t).toFixed(1) + ',' + ty(melatonin(t, m, st.s, st.l, st.nl)).toFixed(1);
+    }
+    s += '<path d="' + pc + '" style="fill:none;stroke:var(--hbd);stroke-width:1.8"/>';
+    s += '<path d="' + pm + '" style="fill:none;stroke:var(--hin);stroke-width:1.8"/>';
+    // 曲线标签
+    const lc = tx(10.5), lcy = ty(cortisol(10.5, st.s, st.l));
+    s += '<line x1="' + lc + '" y1="' + lcy + '" x2="' + (lc + 22) + '" y2="' + (lcy - 16) + '" style="stroke:var(--hbd);stroke-width:.8"/><text class="zh" x="' + (lc + 25) + '" y="' + (lcy - 18) + '" style="fill:var(--hbd)">皮质醇 · 清晨最高</text>';
+    const lm = tx(2.2), lmy = ty(melatonin(2.2, m, st.s, st.l, st.nl));
+    s += '<line x1="' + lm + '" y1="' + lmy + '" x2="' + (lm + 20) + '" y2="' + (lmy - 14) + '" style="stroke:var(--hin);stroke-width:.8"/><text class="zh" x="' + (lm + 23) + '" y="' + (lmy - 16) + '" style="fill:var(--hin)">褪黑素 · 夜高</text>';
+    // 时刻游标
+    const cx2 = tx(st.t), cc = cortisol(st.t, st.s, st.l), mm = melatonin(st.t, m, st.s, st.l, st.nl);
+    s += '<line x1="' + cx2 + '" y1="' + (PY0 - 2) + '" x2="' + cx2 + '" y2="' + PY1 + '" style="stroke:var(--acc);stroke-width:1"/>';
+    s += '<circle cx="' + cx2 + '" cy="' + ty(cc) + '" r="3.5" style="fill:var(--hbd)"/><circle cx="' + cx2 + '" cy="' + ty(mm) + '" r="3.5" style="fill:var(--hin)"/>';
+    s += '<rect x="' + PX0 + '" y="' + PY0 + '" width="' + (PX1 - PX0) + '" height="' + (PY1 - PY0) + '" style="fill:transparent;cursor:crosshair" id="f-rhythm-hit"/>';
+    G.innerHTML = s;
+    readout(sp, cc, mm);
+  }
+  const hhmm = t => { const h = hrs(t), H = Math.floor(h), M = Math.floor((h - H) * 60); return (H < 10 ? '0' : '') + H + ':' + (M < 10 ? '0' : '') + M; };
+  function readout(sp, cc, mm) {
+    const o = st.mode === 'o', L = lux(st.l);
+    const where = L < 600 ? '相当于室内照明（300–500 lux）' : L < 8000 ? '介于室内和室外之间' : L < 50000 ? '相当于室外（10,000 lux 以上）' : '接近晴天（约 100,000 lux）';
+    const so = '原稿：皮质醇把分流阀开到 ×' + sp.valve.toFixed(2) + '，进脑的份额 ' + pct(sp.brain) + '；光照在攒白天的血清素，储备约为平时的 ' + store('o', st.s, st.l).toFixed(2) + ' 倍，夜里兑成褪黑素';
+    const sr = '审核：阀门受皮质醇诱导这个方向是真的，但脑内血清素降多少没有可套用的数；光照不攒血清素，而是经视交叉上核对表，松果体夜里现做血清素再转褪黑素' + (st.nl ? '，夜里见强光会把它压下去' : '');
+    $('ro').innerHTML = '色氨酸去向（示意）：犬尿氨酸 ' + pct(sp.kyn) + ' · 脑内血清素 ' + pct(sp.brain) + ' · 其他 ' + pct(sp.other) +
+      '<span>白天光照 ' + Math.round(L).toLocaleString('en-US') + ' lux，' + where + '</span>' +
+      '<span class="' + (o ? 'cur' : '') + '">' + so + '</span>' +
+      '<span class="' + (o ? '' : 'cur') + '">' + sr + '</span>' +
+      '<span>' + hhmm(st.t) + ' · 皮质醇（相对）' + cc.toFixed(2) + ' · 褪黑素（相对）' + mm.toFixed(2) + (st.s > 60 ? ' · 压力大时晚上的皮质醇降不下去' : '') + '</span>';
+  }
+  function ui() {
+    $('m-o').classList.toggle('on', st.mode === 'o'); $('m-r').classList.toggle('on', st.mode === 'r');
+    $('nl').classList.toggle('on', st.nl); $('nl').textContent = '夜里开强光：' + (st.nl ? '开' : '关');
+    $('s-v').textContent = st.s + ' / 100';
+    $('l-v').textContent = Math.round(lux(st.l)).toLocaleString('en-US') + ' lux';
+    $('play').textContent = playing ? '暂停' : '播放：走一天';
+  }
+  function refresh() { ui(); render(); }
+
+  /* ---------- 操作 ---------- */
+  $('m-o').onclick = () => { st.mode = 'o'; refresh(); };
+  $('m-r').onclick = () => { st.mode = 'r'; refresh(); };
+  $('nl').onclick = () => { st.nl = !st.nl; refresh(); };
+  $('s').oninput = e => { st.s = +e.target.value; refresh(); };
+  $('l').oninput = e => { st.l = +e.target.value; refresh(); };
+  let playing = false, last = 0;
+  function frame(ts) {
+    if (!playing) return;
+    const dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts;
+    st.t = hrs(st.t + dt * 2);                                               // 一秒走两小时
+    render(); requestAnimationFrame(frame);
+  }
+  $('play').onclick = () => { playing = !playing; last = 0; if (playing) requestAnimationFrame(frame); ui(); };
+  function pt(e) { const mx = svg.getScreenCTM().inverse(), q = svg.createSVGPoint(); q.x = e.clientX; q.y = e.clientY; return q.matrixTransform(mx); }
+  let drag = false;
+  const setT = e => { const q = pt(e); if (q.x >= PX0 && q.x <= PX1 && q.y >= PY0 - 10 && q.y <= PY1 + 20) { st.t = clamp((q.x - PX0) / (PX1 - PX0) * 24, 0, 23.99); render(); return true; } return false; };
+  svg.addEventListener('pointerdown', e => { if (setT(e)) { drag = true; if (playing) { playing = false; ui(); } svg.setPointerCapture && svg.setPointerCapture(e.pointerId); } });
+  svg.addEventListener('pointermove', e => { if (drag) setT(e); });
+  svg.addEventListener('pointerup', () => { drag = false; });
+  svg.addEventListener('pointercancel', () => { drag = false; });
+  refresh();
+  if (reduce) playing = false;
+}
+</script>
+</figure>
+<h2 id="色氨酸唯一原料大部分不进脑">色氨酸：唯一原料，大部分不进脑</h2>
+<p>原稿第一句就是结论：“色氨酸是合成血清素的唯一来源。”色氨酸是必需氨基酸，人体无法自身合成，必须通过膳食蛋白质摄入；如果饮食中长期缺乏色氨酸，脑内血清素的合成将直接受到抑制。它在九种必需氨基酸里份额最小（参照份额 6 mg/g），配比算法见<a href="protein.html">蛋白质合成</a>。</p>
+<p>增加色氨酸摄入可以在一定程度上提升血清素水平，但最终的合成效率还受三样东西调控：光照刺激（原稿写的是”激活 TPH 酶”，即色氨酸羟化酶，待查）、维生素 B6 浓度（B6 是把 5-羟色氨酸变成血清素那一步的辅酶，补写），以及跨血脑屏障的转运效率。最后这一条是个竞争问题：色氨酸必须通过大分子中性氨基酸载体才能进入大脑，这个载体是竞争性的，血液中其他氨基酸浓度过高时，会竞争性抑制色氨酸的入脑效率。</p>
+<p>吃进去的色氨酸怎么分：仅约 1%–2% 用于大脑血清素的合成，超过 90% 经肝脏的犬尿氨酸途径代谢掉（常见估值）。另一方面，全身约 90% 以上的血清素由肠道嗜铬细胞制造。这些血清素除了在局部调节肠道蠕动，很大一部分释放进血液，立刻被血小板吸收储存，随血液循环游走全身，在身体受损时帮助血管收缩和止血。</p>
+<p>所以大脑中的血清素并非来自肠道：外周血液中的血清素无法通过血脑屏障。中枢神经系统用血液中能穿透血脑屏障的原料，也就是色氨酸，在脑内自主加工合成血清素（用掉的正是上面那 1%–2%），用来调节情绪、睡眠和认知。这一点原稿和改写版说法一致。</p>
+<h2 id="光照同一个输入两条通路">光照：同一个输入，两条通路</h2>
+<p>先是原稿”褪黑素”的思路。昼伏夜出会打破神经递质的平衡：睡眠时长可以补回来，但生物钟的相位移动和神经递质的浓度，很难在缺乏强光刺激的情况下通过单纯休息来弥补。即便白天睡够了，如果醒来时已是黄昏或深夜，身体就错过了一天中光照最强的时段。</p>
+<p>人工光源无法替代日光。室内照明强度通常只有 300–500 lux，室外能达到 10,000 lux 以上，晴天更是高达 100,000 lux。视交叉上核需要足够强的光照阈值来完成昼夜节律重置；长期低光照会让大脑处于一种类似”永恒黄昏”的状态，白天不够清醒，夜里的信号也不够分明，产生困倦感和大脑雾气。光照也会间接影响多巴胺系统的活性，影响奖赏机制和执行功能。</p>
+<p>原文：当视网膜接收到光线，特别是蓝光波段时，信号经视网膜下丘脑束传到视交叉上核，进而刺激血清素的分泌；血清素是褪黑素的前体，白天的血清素储备越多，入睡后转化为褪黑素的过程就越顺畅；夜里活动缺乏光照导致血清素低，会影响当下精神状态，也可能让后续睡眠变差，形成恶性循环。</p>
+<p>审核：通路的前半段对，光信号确实经视网膜下丘脑束进视交叉上核。后半段的”白天攒血清素、夜里兑成褪黑素”站不住：视交叉上核拿光信号对表，再经交感通路决定松果体夜里什么时候开工；松果体当晚用色氨酸现做血清素、再转成褪黑素（补写），不是靠白天的储备。所以光照保证夜间褪黑素，靠的是把时间对准，而不是增加库存；夜里见强光反而会直接压低褪黑素。原稿里”错过白天强光、节律错位、精神和睡眠一起变差”这条观察，用”对表”来解释同样成立。</p>
+<p>原文：缺乏日光照射会导致维生素D合成不足，而维生素D受体广泛存在于大脑中，其缺乏与抑郁情绪和免疫力下降有直接联系。审核：受体广泛分布是事实，和情绪、免疫的关系目前是相关，“直接联系”说过了头。</p>
+<p>这就是第二条通路。皮肤在紫外线B（UVB）作用下合成维生素D，合成量受季节、纬度、云层、肤色、年龄、暴露面积、衣着和防晒影响，所以不能用固定的晒太阳分钟数保证某个剂量；紫外线同时增加皮肤损伤风险，不必为了维生素D刻意晒伤。白天接触自然光管节律，是另一个机制，两件事别混成一条”晒太阳 → 维生素D → 血清素 → 褪黑素”的单链。镁参与多种酶反应，也和维生素D代谢有关，但这不等于每个人补镁都会”激活”维生素D。维生素D 的结构式见<a href="energy.html">能量与代谢</a>最后那张”化学身份证”表。</p>
+<h2 id="压力快慢两条轴">压力：快慢两条轴</h2>
+<p>原稿”皮质醇与压力轴”把压力反应分成两条速度：</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>轴</th>
+<th>响应速度</th>
+<th>产物</th>
+<th>功能</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SAM 轴（交感—肾上腺髓质轴）</td>
+<td>极快，秒级</td>
+<td>肾上腺素（还有去甲肾上腺素）</td>
+<td>处理急性威胁，“战斗或逃跑”：提高心率、扩张气管、迅速动员能量</td>
+<td>神经电信号直接驱动，爆发力强但持续时间短</td>
+</tr>
+<tr class="even">
+<td>HPA 轴（下丘脑—垂体—肾上腺轴）</td>
+<td>较慢，分钟到小时级</td>
+<td>皮质醇</td>
+<td>处理持续压力：调节代谢、抑制炎症、维持长期能量供应</td>
+<td>多级激素级联，有显著的昼夜节律</td>
+</tr>
+</tbody>
+</table></div>
+<p>HPA 轴的级联过程中还产生 β-内啡肽（天然止痛剂，提高痛阈）、DHEA（拮抗皮质醇的组织分解作用）、抗利尿激素 AVP（调节血压与体液平衡）、促黑素细胞激素 MSH（调节色素代谢）。</p>
+<p>皮质醇并非越低越好，而是要遵循昼夜节律：清晨最高（唤醒身体），入睡前最低。原稿把这条节律和褪黑素连在一起：“晚上皮质醇如果不下降，褪黑素就无法上升。”</p>
+<p>原文：长期久坐加胸式浅呼吸，结果是高皮质醇、低肾上腺素。原理是浅呼吸让迷走神经张力下降、HPA 轴持续低频激活，缺乏剧烈运动让 SAM 轴没有爆发输出；表现为”累而睡不着”、腹部脂肪堆积、慢性疲劳。正常深呼吸需要横膈膜大幅下沉，横膈膜上分布着大量迷走神经纤维，它是副交感神经（负责放松）的”总开关”；久坐时腹部受压、呼吸变浅，迷走神经无法被有效激活，皮质醇的”刹车”就失灵了。快而浅的胸式呼吸往往是过度通气，血液中二氧化碳反而偏低（低碳酸血症），引起头晕、手麻、心慌，进一步触发杏仁核，陷入”焦虑—浅呼吸—更多皮质醇”的恶性循环。</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>状态</th>
+<th>呼吸方式</th>
+<th>神经系统</th>
+<th>激素表现</th>
+<th>长期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>久坐应激</td>
+<td>浅、促、胸式</td>
+<td>交感神经持续微弱激活</td>
+<td>皮质醇↑↑ 肾上腺素↓</td>
+<td>腹部肥胖、失眠、慢性疲劳</td>
+</tr>
+<tr class="even">
+<td>理想平衡</td>
+<td>深、缓、腹式</td>
+<td>交感 / 副交感灵活切换</td>
+<td>节律性分泌</td>
+<td>情绪稳定、免疫力强、精力充沛</td>
+</tr>
+</tbody>
+</table></div>
+<p>审核：过度通气让二氧化碳偏低、引起头晕手麻，是站得住的生理。但”久坐浅呼吸 = 高皮质醇低肾上腺素”是一个推测的图景，单凭疲劳、睡不着、久坐或呼吸方式，判断不了皮质醇是高是低；皮质醇本身就随睡眠、疾病、药物和压力变化，真怀疑内分泌问题要靠检查。</p>
+<p>原稿的做法照录：</p>
+<ul>
+<li>呼吸：0.1 Hz 呼吸法（每分钟 6 次），延长呼气；4-7-8 呼吸法（吸气 4 秒，憋气 7 秒，呼气 8 秒），原稿说”长呼气是降低皮质醇最快的人为干预手段”（待查）；横膈膜呼吸，坐着时保持脊柱中立，吸气时腹部鼓起而不是胸腔隆起。</li>
+<li>打断久坐：每隔 45 分钟站起来活动 3 分钟，不需要产生大量肾上腺素，但可以告诉大脑”危机已解除”；冷水洗脸、洗手，寒冷刺激皮肤受体触发迷走神经反射。</li>
+<li>光线：醒来后 1 小时内接触自然光，晨起接触 10,000 lux 以上强光，设定皮质醇的”早晨峰值”，保证它深夜能准时降下来；晚上减少蓝光。</li>
+<li>营养：镁能抑制过度的 HPA 轴活动；Omega-3 帮助大脑抑制促肾上腺皮质激素释放因子（CRF）的产生。</li>
+<li>运动：45–60 分钟中高强度阻力训练，利用急性应激提高受体敏感度、降低基线皮质醇（训练安排见<a href="training.html">训练与体测</a>）。</li>
+</ul>
+<p>审核：这些做法本身代价都很低，问题出在承诺上。呼吸训练、运动和光照不能保证把某种激素调到特定水平，镁和 Omega-3 那两条的机制是从研究里摘出来的单句，效果大小待查。把它们当作”让节律清楚一点的习惯”来做，比当作”降皮质醇的开关”更准确。</p>
+<h2 id="截流效应原文-审核">截流效应：原文 / 审核</h2>
+<p>原稿”皮质醇对色氨酸的截流效应”讲的是压力怎么和上面那条色氨酸分流接上。</p>
+<p>原文：皮质醇是人体主要的压力激素，由肾上腺分泌，而血清素是情绪稳定剂。理想状态下两者相互制衡，但在慢性压力下，皮质醇会压制血清素，而且是两头压：在下游，高浓度皮质醇会降低大脑中血清素受体的敏感性和数量，血清素即使分泌了，大脑也无法有效接收信号；持续的高皮质醇还会损害海马体（负责记忆和情绪调节的区域），抑制脑源性神经营养因子，进一步加剧血清素系统的功能障碍，导致焦虑、抑郁和情绪崩溃。在源头，皮质醇直接截断色氨酸向血清素的转化：正常情况下摄入的色氨酸只有一小部分进入大脑合成血清素，大部分在肝脏被代谢；压力大、皮质醇激增时，皮质醇会激活肝脏中的色氨酸2,3-双加氧酶，“这个酶像一个分流阀，强制把原本应该进入大脑合成血清素的色氨酸，抢夺过去代谢为犬尿氨酸”。</p>
+<p>审核：分流阀这个比喻的生化基础是真的，肝脏的色氨酸2,3-双加氧酶确实受糖皮质激素诱导，炎症还会通过另一个酶把色氨酸往犬尿氨酸那边拉（补写）。站不住的是后面那一跳：色氨酸的去向受多种酶、组织、炎症和激素信号调节，日常压力下这个阀门开大多少、脑内血清素因此降多少，人体里没有一个可以直接套用的数，不能据此推断一个人的情绪或血清素水平。海马体和神经营养因子那段主要来自动物实验和重度、长期的高皮质醇状态（补写），“导致情绪崩溃”是把它说满了。上面那张图里的分流比例只为看清这个阀门的方向，是示意。</p>
+<h2 id="酪氨酸另一条递质原料线">酪氨酸：另一条递质原料线</h2>
+<p>原文：“L-酪氨酸是一种由苯丙氨酸形成的天然形式的非必需氨基酸，有助于补充去甲肾上腺素，并用于产生肾上腺素和多巴胺这两种影响情绪和减轻压力的大脑化学物质。”</p>
+<p>审核：前体关系没错，苯丙氨酸 → 酪氨酸 → 多巴胺 → 去甲肾上腺素 → 肾上腺素，这正是 SAM 轴那几种儿茶酚胺的来路（苯丙氨酸和酪氨酸在蛋白质合成那页合成一根柱子”苯丙+酪氨酸”）。“补充酪氨酸就能补充去甲肾上腺素、减轻压力”不成立，前体多了不等于产物多，实际效果取决于生理状态和研究情境，一般情境下不直接提高脑内递质、改善情绪。</p>
+<h2 id="还空着的一格深度睡眠">还空着的一格：深度睡眠</h2>
+<p>调控层的”睡眠”一格目前只有一篇”深度睡眠与饮食结构（待讨论）“，里面没有正文，只记了两个还没讨论的问题：</p>
+<p>第一，怎么增加深度睡眠（慢波睡眠）。讨论前需要的信息：平时几点睡、几点起，有没有用手环之类记录睡眠，晚上咖啡因、酒精和屏幕使用的习惯。相关的 Gemini 对话：腺苷与褪黑素、神经递质，可以并进这个话题。</p>
+<p>第二，脑力工作加轻度无氧训练，每天的饮食结构怎么安排。讨论前需要的信息：目前体重和目标（增肌、维持还是减脂），每周训练几次、每次多久，一天吃几顿。相关的 Gemini 对话：蛋白质来源、线粒体与运动、蔬菜含水量与加工，可以并进这个话题。</p>
+<p>第二个问题其实已经被蛋白质合成、奶昔和饮食总览回答了大半；第一个问题是这一格唯一的内容，还没讨论，讨论完再写成正式的睡眠页。床垫、被子和睡姿那部分在<a href="wear.html">穿着、床品、水与镜片</a>，到时候互链。</p>
+<h2 id="神经元多通道计算与调质">神经元：多通道计算与调质</h2>
+<p>这一节放最后，它是调控层往下一层看的样子：生物神经元远比”加权求和单元”丰富。树突可以非线性整合输入，脉冲时序影响突触可塑性；有的神经元还能共释放多种信号分子。“神经递质”和”神经调质”不是互斥的两种语言，作用取决于释放方式、受体和局部回路。</p>
+<p>时间与同步：神经计算不是由一条统一的全脑时钟驱动，局部振荡和脉冲时序参与协调；依赖放电先后的可塑性（STDP）就是按”谁先放电”来改突触强度的一类机制。但大脑仍有昼夜节律的主时钟，就是上面那个视交叉上核，所以”没有中央时钟”只在神经计算这一层成立。</p>
+<p>存储与计算：突触强度和局部生化状态既存信息、又参与整合，具有存算结合的特征；和存算分离架构（冯诺依曼架构）的对比是有用的类比，不是完全等同（和 Computing Language 库那边的硬件笔记是同一个话题）。</p>
+<p>调质不是全局开关：效应受扩散、受体亚型和回路状态影响，同一种递质可以产生不同作用，比如多巴胺在不同受体通路里的效应并不相同。这也是为什么前面每一处”X 升高 → 情绪变好”的单链都要打问号。原页最后一条”氨基酸是重要原料”已经并进上面色氨酸、酪氨酸两节。</p>
+<blockquote class="src"><p>原笔记（10 篇）：氨基酸、压力与昼夜节律、日光与维生素D、血清素与色氨酸（原稿）、褪黑素（原稿）、皮质醇对色氨酸的截流效应（原稿）、皮质醇与压力轴（原稿）、压力轴与色氨酸代谢（原稿）、酪氨酸（原稿）、神经元的多通道计算与调质、深度睡眠与饮食结构（待讨论） 这几篇改写前的原稿已找不回，按现在的版本写：日光与维生素D、神经元的多通道计算与调质（“压力轴与色氨酸代谢”“酪氨酸”虽在归档原稿里，但 11-17 又改过；前者已是改写后的句式，只用来写审核句，酪氨酸那句仍是原来的说法，按”原文 / 审核”写）</p>
+</blockquote>
+</article>
+<nav class="pn"><a href="curve.html"><span>← 08</span>效益曲线：维生素C、草酸、尿酸与嘌呤</a><a class="n" href="training.html"><span>10 →</span>训练与体测</a></nav>
+</main>
+</body>
+</html>
